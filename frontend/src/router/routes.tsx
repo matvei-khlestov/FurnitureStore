@@ -6,6 +6,7 @@ import { PlaceholderPage } from '../pages/PlaceholderPage';
 import { HomePage } from '../pages/home/HomePage';
 import { CatalogError, CatalogLoading, CatalogPage } from '../pages/catalog/CatalogPage';
 import { categoryService } from '../services/catalogServices';
+import { loadCatalogOptions } from '../features/catalog/loadCatalogOptions';
 import { NotFoundPage } from '../pages/not-found/NotFoundPage';
 import { ADMIN_LINKS, CUSTOMER_ROUTES, PATHS } from './paths';
 import { AdminRoute, GuestRoute, ProtectedRoute } from './RouteGuards';
@@ -28,13 +29,13 @@ export const routes: RouteObject[] = [
         loader: () => ({ categories: categoryService.getAll() }),
       },
       {
-        path: PATHS.catalog,
+        path: PATHS.category + '?',
         Component: CatalogPage,
-        loader: categoryService.getAll,
+        loader: loadCatalogOptions,
+        shouldRevalidate: ({ currentUrl, nextUrl }) => currentUrl.href === nextUrl.href,
         HydrateFallback: CatalogLoading,
         ErrorBoundary: CatalogError,
       },
-      placeholder(PATHS.category, 'Категория мебели'),
       placeholder(PATHS.product, 'Карточка изделия'),
       {
         Component: ProtectedRoute,

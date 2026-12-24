@@ -7,10 +7,16 @@ import table from '/images/categories/table.svg?inline';
 import wardrobe from '/images/categories/wardrobe.svg?inline';
 import armchair from '/images/products/armchair.svg?inline';
 import sofa from '/images/products/sofa.svg?inline';
-import type { Category } from '../../types/product.types';
+import {
+  DEFAULT_PAGE_SIZE,
+  MAX_PAGE_SIZE,
+  normalizeSearch,
+} from '../../features/catalog/productQuery';
+import type { Category, ProductQuery, ProductSummary } from '../../types/product.types';
 import { ApiError } from '../api/ApiError';
 import type { CatalogServices } from '../catalogServices';
 import { mockStore } from './mockStore';
+import type { MockState, StoredReview } from './seed';
 
 // Keep paths in storage and serve the local sketches inline to avoid SVG reloads in Safari.
 const SKETCHES: Record<string, string> = {
@@ -39,28 +45,119 @@ function notFound(path: string) {
   });
 }
 
+async function readCatalog<T>(path: string, select: (state: MockState) => T, signal?: AbortSignal) {
+  try {
+    return await mockStore.read(select, signal);
+  } catch (cause) {
+    if (signal?.aborted || cause instanceof ApiError) throw cause;
+    throw new ApiError(
+      {
+        path: '/api/' + path,
+        status: 500,
+        code: 'INTERNAL_ERROR',
+        message: 'Не удалось прочитать данные каталога.',
+      },
+      cause,
+    );
+  }
+}
+
+function getRating(reviews: StoredReview[], id: string) {
+  const entries = reviews.filter((entry) => entry.productId === id);
+  const total = entries.reduce((sum, entry) => sum + entry.rating, 0);
+  return {
+    reviewCount: entries.length,
+    averageRating: entries.length ? total / entries.length : 0,
+  };
+}
+
+function getProducts(
+  state: MockState,
+  { categoryId, materialId, colorId, search, page = 0, size = DEFAULT_PAGE_SIZE }: ProductQuery,
+) {
+  if (
+    !Number.isSafeInteger(page) ||
+    page < 0 ||
+    !Number.isInteger(size) ||
+    size < 1 ||
+    size > MAX_PAGE_SIZE
+  ) {
+    throw new ApiError({
+      path: '/api/products',
+      code: 'VALIDATION_ERROR',
+      status: 400,
+      message: 'Некорректные параметры страницы.',
+    });
+  }
+  const categories = new Set(
+    state.categories.filter((entry) => entry.isActive).map((entry) => entry.id),
+  );
+  const materialActive = state.materials.some((entry) => entry.id === materialId && entry.isActive);
+  const colorActive = state.colors.some((entry) => entry.id === colorId && entry.isActive);
+  const term = normalizeSearch(search).toLocaleLowerCase('ru');
+  const matches = state.products.filter(
+    (item) =>
+      item.isActive &&
+      categories.has(item.categoryId) &&
+      (!categoryId || item.categoryId === categoryId) &&
+      (!materialId ||
+        (materialActive && item.materials.some((link) => link.materialId === materialId))) &&
+      (!colorId || (colorActive && item.colors.some((link) => link.colorId === colorId))) &&
+      (!term || normalizeSearch(item.name).toLocaleLowerCase('ru').includes(term)),
+  );
+  const content = matches.slice(page * size, (page + 1) * size).map<ProductSummary>((item) => {
+    const url = item.images.find((image) => image.isMain)?.imageUrl;
+    return {
+      id: item.id,
+      name: item.name,
+      categoryId: item.categoryId,
+      basePrice: item.basePrice,
+      isActive: item.isActive,
+      mainImageUrl: url ? (SKETCHES[url] ?? url) : null,
+      ...getRating(state.reviews, item.id),
+    };
+  });
+  return {
+    content,
+    page,
+    size,
+    totalElements: matches.length,
+    totalPages: Math.ceil(matches.length / size),
+  };
+}
+
 export const mockCatalog: CatalogServices = {
   categoryService: {
-    getAll: () =>
-      mockStore.read(({ categories }) =>
-        categories.filter((entry) => entry.isActive).map(publicCategory),
+    getAll: (signal) =>
+      readCatalog(
+        'categories',
+        ({ categories }) => categories.filter((entry) => entry.isActive).map(publicCategory),
+        signal,
       ),
     getById: (id) =>
-      mockStore.read(({ categories }) => {
+      readCatalog('categories/' + id, ({ categories }) => {
         const category = categories.find((entry) => entry.isActive && entry.id === id);
         if (!category) throw notFound('categories/' + id);
         return publicCategory(category);
       }),
   },
   materialService: {
-    getAll: () => mockStore.read(({ materials }) => materials.filter((entry) => entry.isActive)),
+    getAll: (signal) =>
+      readCatalog(
+        'materials',
+        ({ materials }) => materials.filter((entry) => entry.isActive),
+        signal,
+      ),
   },
   colorService: {
-    getAll: () => mockStore.read(({ colors }) => colors.filter((entry) => entry.isActive)),
+    getAll: (signal) =>
+      readCatalog('colors', ({ colors }) => colors.filter((entry) => entry.isActive), signal),
   },
   productService: {
+    getAll: (query = {}, signal) =>
+      readCatalog('products', (state) => getProducts(state, query), signal),
     getById: (id) =>
-      mockStore.read(({ products, categories, materials, colors }) => {
+      readCatalog('products/' + id, ({ products, categories, materials, colors, reviews }) => {
         const product = products.find((entry) => entry.isActive && entry.id === id);
         const category = categories.find(
           (entry) => entry.isActive && entry.id === product?.categoryId,
@@ -70,8 +167,7 @@ export const mockCatalog: CatalogServices = {
         return {
           ...product,
           categoryName: category.name,
-          averageRating: 0,
-          reviewCount: 0,
+          ...getRating(reviews, id),
           images: product.images.toSorted((a, b) => a.displayOrder - b.displayOrder),
           materials: product.materials.flatMap(({ materialId, priceModifier }) => {
             const item = materials.find((entry) => entry.isActive && entry.id === materialId);

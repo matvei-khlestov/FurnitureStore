@@ -1,43 +1,162 @@
-import { generatePath, Link, useLoaderData, useRevalidator } from 'react-router-dom';
+import { useMemo } from 'react';
+import { ChevronRight, SearchX } from 'lucide-react';
+import { Link, Navigate, useLoaderData, useLocation, useRevalidator } from 'react-router-dom';
 import { EmptyState } from '../../components/common/EmptyState';
-import { Alert, Button, Spinner } from '../../components/ui';
+import { ProductCard } from '../../components/common/ProductCard';
+import { Alert, Badge, Button, Spinner } from '../../components/ui';
+import { ActiveFilters, CatalogFilters } from '../../features/catalog/CatalogFilters';
+import { CatalogPagination } from '../../features/catalog/CatalogPagination';
+import { catalogUrl, readCatalogQuery } from '../../features/catalog/catalogQuery';
+import type { CatalogOptions, loadCatalogOptions } from '../../features/catalog/loadCatalogOptions';
+import { useProducts } from '../../features/catalog/useProducts';
 import { PATHS } from '../../router/paths';
-import type { categoryService } from '../../services/catalogServices';
+import type { Category, ProductQuery } from '../../types/product.types';
+import { formatCount } from '../../utils/formatCount';
 import styles from './CatalogPage.module.css';
 
+function CatalogBreadcrumbs({ category }: { category?: string }) {
+  return (
+    <nav className={styles.crumbs} aria-label="Хлебные крошки">
+      <Link to={PATHS.home}>Главная</Link>
+      <ChevronRight size={14} aria-hidden="true" />
+      {category ? (
+        <>
+          <Link to={PATHS.catalog}>Каталог мебели</Link>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">{category}</span>
+        </>
+      ) : (
+        <span aria-current="page">Каталог мебели</span>
+      )}
+    </nav>
+  );
+}
+
 export function CatalogPage() {
-  const categories = useLoaderData<typeof categoryService.getAll>();
+  const options = useLoaderData<typeof loadCatalogOptions>();
+  const { pathname, search } = useLocation();
+  const query = useMemo(() => readCatalogQuery(pathname, search), [pathname, search]);
+  const category = options.categories.find(({ id }) => id === query.categoryId);
+  if (query.categoryId && !category) {
+    return (
+      <>
+        <title>Категория недоступна — FurnitureStore</title>
+        <CatalogBreadcrumbs category="Категория недоступна" />
+        <EmptyState
+          heading="h1"
+          title="Категория недоступна"
+          description="Такой категории нет или она скрыта."
+          action={<Link to={PATHS.catalog}>Вернуться в каталог</Link>}
+        />
+      </>
+    );
+  }
+  const canonical = catalogUrl({
+    ...query,
+    materialId: options.materials.find(({ id }) => id === query.materialId)?.id,
+    colorId: options.colors.find(({ id }) => id === query.colorId)?.id,
+  });
+  if (pathname + search !== canonical) return <Navigate to={canonical} replace />;
+  return <CatalogView query={query} options={options} category={category} />;
+}
+
+interface CatalogViewProps {
+  query: ProductQuery;
+  options: CatalogOptions;
+  category?: Category;
+}
+
+function CatalogView({ query, options, category }: CatalogViewProps) {
+  const { page, retry } = useProducts(query);
+  const title = category?.name ?? 'Каталог мебели';
+  const last = page ? Math.max(0, page.totalPages - 1) : 0;
+  if (page && (query.page ?? 0) > last) {
+    return <Navigate replace to={catalogUrl({ ...query, page: last })} />;
+  }
   return (
     <>
-      <title>Каталог мебели — FurnitureStore</title>
+      <title>{title + ' — FurnitureStore'}</title>
+      <CatalogBreadcrumbs category={category?.name} />
+      <div className={styles.title}>
+        <h1 id="catalog-heading" tabIndex={-1}>
+          {title}
+        </h1>
+        <span role="status">
+          {page && <Badge>{formatCount(page.totalElements, 'товар', 'товара', 'товаров')}</Badge>}
+        </span>
+      </div>
+      <div className={styles.layout}>
+        <CatalogFilters options={options} query={query} />
+        <section aria-label="Товары" aria-busy={page === undefined}>
+          <ActiveFilters options={options} query={query} />
+          <ProductResults query={query} page={page} retry={retry} />
+        </section>
+      </div>
+    </>
+  );
+}
+
+interface ProductResultsProps extends ReturnType<typeof useProducts> {
+  query: ProductQuery;
+}
+
+function ProductResults({ query, page, retry }: ProductResultsProps) {
+  if (page === undefined) return <CatalogLoading />;
+  if (page === null) return <LoadError retry={retry} />;
+  if (page.content.length === 0) return <NoResults query={query} />;
+
+  return (
+    <>
+      <div className={styles.grid}>
+        {page.content.map((product, index) => (
+          <ProductCard key={product.id} product={product} priority={index < 3} />
+        ))}
+      </div>
+      <CatalogPagination query={query} page={page.page} totalPages={page.totalPages} />
+    </>
+  );
+}
+
+function NoResults({ query }: { query: ProductQuery }) {
+  const filtered = query.materialId || query.colorId || query.categoryId;
+  const title = query.search
+    ? 'По вашему запросу ничего не найдено'
+    : filtered
+      ? 'Нет товаров с такими параметрами'
+      : 'В каталоге пока нет товаров';
+  return (
+    <div className={styles.feedback}>
       <EmptyState
-        heading="h1"
-        title="Каталог мебели"
+        title={title}
+        icon={<SearchX size={36} strokeWidth={1.5} />}
         description={
-          categories.length
-            ? 'Каталог в разработке. Готовим первые коллекции.'
-            : 'Пока нет доступных категорий.'
+          query.search || filtered
+            ? 'Попробуйте изменить запрос или убрать часть фильтров.'
+            : undefined
         }
         action={
-          categories.length > 0 && (
-            <nav className={styles.categories} aria-label="Категории мебели">
-              {categories.map(({ id, name }) => (
-                <Link key={id} to={generatePath(PATHS.category, { categoryId: id })}>
-                  {name}
-                </Link>
-              ))}
-            </nav>
-          )
+          query.search || filtered ? <Link to={PATHS.catalog}>Показать все товары</Link> : undefined
         }
       />
-    </>
+    </div>
   );
 }
 
 export function CatalogLoading() {
   return (
-    <div className={styles.loading}>
-      <Spinner label="Загрузка категорий" />
+    <div className={styles.feedback}>
+      <Spinner label="Загрузка каталога" />
+    </div>
+  );
+}
+
+function LoadError({ retry, loading }: { retry: () => void; loading?: boolean }) {
+  return (
+    <div className={styles.feedback}>
+      <Alert variant="error">Не удалось загрузить каталог. Попробуйте ещё раз.</Alert>
+      <Button onClick={retry} loading={loading}>
+        Повторить
+      </Button>
     </div>
   );
 }
@@ -45,17 +164,10 @@ export function CatalogLoading() {
 export function CatalogError() {
   const { revalidate, state } = useRevalidator();
   return (
-    <EmptyState
-      heading="h1"
-      title="Каталог мебели"
-      action={
-        <>
-          <Alert variant="error">Не удалось загрузить категории.</Alert>
-          <Button onClick={() => void revalidate()} loading={state === 'loading'}>
-            Повторить
-          </Button>
-        </>
-      }
-    />
+    <>
+      <title>Каталог мебели — FurnitureStore</title>
+      <h1>Каталог мебели</h1>
+      <LoadError retry={() => void revalidate()} loading={state === 'loading'} />
+    </>
   );
 }

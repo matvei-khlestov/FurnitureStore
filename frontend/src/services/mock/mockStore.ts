@@ -1,20 +1,40 @@
 import { storageService } from '../storage/storageService';
 import { createSeed, type MockState } from './seed';
-import { isMockState } from './validateState';
+import { isMockState, isStoredState, readReviews } from './validateState';
 import { isMockAuth, readMockAuth } from './mockCredentials';
 
 const STATE_KEY = 'mock:v1';
 
+function addMissing<T extends { id: string }>(saved: T[], additions: T[]) {
+  const ids = new Set(saved.map(({ id }) => id));
+  saved.push(...additions.filter(({ id }) => !ids.has(id)));
+}
+
 function loadState(): MockState {
-  const saved = storageService.read(STATE_KEY, isMockState);
+  const saved = storageService.read(STATE_KEY, isStoredState);
   if (saved) {
-    const state = { ...saved, seedVersion: saved.seedVersion ?? 1, auth: readMockAuth(saved.auth) };
-    if (state.seedVersion === 1) {
-      // Extend the original two-category seed once, preserving any edits and the current session.
-      const { categories, seedVersion } = createSeed();
-      const ids = new Set(state.categories.map(({ id }) => id));
-      state.categories.push(...categories.slice(2).filter(({ id }) => !ids.has(id)));
-      state.seedVersion = seedVersion;
+    const state: MockState = {
+      ...saved,
+      seedVersion: saved.seedVersion ?? 1,
+      auth: readMockAuth(saved.auth),
+      reviews: readReviews(saved),
+    };
+    if (state.seedVersion < 3) {
+      const initial = createSeed();
+      addMissing(state.categories, initial.categories);
+      addMissing(state.materials, initial.materials);
+      addMissing(state.colors, initial.colors);
+      addMissing(state.products, initial.products);
+      if (
+        saved.reviews === undefined &&
+        state.users.some((user) => user.id === '1' && user.email === 'buyer@example.test')
+      ) {
+        state.reviews = initial.reviews.filter(({ productId }) => {
+          const original = initial.products.find(({ id }) => id === productId);
+          return state.products.some(({ id, name }) => id === productId && name === original?.name);
+        });
+      }
+      state.seedVersion = initial.seedVersion;
       storageService.write(STATE_KEY, state);
     }
     return state;
@@ -30,8 +50,9 @@ export async function mockDelay() {
 }
 
 export const mockStore = {
-  async read<T>(select: (state: MockState) => T): Promise<T> {
+  async read<T>(select: (state: MockState) => T, signal?: AbortSignal): Promise<T> {
     await mockDelay();
+    signal?.throwIfAborted();
     return select(loadState());
   },
 

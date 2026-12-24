@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Шкаф для одежды</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="210" rx="118" ry="12" fill="url(#shadow)"/>
+  <rect x="116" y="42" width="148" height="168" rx="1" fill="#795636"/>
+  <rect x="108" y="34" width="164" height="169" rx="2" fill="#755838"/>
+  <g transform="translate(110 36)">
+    <rect width="79" height="165" rx="1" fill="url(#oak)"/>
+    <rect x="5" y="6" width="69" height="153" rx="2" stroke="#755536" stroke-opacity=".35"/>
+    <path d="M68 66v36" stroke="#423e30" stroke-width="3" stroke-linecap="round"/>
+    <path d="M68 66v35" stroke="#e5c694" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(190 36)">
+    <rect width="79" height="165" rx="1" fill="url(#oak)"/>
+    <rect x="5" y="6" width="69" height="153" rx="2" stroke="#755536" stroke-opacity=".35"/>
+    <path d="M11 66v36" stroke="#423e30" stroke-width="3" stroke-linecap="round"/>
+    <path d="M11 66v35" stroke="#e5c694" stroke-width="1.3"/>
+  </g>
+  <path d="M88 34h30M88 210h30M94 27V217M90 38l8-8M90 214l8-8M110 27v-18M270 27v-18M101 18H279M106 22l8-8M266 22l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

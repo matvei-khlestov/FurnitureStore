@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Открытый книжный стеллаж</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#f6cfb0"/><stop offset="0.21" stop-color="#d49471"/><stop offset="0.76" stop-color="#b56448"/><stop offset="1" stop-color="#80412d"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="209" rx="143" ry="12" fill="url(#shadow)"/>
+  <path d="M92 39v170M288 39v170" stroke="#765536" stroke-width="11"/>
+  <path d="M90 39v170M286 39v170" stroke="url(#oak)" stroke-width="6"/>
+  <path d="M225 43v49M150 91v48M214 140v50" stroke="#73492f" stroke-width="9"/>
+  <path d="M111 53h10v34h-10zM125 58h13v29h-13z" fill="#86947b"/>
+  <path d="M140 52h7v35h-7zM155 59l7-3 13 29-8 3z" fill="#be875e"/>
+  <path d="M225 134v-32h42v32z" fill="#d9c0a2"/><path d="M239 116h14" stroke="#795b3f" stroke-width="3"/>
+  <path d="M128 151h12v10q15 7 11 19q-4 9-17 9t-17-9q-4-12 11-19Z" fill="url(#fabric)"/>
+  <path d="M224 180h48" stroke="#ae7453" stroke-width="9"/><path d="M230 171h38" stroke="#8e9c85" stroke-width="9"/>
+  <rect x="85" y="37" width="210" height="8" rx="1" fill="url(#oak)" stroke="#795536"/>
+  <rect x="85" y="86" width="210" height="8" rx="1" fill="url(#oak)" stroke="#795536"/>
+  <rect x="85" y="135" width="210" height="8" rx="1" fill="url(#oak)" stroke="#795536"/>
+  <rect x="85" y="184" width="210" height="8" rx="1" fill="url(#oak)" stroke="#795536"/>
+  <path d="M63 37h30M63 209h30M69 30V216M65 41l8-8M65 213l8-8M85 30v-18M295 30v-18M76 21H304M81 25l8-8M291 25l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

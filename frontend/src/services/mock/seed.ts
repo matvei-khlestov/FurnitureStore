@@ -1,8 +1,12 @@
 import type { Category, Color, Material, Product } from '../../types/product.types';
+import type { ProductReview } from '../../types/review.types';
 import type { UserProfile } from '../../types/user.types';
+import { createCatalogProducts, createCatalogReviews } from './catalogSeed';
 import { createMockAuth, type MockAuthData } from './mockCredentials';
 
-type StoredProduct = Omit<
+export type StoredReview = Omit<ProductReview, 'authorName'> & { userId: string };
+
+export type StoredProduct = Omit<
   Product,
   'categoryName' | 'materials' | 'colors' | 'reviewCount' | 'averageRating'
 > & {
@@ -16,6 +20,7 @@ export interface MockState {
   materials: Material[];
   colors: Color[];
   products: StoredProduct[];
+  reviews: StoredReview[];
   users: UserProfile[];
   auth: MockAuthData;
 }
@@ -27,7 +32,8 @@ const TIMESTAMPS = {
 
 export function createSeed(): MockState {
   return {
-    seedVersion: 2,
+    seedVersion: 3,
+    reviews: createCatalogReviews(),
     auth: createMockAuth(),
     users: [
       {
@@ -120,11 +126,18 @@ export function createSeed(): MockState {
       { id: '1', name: 'Велюр', description: 'Мягкая ткань с коротким ворсом', isActive: true },
       { id: '2', name: 'Рогожка', description: 'Плотная фактурная ткань', isActive: true },
       { id: '3', name: 'Букле', description: 'Ткань с петельчатой текстурой', isActive: true },
+      { id: '4', name: 'Дуб', description: 'Массив дуба', isActive: true },
+      { id: '5', name: 'Ясень', description: 'Массив ясеня', isActive: true },
+      { id: '6', name: 'МДФ', description: 'Плита с декоративным покрытием', isActive: true },
     ],
     colors: [
       { id: '1', name: 'Песочный', hexCode: '#D6C6B8', isActive: true },
       { id: '2', name: 'Шалфей', hexCode: '#858E78', isActive: true },
       { id: '3', name: 'Графит', hexCode: '#525450', isActive: true },
+      { id: '4', name: 'Молочный', hexCode: '#F6F0DF', isActive: true },
+      { id: '5', name: 'Орех', hexCode: '#885A3E', isActive: true },
+      { id: '6', name: 'Терракотовый', hexCode: '#B76548', isActive: true },
+      { id: '7', name: 'Натуральный дуб', hexCode: '#D5AA7D', isActive: true },
     ],
     products: [
       {
@@ -198,6 +211,7 @@ export function createSeed(): MockState {
           },
         ],
       },
+      ...createCatalogProducts(),
     ],
   };
 }

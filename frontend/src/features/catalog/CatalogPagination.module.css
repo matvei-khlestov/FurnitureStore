@@ -1,0 +1,28 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.pagination > * {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-width: 0;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.pagination a:hover {
+  background: var(--color-soft);
+}
+.pagination [aria-current] {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+.pagination button:disabled {
+  color: var(--color-control);
+  opacity: 0.6;
+}
