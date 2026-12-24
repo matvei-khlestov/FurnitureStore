@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Кресло «Сканди», вид сбоку</title>
+  <defs>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#fffbf1"/><stop offset="0.21" stop-color="#e9d8bd"/><stop offset="0.76" stop-color="#c7ac8e"/><stop offset="1" stop-color="#94765b"/></linearGradient>
+    <linearGradient id="curve" x2="1" y2="0.08"><stop offset="0" stop-color="#c7ac8e"/><stop offset="0.21" stop-color="#fffbf1"/><stop offset="0.76" stop-color="#e9d8bd"/><stop offset="1" stop-color="#94765b"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="203" rx="121" ry="12" fill="url(#shadow)"/>
+  <path d="M126.5 173h15l-10.9 30h-7.2Z" fill="url(#edge)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M133 176l-7 25" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M238.5 173h15l3.1 30h-7.2Z" fill="url(#edge)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M245 176l7 25" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M123 174L108 56Q104 37 119 37Q130 37 132 50L155 173Z" data-surface="roll" fill="url(#curve)" stroke="#94765b" stroke-width="0.8"/>
+  <path d="M112 60l9 45" stroke="#fff6df" stroke-width="1.3" opacity="0.7"/>
+  <g transform="rotate(-10 151 126)">
+      <rect x="132" y="40" width="36" height="102" rx="17" data-surface="face" fill="url(#fabric)" stroke="#94765b" stroke-width="0.8"/>
+      <rect x="135" y="43" width="30" height="96" rx="15" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+      <path d="M149 137q1 4 2 0" stroke="#94765b" stroke-width="1" opacity="0.4"/>
+    </g>
+  <rect x="128" y="152" width="140" height="25" rx="6" data-surface="edge" fill="#94765b"/>
+  <rect x="149" y="126" width="121" height="32" rx="10" data-surface="face" fill="url(#fabric)" stroke="#94765b" stroke-width="0.8"/>
+  <rect x="152" y="129" width="115" height="26" rx="8" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M159 153q50.5 4 101 0" stroke="#94765b" stroke-width="1" opacity="0.4"/>
+  <path d="M122 165L117 85Q117 69 132 77C161 98 165 108 252 106Q273 105 273 121V164Q273 177 260 177H135Q123 177 122 165Z" data-surface="face" fill="url(#fabric)" stroke="#94765b" stroke-width="0.8"/>
+  <path d="M123 89Q122 75 132 82C161 104 165 113 251 111Q269 110 269 126" stroke="#fff6df" stroke-width="1.45" opacity="0.75"/>
+  <path d="M128 87L133 162Q133 171 142 171H258Q267 171 267 160V120" stroke="#94765b" stroke-width="1" opacity="0.53"/>
+  <path d="M85 37h30M85 203h30M91 30V210M87 41l8-8M87 207l8-8M107 30v-18M273 30v-18M98 21H282M103 25l8-8M269 25l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

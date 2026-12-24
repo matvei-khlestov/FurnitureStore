@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Семейный», вид сверху</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="197" rx="186.76" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="29" y="52" width="322" height="146" rx="19" data-surface="edge" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="31" y="53" width="318" height="141" rx="19" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.65"/>
+  <rect x="34" y="56" width="312" height="135" rx="16" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <g transform="translate(41 62)">
+      <path d="M3 6.71q62.58 -2 160.92 0t119.2 0M59.6 22.57Q154.96 24.57 294 22.57M7 12.81q149 2 193.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 8.24q86.42 -2 184.76 .3M163.9 25.01h110.26" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <g transform="translate(41 92.5)">
+      <path d="M3 6.71q62.58 -2 160.92 0t119.2 0M59.6 22.57Q154.96 24.57 294 22.57M7 12.81q149 2 193.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 8.24q86.42 -2 184.76 .3M163.9 25.01h110.26" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M36 91.5h308" stroke="#735036" stroke-width="0.9" opacity="0.46"/>
+  <g transform="translate(41 123)">
+      <path d="M3 6.71q62.58 -2 160.92 0t119.2 0M59.6 22.57Q154.96 24.57 294 22.57M7 12.81q149 2 193.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 8.24q86.42 -2 184.76 .3M163.9 25.01h110.26" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M36 122h308" stroke="#735036" stroke-width="0.9" opacity="0.46"/>
+  <g transform="translate(41 153.5)">
+      <path d="M3 6.71q62.58 -2 160.92 0t119.2 0M59.6 22.57Q154.96 24.57 294 22.57M7 12.81q149 2 193.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 8.24q86.42 -2 184.76 .3M163.9 25.01h110.26" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M36 152.5h308" stroke="#735036" stroke-width="0.9" opacity="0.46"/>
+  <path d="M7 52h30M7 198h30M13 45V205M9 56l8-8M9 202l8-8M29 45v-18M351 45v-18M20 36H360M25 40l8-8M347 40l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

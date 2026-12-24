@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Тумба «Жемчуг», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#fffef9"/><stop offset="0.21" stop-color="#f9f2e7"/><stop offset="0.76" stop-color="#e4d8c6"/><stop offset="1" stop-color="#c1ad8e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="203" rx="107" ry="12" fill="url(#shadow)"/>
+  <path d="M130.5 175h15l-3.9 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M137 178l0 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M234.5 175h15l-3.9 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M241 178l0 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="121" y="61" width="134" height="119" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="123" y="65" width="129" height="112" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(123 66) matrix(0 1 1 0 0 0)">
+      <path d="M3 28.38q23.31 -2 59.94 0t44.4 0M22.2 95.46Q57.72 97.46 107 95.46M7 54.18q55.5 2 72.15 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 34.83q32.19 -2 68.82 .3M61.05 105.78h41.07" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M127 67V176" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="253" y="66" width="6" height="54.5" rx="1" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="253" y="121.5" width="6" height="54.5" rx="1" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="120" y="61" width="140" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M122 62h136" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M99 61h30M99 203h30M105 54V210M101 65l8-8M101 207l8-8M121 54v-18M259 54v-18M112 45H268M117 49l8-8M255 49l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

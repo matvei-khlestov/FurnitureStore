@@ -1,0 +1,50 @@
+<svg data-color="#858E78" data-material="Рогожка" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Диван «Берег», вид спереди</title>
+  <defs>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <linearGradient id="curve" x2="1" y2="0.08"><stop offset="0" stop-color="#809071"/><stop offset="0.21" stop-color="#d6dcc8"/><stop offset="0.76" stop-color="#a6b499"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="203" rx="186" ry="12" fill="url(#shadow)"/>
+  <path d="M36.5 173h15l-7.9 30h-7.2Z" fill="url(#edge)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M43 176l-4 25" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M328.5 173h15l0.1 30h-7.2Z" fill="url(#edge)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M335 176l4 25" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="33" y="89" width="314" height="88" rx="14" data-surface="edge" fill="#495b46"/>
+  <rect x="35" y="150" width="310" height="27" rx="7" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="45" y="76" width="95.67" height="76" rx="14" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="48" y="79" width="89.67" height="70" rx="12" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M59 147q33.83 4 67.67 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="141.67" y="76" width="95.67" height="76" rx="14" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="144.67" y="79" width="89.67" height="70" rx="12" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M155.67 147q33.83 4 67.67 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="238.33" y="76" width="95.67" height="76" rx="14" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="241.33" y="79" width="89.67" height="70" rx="12" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M252.33 147q33.83 4 67.67 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="48" y="136" width="93.67" height="24" rx="11" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="51" y="139" width="87.67" height="18" rx="9" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M59 155q35.83 4 71.67 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="142.67" y="136" width="93.67" height="24" rx="11" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="145.67" y="139" width="87.67" height="18" rx="9" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M153.67 155q35.83 4 71.67 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="237.33" y="136" width="93.67" height="24" rx="11" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="240.33" y="139" width="87.67" height="18" rx="9" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M248.33 155q35.83 4 71.67 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="27" y="121" width="25" height="56" rx="11.5" data-surface="roll" fill="url(#curve)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="27" y="131" width="25" height="46" rx="11" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="30" y="134" width="19" height="40" rx="9" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M38 172q1.5 4 3 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <rect x="328" y="121" width="25" height="56" rx="11.5" data-surface="roll" fill="url(#curve)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="328" y="131" width="25" height="46" rx="11" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="331" y="134" width="19" height="40" rx="9" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M339 172q1.5 4 3 0" stroke="#495b46" stroke-width="1" opacity="0.4"/>
+  <g transform="translate(84 123) rotate(-12) scale(0.83)">
+      <path d="M-20 -20Q0 -15 20 -20Q16 0 20 20Q0 16 -20 20Q-16 0 -20 -20Z" fill="#ecd1ad" stroke="#956854" stroke-width="0.8"/>
+      <path d="M-17 -17L-8 -10M17 17L10 8M17 -17L9 -10M-17 17L-8 9" stroke="#b38657" stroke-width="1" opacity="0.6"/>
+      <path d="M-17 -18Q0 -12 17 -18M-17 -17Q-12 0 -17 17" stroke="#fff6df" stroke-width="1"/>
+    </g>
+  <path d="M5 76h30M5 203h30M11 69V210M7 80l8-8M7 207l8-8M27 69v-18M353 69v-18M18 60H362M23 64l8-8M349 64l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

@@ -4,6 +4,7 @@ import type { User } from '../types/user.types';
 
 export interface AuthContextValue {
   user: User | null;
+  accessToken?: string;
   isAuthenticated: boolean;
   isInitializing: boolean;
   canRemember: boolean;

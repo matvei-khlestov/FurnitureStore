@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Комод «Мята», вид под углом</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="216.92" rx="147.65" ry="12" fill="url(#shadow)"/>
+  <path d="M276.65 173.3h12l-3 30.04h-7Z" data-surface="edge" fill="#553626" stroke="#735036" stroke-width="0.8"/>
+  <g transform="matrix(0.54 -0.19 0 0.93 247.65 83)">
+      <rect x="0" y="0" width="95" height="116" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 20.46q23.52 -2 60.48 0t44.8 0M22.4 68.82Q58.24 70.82 108 68.82M7 39.06q56 2 72.8 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 25.11q32.48 -2 69.44 .3M61.6 76.26h41.44" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="95" height="116" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.85 0.05 0 0.93 3 14.46)">
+      <path d="M91 58L289 58l60 -22.61H151Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M98 57h189" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.33 1 151 40)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.97q39.06 -2 100.44 0t74.4 0M37.2 9.99Q96.72 11.99 182 9.99M7 5.67q93 2 120.9 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 3.65q53.94 -2 115.32 .3M102.3 11.07h68.82" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <path d="M100.5 169h15l-7.9 33h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+      <path d="M107 172l-4 28" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+      <path d="M264.5 169h15l0.1 33h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+      <path d="M271 172l4 28" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+      <rect x="91" y="58" width="198" height="116" rx="3" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="94" y="62" width="192" height="109" rx="1" fill="#54392a"/>
+      <rect x="96" y="64" width="188" height="33.53" rx="5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M99 66h182" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <ellipse cx="190" cy="80.77" rx="4" ry="4" fill="#ecd1a0" stroke="#735036" stroke-width="0.8"/>
+      <rect x="96" y="99.33" width="188" height="33.53" rx="5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M99 101.33h182" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <ellipse cx="190" cy="116.1" rx="4" ry="4" fill="#ecd1a0" stroke="#735036" stroke-width="0.8"/>
+      <rect x="96" y="134.67" width="188" height="33.53" rx="5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M99 136.67h182" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <ellipse cx="190" cy="151.43" rx="4" ry="4" fill="#ecd1a0" stroke="#735036" stroke-width="0.8"/>
+      <path d="M93 60h194" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+    </g>
+  <path d="M58.35 55h30M58.35 216.92h30M64.35 48V223.92M60.35 59l8-8M60.35 220.92l8-8M80.35 48v-18M299.65 48v-18M71.35 39H308.65M76.35 43l8-8M295.65 43l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

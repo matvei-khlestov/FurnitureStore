@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стул «Силуэт», вид сверху</title>
+  <defs>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <linearGradient id="cushion" x2="0.18" y2="1"><stop offset="0" stop-color="#809071"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#d6dcc8"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="200.88" rx="98.66" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="104.95" y="68.12" width="170.1" height="133.76" rx="13" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="106.95" y="66.12" width="166.1" height="130.76" rx="10" data-surface="seat" fill="url(#cushion)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="112.95" y="72.12" width="154.1" height="118.76" rx="7" stroke="#fff6df" stroke-width="1" opacity="0.69"/>
+  <path d="M104.95 68.12Q190 28.12 275.05 68.12q4 18 -10 18Q190 54.12 114.95 86.12q-14 0 -10 -18Z" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <path d="M108.95 71.12Q190 34.12 271.05 71.12" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+  <path d="M117.95 179.88Q190 190.88 262.05 179.88" stroke="#495b46" stroke-width="0.9" opacity="0.5"/>
+  <path d="M82.95 48.12h30M82.95 201.88h30M88.95 41.12V208.88M84.95 52.12l8-8M84.95 205.88l8-8M104.95 41.12v-18M275.05 41.12v-18M95.95 32.12H284.05M100.95 36.12l8-8M271.05 36.12l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

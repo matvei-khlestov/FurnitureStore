@@ -1,0 +1,36 @@
+<svg data-color="#D5AA7D" data-material="Дуб" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Семейный», вид спереди</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="186" ry="12" fill="url(#shadow)"/>
+  <path d="M70 99h25l-5 100h-22Z" data-surface="edge" fill="#98643e"/>
+  <path d="M65 99h22l-5 103h-22Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(63 104) matrix(0 1 1 0 0 0)">
+      <path d="M3 4.84q19.53 -2 50.22 0t37.2 0M18.6 16.28Q48.36 18.28 89 16.28M7 9.24q46.5 2 60.45 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 5.94q26.97 -2 57.66 .3M51.15 18.04h34.41" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M62 197h18" stroke="#735036" stroke-width="1"/>
+  <path d="M298 99h25l5 100h-22Z" data-surface="edge" fill="#98643e"/>
+  <path d="M293 99h22l5 103h-22Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(295 104) matrix(0 1 1 0 0 0)">
+      <path d="M3 4.84q19.53 -2 50.22 0t37.2 0M18.6 16.28Q48.36 18.28 89 16.28M7 9.24q46.5 2 60.45 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 5.94q26.97 -2 57.66 .3M51.15 18.04h34.41" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M300 197h18" stroke="#735036" stroke-width="1"/>
+  <rect x="87" y="165.95" width="206" height="10" rx="1" data-surface="edge" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="69" y="99" width="242" height="14" rx="2" data-surface="edge" fill="#aa7444" stroke="#735036" stroke-width="0.8"/>
+  <path d="M29 89l48 -14H303L351 89Z" data-surface="top" fill="#edc897" stroke="#735036" stroke-width="0.8"/>
+  <path d="M77 78H303" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <rect x="29" y="86" width="322" height="16" rx="5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M33 88h314" stroke="#fff6df" stroke-width="1.2" opacity="0.82"/>
+  <g transform="translate(34 88)">
+      <path d="M3 2.86q65.52 -2 168.48 0t124.8 0M62.4 9.62Q162.24 11.62 308 9.62M7 5.46q156 2 202.8 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 3.51q90.48 -2 193.44 .3M171.6 10.66h115.44" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M7 75h30M7 202h30M13 68V209M9 79l8-8M9 206l8-8M29 68v-18M351 68v-18M20 59H360M25 63l8-8M347 63l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

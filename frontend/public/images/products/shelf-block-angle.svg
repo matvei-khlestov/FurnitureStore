@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стеллаж «Квартал», вид под углом</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="210.6" rx="148.8" ry="12" fill="url(#shadow)"/>
+  <g transform="matrix(0.46 -0.17 0 0.88 290.63 48.54)">
+      <rect x="0" y="0" width="9" height="170" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 1.54q34.86 -2 89.64 0t66.4 0M33.2 5.18Q86.32 7.18 162 5.18M7 2.94q83 2 107.9 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 1.89q48.14 -2 102.92 .3M91.3 5.74h61.42" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="9" height="170" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 256.8 61)">
+      <rect x="0" y="0" width="9" height="170" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 1.54q34.86 -2 89.64 0t66.4 0M33.2 5.18Q86.32 7.18 162 5.18M7 2.94q83 2 107.9 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 1.89q48.14 -2 102.92 .3M91.3 5.74h61.42" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="9" height="170" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 262.8 61)">
+      <rect x="0" y="0" width="82" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 17.6q0.84 -2 2.16 0t1.6 0M0.8 59.2Q2.08 61.2 0 59.2M7 33.6q2 2 2.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 21.6q1.16 -2 2.48 .3M2.2 65.6h1.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="82" height="8" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 262.8 94)">
+      <rect x="0" y="0" width="82" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 17.6q0.84 -2 2.16 0t1.6 0M0.8 59.2Q2.08 61.2 0 59.2M7 33.6q2 2 2.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 21.6q1.16 -2 2.48 .3M2.2 65.6h1.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="82" height="8" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 262.8 127)">
+      <rect x="0" y="0" width="82" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 17.6q0.84 -2 2.16 0t1.6 0M0.8 59.2Q2.08 61.2 0 59.2M7 33.6q2 2 2.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 21.6q1.16 -2 2.48 .3M2.2 65.6h1.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="82" height="8" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 262.8 160)">
+      <rect x="0" y="0" width="82" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 17.6q0.84 -2 2.16 0t1.6 0M0.8 59.2Q2.08 61.2 0 59.2M7 33.6q2 2 2.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 21.6q1.16 -2 2.48 .3M2.2 65.6h1.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="82" height="8" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 262.8 193)">
+      <rect x="0" y="0" width="82" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 17.6q0.84 -2 2.16 0t1.6 0M0.8 59.2Q2.08 61.2 0 59.2M7 33.6q2 2 2.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 21.6q1.16 -2 2.48 .3M2.2 65.6h1.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="82" height="8" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 109.2 35)">
+      <rect x="0" y="0" width="8" height="37.5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 1.32q7.04 -2 18.09 0t13.4 0M6.7 4.44Q17.42 6.44 29.5 4.44M7 2.52q16.75 2 21.78 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 1.62q9.72 -2 20.77 .3M18.43 4.92h12.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="8" height="37.5" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 109.2 68)">
+      <rect x="0" y="0" width="8" height="37.5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 1.32q7.04 -2 18.09 0t13.4 0M6.7 4.44Q17.42 6.44 29.5 4.44M7 2.52q16.75 2 21.78 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 1.62q9.72 -2 20.77 .3M18.43 4.92h12.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="8" height="37.5" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 109.2 101)">
+      <rect x="0" y="0" width="8" height="37.5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 1.32q7.04 -2 18.09 0t13.4 0M6.7 4.44Q17.42 6.44 29.5 4.44M7 2.52q16.75 2 21.78 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 1.62q9.72 -2 20.77 .3M18.43 4.92h12.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="8" height="37.5" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.46 -0.17 0 0.88 109.2 134)">
+      <rect x="0" y="0" width="8" height="37.5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 1.32q7.04 -2 18.09 0t13.4 0M6.7 4.44Q17.42 6.44 29.5 4.44M7 2.52q16.75 2 21.78 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 1.62q9.72 -2 20.77 .3M18.43 4.92h12.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="8" height="37.5" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.85 0.06 0 0.88 9.5 11)">
+      <path d="M82 38L298 38l44.71 -18.73H126.71Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M89 37h207" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.19 1 126.71 24)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.31q42.84 -2 110.16 0t81.6 0M40.8 7.77Q106.08 9.77 200 7.77M7 4.41q102 2 132.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 2.84q59.16 -2 126.48 .3M112.2 8.61h75.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <path d="M82 75.5L298 75.5l44.71 -18.73H126.71Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M89 74.5h207" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.19 1 126.71 61.5)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.31q42.84 -2 110.16 0t81.6 0M40.8 7.77Q106.08 9.77 200 7.77M7 4.41q102 2 132.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 2.84q59.16 -2 126.48 .3M112.2 8.61h75.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <path d="M82 113L298 113l44.71 -18.73H126.71Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M89 112h207" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.19 1 126.71 99)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.31q42.84 -2 110.16 0t81.6 0M40.8 7.77Q106.08 9.77 200 7.77M7 4.41q102 2 132.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 2.84q59.16 -2 126.48 .3M112.2 8.61h75.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <path d="M82 150.5L298 150.5l44.71 -18.73H126.71Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M89 149.5h207" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.19 1 126.71 136.5)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.31q42.84 -2 110.16 0t81.6 0M40.8 7.77Q106.08 9.77 200 7.77M7 4.41q102 2 132.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 2.84q59.16 -2 126.48 .3M112.2 8.61h75.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <path d="M82 188L298 188l44.71 -18.73H126.71Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M89 187h207" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.19 1 126.71 174)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.31q42.84 -2 110.16 0t81.6 0M40.8 7.77Q106.08 9.77 200 7.77M7 4.41q102 2 132.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 2.84q59.16 -2 126.48 .3M112.2 8.61h75.48" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <rect x="86" y="38" width="8" height="170" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="286" y="38" width="8" height="170" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="175.2" y="43" width="8" height="37.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="98" y="50.5" width="7" height="25" rx="1" fill="#bcc7b5"/>
+      <rect x="106" y="53.5" width="9" height="22" rx="1" fill="#87997c"/>
+      <rect x="117" y="48.5" width="6" height="27" rx="1" fill="#bf8163"/>
+      <path d="M131 75.5l-6 -19 6 -2 6 21Z" fill="#dda36b"/>
+      <rect x="211.92" y="80.5" width="8" height="37.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="243" y="92" width="34" height="21" rx="1" fill="#d7c0a3"/>
+      <rect x="255" y="100" width="11" height="2" rx="1" fill="#735036"/>
+      <rect x="175.2" y="118" width="8" height="37.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="98" y="125.5" width="7" height="25" rx="1" fill="#bcc7b5"/>
+      <rect x="106" y="128.5" width="9" height="22" rx="1" fill="#87997c"/>
+      <rect x="117" y="123.5" width="6" height="27" rx="1" fill="#bf8163"/>
+      <path d="M131 150.5l-6 -19 6 -2 6 21Z" fill="#dda36b"/>
+      <rect x="211.92" y="155.5" width="8" height="37.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="238" y="181" width="37" height="7" rx="1" fill="#bd8865"/>
+      <rect x="242" y="175" width="30" height="6" rx="1" fill="#9baf97"/>
+      <rect x="82" y="38" width="216" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M83 39h214" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+      <rect x="82" y="75.5" width="216" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M83 76.5h214" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+      <rect x="82" y="113" width="216" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M83 114h214" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+      <rect x="82" y="150.5" width="216" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M83 151.5h214" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+      <rect x="82" y="188" width="216" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M83 189h214" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+    </g>
+  <path d="M57.2 35h30M57.2 210.6h30M63.2 28V217.6M59.2 39l8-8M59.2 214.6l8-8M79.2 28v-18M300.8 28v-18M70.2 19H309.8M75.2 23l8-8M296.8 23l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

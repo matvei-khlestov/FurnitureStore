@@ -1,3 +1,4 @@
+import type { Product, ProductPrice } from '../../types/product.types';
 import type { CatalogServices } from '../catalogServices';
 import { DEFAULT_PAGE_SIZE, normalizeSearch } from '../../features/catalog/productQuery';
 import {
@@ -7,8 +8,17 @@ import {
   isColorList,
   isProduct,
   isProductPage,
+  isProductMaterials,
+  isProductColors,
+  isProductImages,
+  isProductParameters,
+  isProductPrice,
 } from '../catalogValidation';
 import { httpRequest } from './httpClient';
+
+function productPath(id: string) {
+  return '/products/' + encodeURIComponent(id);
+}
 
 export const restCatalog: CatalogServices = {
   categoryService: {
@@ -43,6 +53,26 @@ export const restCatalog: CatalogServices = {
       if (term) query.set('search', term);
       return httpRequest('/products', { query, signal, validate: isProductPage });
     },
-    getById: (id) => httpRequest('/products/' + encodeURIComponent(id), { validate: isProduct }),
+    getById: (id, signal) =>
+      httpRequest(productPath(id), {
+        signal,
+        validate: (value): value is Product => isProduct(value) && value.id === id,
+      }),
+    getMaterials: (id, signal) =>
+      httpRequest(productPath(id) + '/materials', { signal, validate: isProductMaterials }),
+    getColors: (id, signal) =>
+      httpRequest(productPath(id) + '/colors', { signal, validate: isProductColors }),
+    getParameters: (id, signal) =>
+      httpRequest(productPath(id) + '/parameters', { signal, validate: isProductParameters }),
+    getImages: (id, signal) =>
+      httpRequest(productPath(id) + '/images', { signal, validate: isProductImages }),
+    calculatePrice: (id, { materialId, colorId, parameterValueIds, quantity }, signal) =>
+      httpRequest(productPath(id) + '/calculate-price', {
+        method: 'POST',
+        signal,
+        body: { materialId, colorId, parameterValueIds, quantity },
+        validate: (value): value is ProductPrice =>
+          isProductPrice(value) && value.productId === id && value.quantity === quantity,
+      }),
   },
 };

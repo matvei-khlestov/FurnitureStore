@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стеллаж «Воздух», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="209" rx="72" ry="12" fill="url(#shadow)"/>
+  <rect x="160" y="37" width="8" height="172" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="212" y="37" width="8" height="172" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="167" y="61" width="7" height="25" rx="1" fill="#bcc7b5"/>
+  <rect x="175" y="64" width="9" height="22" rx="1" fill="#87997c"/>
+  <rect x="186" y="59" width="6" height="27" rx="1" fill="#bf8163"/>
+  <path d="M200 86l-6 -19 6 -2 6 21Z" fill="#dda36b"/>
+  <rect x="178" y="114" width="34" height="21" rx="1" fill="#d7c0a3"/>
+  <rect x="190" y="122" width="11" height="2" rx="1" fill="#735036"/>
+  <rect x="166" y="177" width="37" height="7" rx="1" fill="#bd8865"/>
+  <rect x="170" y="171" width="30" height="6" rx="1" fill="#9baf97"/>
+  <rect x="156" y="37" width="68" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M157 38h66" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="156" y="86" width="68" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M157 87h66" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="156" y="135" width="68" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M157 136h66" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="156" y="184" width="68" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M157 185h66" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <path d="M134 37h30M134 209h30M140 30V216M136 41l8-8M136 213l8-8M156 30v-18M224 30v-18M147 21H233M152 25l8-8M220 25l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

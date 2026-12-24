@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Тумба «Терра», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="98.5" ry="12" fill="url(#shadow)"/>
+  <path d="M139 168h15l-7.9 34h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M145.5 171l-4 29" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M226 168h15l0.1 34h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M232.5 171l4 29" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="129.5" y="71" width="117" height="102" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="131.5" y="75" width="112" height="95" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(131.5 76) matrix(0 1 1 0 0 0)">
+      <path d="M3 24.64q19.74 -2 50.76 0t37.6 0M18.8 82.88Q48.88 84.88 90 82.88M7 47.04q47 2 61.1 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 30.24q27.26 -2 58.28 .3M51.7 91.84h34.78" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M135.5 77V169" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="244.5" y="123" width="6" height="46" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="250.5" y="144" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="128.5" y="71" width="123" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M130.5 72h119" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M107.5 71h30M107.5 202h30M113.5 64V209M109.5 75l8-8M109.5 206l8-8M129.5 64v-18M250.5 64v-18M120.5 55H259.5M125.5 59l8-8M246.5 59l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

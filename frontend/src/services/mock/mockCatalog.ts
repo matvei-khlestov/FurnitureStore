@@ -12,9 +12,10 @@ import {
   MAX_PAGE_SIZE,
   normalizeSearch,
 } from '../../features/catalog/productQuery';
-import type { Category, ProductQuery, ProductSummary } from '../../types/product.types';
+import type { Category, Product, ProductQuery, ProductSummary } from '../../types/product.types';
 import { ApiError } from '../api/ApiError';
 import type { CatalogServices } from '../catalogServices';
+import { calculateProductPrice } from './calculateProductPrice';
 import { mockStore } from './mockStore';
 import type { MockState, StoredReview } from './seed';
 
@@ -113,7 +114,7 @@ function getProducts(
       categoryId: item.categoryId,
       basePrice: item.basePrice,
       isActive: item.isActive,
-      mainImageUrl: url ? (SKETCHES[url] ?? url) : null,
+      mainImageUrl: url ?? null,
       ...getRating(state.reviews, item.id),
     };
   });
@@ -124,6 +125,38 @@ function getProducts(
     totalElements: matches.length,
     totalPages: Math.ceil(matches.length / size),
   };
+}
+
+export function requireActiveProduct({ products, categories }: MockState, id: string) {
+  const product = products.find((entry) => entry.isActive && entry.id === id);
+  const category = categories.find((entry) => entry.isActive && entry.id === product?.categoryId);
+  if (!product || !category) throw notFound('products/' + id);
+  return { product, category };
+}
+
+function getActiveProduct(state: MockState, id: string): Product {
+  const { materials, colors, reviews } = state;
+  const { product, category } = requireActiveProduct(state, id);
+  return {
+    ...product,
+    categoryName: category.name,
+    ...getRating(reviews, id),
+    images: product.images.toSorted((a, b) => a.displayOrder - b.displayOrder),
+    materials: product.materials.flatMap(({ materialId, priceModifier }) => {
+      const item = materials.find((entry) => entry.isActive && entry.id === materialId);
+      return item
+        ? [{ id: item.id, name: item.name, description: item.description, priceModifier }]
+        : [];
+    }),
+    colors: product.colors.flatMap(({ colorId, priceModifier }) => {
+      const item = colors.find((entry) => entry.isActive && entry.id === colorId);
+      return item ? [{ id: item.id, name: item.name, hexCode: item.hexCode, priceModifier }] : [];
+    }),
+  };
+}
+
+function readProduct(id: string, signal?: AbortSignal) {
+  return readCatalog('products/' + id, (state) => getActiveProduct(state, id), signal);
 }
 
 export const mockCatalog: CatalogServices = {
@@ -156,32 +189,17 @@ export const mockCatalog: CatalogServices = {
   productService: {
     getAll: (query = {}, signal) =>
       readCatalog('products', (state) => getProducts(state, query), signal),
-    getById: (id) =>
-      readCatalog('products/' + id, ({ products, categories, materials, colors, reviews }) => {
-        const product = products.find((entry) => entry.isActive && entry.id === id);
-        const category = categories.find(
-          (entry) => entry.isActive && entry.id === product?.categoryId,
-        );
-        if (!product || !category) throw notFound('products/' + id);
 
-        return {
-          ...product,
-          categoryName: category.name,
-          ...getRating(reviews, id),
-          images: product.images.toSorted((a, b) => a.displayOrder - b.displayOrder),
-          materials: product.materials.flatMap(({ materialId, priceModifier }) => {
-            const item = materials.find((entry) => entry.isActive && entry.id === materialId);
-            return item
-              ? [{ id: item.id, name: item.name, description: item.description, priceModifier }]
-              : [];
-          }),
-          colors: product.colors.flatMap(({ colorId, priceModifier }) => {
-            const item = colors.find((entry) => entry.isActive && entry.id === colorId);
-            return item
-              ? [{ id: item.id, name: item.name, hexCode: item.hexCode, priceModifier }]
-              : [];
-          }),
-        };
-      }),
+    getById: readProduct,
+    getMaterials: async (id, signal) => (await readProduct(id, signal)).materials,
+    getColors: async (id, signal) => (await readProduct(id, signal)).colors,
+    getImages: async (id, signal) => (await readProduct(id, signal)).images,
+    getParameters: async (id, signal) => (await readProduct(id, signal)).parameters,
+    calculatePrice: (id, configuration, signal) =>
+      readCatalog(
+        'products/' + id + '/calculate-price',
+        (state) => calculateProductPrice(getActiveProduct(state, id), configuration),
+        signal,
+      ),
   },
 };

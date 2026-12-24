@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Комод «Линия», вид под углом</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="217.34" rx="165.5" ry="12" fill="url(#shadow)"/>
+  <path d="M294.5 178.37h12l-3 25.39h-7Z" data-surface="edge" fill="#98643e" stroke="#735036" stroke-width="0.8"/>
+  <g transform="matrix(0.52 -0.18 0 0.93 265.5 89)">
+      <rect x="0" y="0" width="99" height="115" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 21.34q23.31 -2 59.94 0t44.4 0M22.2 71.78Q57.72 73.78 107 71.78M7 40.74q55.5 2 72.15 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 26.19q32.19 -2 68.82 .3M61.05 79.54h41.07" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="99" height="115" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.85 0.04 0 0.93 3 16.56)">
+      <path d="M70 64L310 64l60 -22.04H130Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M77 63h231" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -3.33 1 130 46)">
+          <g transform="translate(4 1)">
+              <path d="M3 2.97q47.88 -2 123.12 0t91.2 0M45.6 9.99Q118.56 11.99 224 9.99M7 5.67q114 2 148.2 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 3.65q66.12 -2 141.36 .3M125.4 11.07h84.36" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <path d="M79.5 174h15l-7.9 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+      <path d="M86 177l-4 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+      <path d="M285.5 174h15l0.1 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+      <path d="M292 177l4 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+      <rect x="70" y="64" width="240" height="115" rx="3" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="73" y="68" width="234" height="108" rx="1" fill="#54392a"/>
+      <rect x="75" y="70" width="230" height="33.2" rx="1.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M78 72h224" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <g transform="translate(79 73)">
+          <path d="M3 5.98q46.62 -2 119.88 0t88.8 0M44.4 20.13Q115.44 22.13 218 20.13M7 11.42q111 2 144.3 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 7.34q64.38 -2 137.64 .3M122.1 22.3h82.14" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="172" y="84.85" width="36" height="3.5" rx="1.75" fill="#54422f"/>
+      <rect x="172" y="85.35" width="35" height="1.45" rx="1" fill="#ecd1a0"/>
+      <rect x="75" y="105" width="230" height="33.2" rx="1.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M78 107h224" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <g transform="translate(79 108)">
+          <path d="M3 5.98q46.62 -2 119.88 0t88.8 0M44.4 20.13Q115.44 22.13 218 20.13M7 11.42q111 2 144.3 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 7.34q64.38 -2 137.64 .3M122.1 22.3h82.14" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="172" y="119.85" width="36" height="3.5" rx="1.75" fill="#54422f"/>
+      <rect x="172" y="120.35" width="35" height="1.45" rx="1" fill="#ecd1a0"/>
+      <rect x="75" y="140" width="230" height="33.2" rx="1.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M78 142h224" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <g transform="translate(79 143)">
+          <path d="M3 5.98q46.62 -2 119.88 0t88.8 0M44.4 20.13Q115.44 22.13 218 20.13M7 11.42q111 2 144.3 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 7.34q64.38 -2 137.64 .3M122.1 22.3h82.14" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="172" y="154.85" width="36" height="3.5" rx="1.75" fill="#54422f"/>
+      <rect x="172" y="155.35" width="35" height="1.45" rx="1" fill="#ecd1a0"/>
+      <path d="M72 66h236" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+    </g>
+  <path d="M40.5 61h30M40.5 217.34h30M46.5 54V224.34M42.5 65l8-8M42.5 221.34l8-8M62.5 54v-18M317.5 54v-18M53.5 45H326.5M58.5 49l8-8M313.5 49l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

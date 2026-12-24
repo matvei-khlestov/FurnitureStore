@@ -1,0 +1,104 @@
+.section,
+.form,
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.section {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-8);
+  scroll-margin-top: var(--space-5);
+}
+.heading,
+.review header,
+.controls,
+.stars,
+.stars label,
+.review header span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.review,
+.form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+}
+.review p {
+  white-space: pre-wrap;
+}
+.review time,
+.review small {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.review header span {
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+  gap: var(--space-1);
+  font-weight: 600;
+}
+.review button,
+.section > button {
+  justify-self: start;
+}
+.review button {
+  padding-inline: var(--space-2);
+}
+.form {
+  max-width: 48rem;
+}
+.form fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+}
+.form legend {
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.stars {
+  gap: 0;
+}
+.stars label {
+  position: relative;
+  cursor: pointer;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-muted);
+  border-radius: var(--radius-sm);
+}
+.stars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+}
+.stars label:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+}
+.stars label:has(:checked) svg,
+.stars label:has(~ label :checked) svg {
+  fill: currentColor;
+  color: var(--color-warning);
+}
+.stars label:hover {
+  background: var(--color-warm);
+}
+.error {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}

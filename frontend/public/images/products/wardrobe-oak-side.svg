@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Шкаф «Север», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="210" rx="74" ry="12" fill="url(#shadow)"/>
+  <rect x="160" y="200" width="60" height="10" rx="1" data-surface="edge" fill="#98643e" stroke="#735036" stroke-width="0.8"/>
+  <rect x="154" y="34" width="68" height="169" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="156" y="38" width="63" height="162" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(156 39) matrix(0 1 1 0 0 0)">
+      <path d="M3 13.86q33.81 -2 86.94 0t64.4 0M32.2 46.62Q83.72 48.62 157 46.62M7 26.46q80.5 2 104.65 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 17.01q46.69 -2 99.82 .3M88.55 51.66h59.57" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M160 40V199" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="220" y="37" width="6" height="163" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="226" y="100.5" width="4" height="36" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="153" y="34" width="74" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M155 35h70" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M132 34h30M132 210h30M138 27V217M134 38l8-8M134 214l8-8M154 27v-18M226 27v-18M145 18H235M150 22l8-8M222 22l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

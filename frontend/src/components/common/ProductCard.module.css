@@ -64,23 +64,14 @@
   font: 550 var(--text-base)/1.4 var(--font-body);
   letter-spacing: normal;
 }
-.rating,
 .actions,
 .details {
   display: flex;
   align-items: center;
 }
 .rating {
-  gap: var(--space-2);
-  color: var(--color-muted);
   margin-bottom: var(--space-4);
   font-size: var(--text-xs);
-}
-.rating strong {
-  color: var(--color-ink);
-}
-.rating:has(strong) svg {
-  color: var(--color-warning);
 }
 .actions {
   position: absolute;

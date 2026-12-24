@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Семейный», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="111" ry="12" fill="url(#shadow)"/>
+  <path d="M156 99h81l0 100h-78Z" data-surface="edge" fill="#98643e"/>
+  <path d="M151 99h78l0 103h-78Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(151 104)">
+      <path d="M3 20.46q16.38 -2 42.12 0t31.2 0M15.6 68.82Q40.56 70.82 74 68.82M7 39.06q39 2 50.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 25.11q22.62 -2 48.36 .3M42.9 76.26h28.86" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M153 197h74" stroke="#735036" stroke-width="1"/>
+  <rect x="163" y="108" width="54" height="85" rx="3" stroke="#735036" stroke-width="0.8"/>
+  <rect x="148" y="99" width="84" height="14" rx="2" data-surface="edge" fill="#aa7444" stroke="#735036" stroke-width="0.8"/>
+  <path d="M117 89l21 -20H242L263 89Z" data-surface="top" fill="#edc897" stroke="#735036" stroke-width="0.8"/>
+  <path d="M138 72H242" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <rect x="117" y="86" width="146" height="16" rx="5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M121 88h138" stroke="#fff6df" stroke-width="1.2" opacity="0.82"/>
+  <g transform="translate(122 88)">
+      <path d="M3 2.86q28.56 -2 73.44 0t54.4 0M27.2 9.62Q70.72 11.62 132 9.62M7 5.46q68 2 88.4 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 3.51q39.44 -2 84.32 .3M74.8 10.66h50.32" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M95 69h30M95 202h30M101 62V209M97 73l8-8M97 206l8-8M117 62v-18M263 62v-18M108 53H272M113 57l8-8M259 57l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

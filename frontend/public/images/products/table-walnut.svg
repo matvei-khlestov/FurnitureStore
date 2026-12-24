@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+<svg data-color="#885A3E" data-material="Ясень" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
   <title>Стол на широких опорах</title>
   <defs>
     <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
@@ -7,12 +7,12 @@
     </radialGradient>
   </defs>
   <ellipse cx="190" cy="202" rx="186" ry="12" fill="url(#shadow)"/>
-  <path d="M71 88h50l-5 114H66zM259 88h50l5 114h-50Z" fill="url(#oak)" stroke="#604430"/>
-  <path d="M116 202l5-107h9l-7 103zM264 202l-5-107h-9l7 103z" fill="#5b3e2b"/>
+  <path d="M71 88h50l-5 114H66zM259 88h50l5 114h-50Z" data-surface="panel" fill="url(#oak)" stroke="#604430"/>
+  <path d="M116 202l5-107h9l-7 103zM264 202l-5-107h-9l7 103z" data-surface="edge" fill="#5b3e2b"/>
   <path d="M70 196h42m156 0h42" stroke="#6b432a"/>
-  <path d="M82 91h216v21H82z" fill="#613e29"/>
-  <path d="M36 83L58 71h264l22 12z" fill="#be906b"/>
-  <rect x="36" y="80" width="308" height="17" rx="5" fill="url(#oak)" stroke="#875933"/>
+  <path d="M82 91h216v21H82z" data-surface="edge" fill="#613e29"/>
+  <path d="M36 83L58 71h264l22 12z" data-surface="top" fill="#be906b"/>
+  <rect x="36" y="80" width="308" height="17" rx="5" data-surface="panel" fill="url(#oak)" stroke="#875933"/>
   <path d="M40 82h300" stroke="#ffeacb" opacity=".8" stroke-width="2"/>
   <path d="M46 90q40-5 109 0t165 0M60 92q38 3 98 0T300 92" stroke="#7f512c" opacity=".45"/>
   <path d="M14 71h30M14 202h30M20 64V209M16 75l8-8M16 206l8-8M36 64v-18M344 64v-18M27 55H353M32 59l8-8M340 59l8-8" stroke="#95816c" stroke-width=".75"/>

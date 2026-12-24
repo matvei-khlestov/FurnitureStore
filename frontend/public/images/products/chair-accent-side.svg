@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стул «Акцент», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <linearGradient id="curve" x2="1" y2="0.08"><stop offset="0" stop-color="#809071"/><stop offset="0.21" stop-color="#d6dcc8"/><stop offset="0.76" stop-color="#a6b499"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="207" rx="107.5" ry="12" fill="url(#shadow)"/>
+  <path d="M123.5 40h10L147.5 126L135.5 207h-9l7 -86Z" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M231.5 122h14l10 85h-9Z" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M136.5 133l-7 71M238.5 133l10 71" stroke="#fff6df" stroke-width="0.9" opacity="0.7"/>
+  <rect x="138.5" y="121" width="106" height="13" rx="2" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="137.5" y="100" width="122" height="24" rx="17" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <path d="M142.5 112Q142.5 103 155.5 103H239.5" stroke="#fff6df" stroke-width="1.5" opacity="0.75"/>
+  <path d="M154.5 121H242.5" stroke="#495b46" stroke-width="1" opacity="0.66"/>
+  <g transform="rotate(-9 129.5 64)">
+      <rect x="120.5" y="32" width="24" height="64" rx="10" data-surface="roll" fill="url(#curve)" stroke="#495b46" stroke-width="0.8"/>
+      <path d="M125.5 38v52" stroke="#fff6df" stroke-width="1" opacity="0.68"/>
+    </g>
+  <path d="M98.5 32h30M98.5 207h30M104.5 25V214M100.5 36l8-8M100.5 211l8-8M120.5 25v-18M259.5 25v-18M111.5 16H268.5M116.5 20l8-8M255.5 20l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

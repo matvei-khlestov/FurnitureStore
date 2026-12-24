@@ -1,0 +1,35 @@
+<svg data-color="#D5AA7D" data-material="Дуб" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стеллаж «Маяк», вид спереди</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="211" rx="96" ry="12" fill="url(#shadow)"/>
+  <rect x="136" y="32" width="8" height="179" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="236" y="32" width="8" height="179" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="148" y="46.25" width="7" height="25" rx="1" fill="#bcc7b5"/>
+  <rect x="156" y="49.25" width="9" height="22" rx="1" fill="#87997c"/>
+  <rect x="167" y="44.25" width="6" height="27" rx="1" fill="#bf8163"/>
+  <path d="M181 71.25l-6 -19 6 -2 6 21Z" fill="#dda36b"/>
+  <rect x="193" y="89.5" width="34" height="21" rx="1" fill="#d7c0a3"/>
+  <rect x="205" y="97.5" width="11" height="2" rx="1" fill="#735036"/>
+  <rect x="148" y="124.75" width="7" height="25" rx="1" fill="#bcc7b5"/>
+  <rect x="156" y="127.75" width="9" height="22" rx="1" fill="#87997c"/>
+  <rect x="167" y="122.75" width="6" height="27" rx="1" fill="#bf8163"/>
+  <path d="M181 149.75l-6 -19 6 -2 6 21Z" fill="#dda36b"/>
+  <rect x="188" y="182" width="37" height="7" rx="1" fill="#bd8865"/>
+  <rect x="192" y="176" width="30" height="6" rx="1" fill="#9baf97"/>
+  <rect x="132" y="32" width="116" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M133 33h114" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="132" y="71.25" width="116" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M133 72.25h114" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="132" y="110.5" width="116" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M133 111.5h114" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="132" y="149.75" width="116" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M133 150.75h114" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <rect x="132" y="189" width="116" height="8" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M133 190h114" stroke="#fff6df" stroke-width="1" opacity="0.48"/>
+  <path d="M110 32h30M110 211h30M116 25V218M112 36l8-8M112 215l8-8M132 25v-18M248 25v-18M123 16H257M128 20l8-8M244 20l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

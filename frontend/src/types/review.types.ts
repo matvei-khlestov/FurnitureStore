@@ -11,5 +11,6 @@ export interface ProductReview extends ReviewRequest, Timestamps {
   id: string;
   productId: string;
   authorName: string;
+  isOwn: boolean;
   comment: string | null;
 }

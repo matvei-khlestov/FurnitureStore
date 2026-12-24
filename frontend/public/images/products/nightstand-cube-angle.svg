@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Тумба «Куб», вид под углом</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="226.43" rx="128.35" ry="12" fill="url(#shadow)"/>
+  <g transform="matrix(0.45 -0.2 0 0.93 214.35 216.2)">
+      <rect x="0" y="0" width="132" height="11" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 28.6q1.47 -2 3.78 0t2.8 0M1.4 96.2Q3.64 98.2 3 96.2M7 54.6q3.5 2 4.55 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 35.1q2.03 -2 4.34 .3M3.85 106.6h2.59" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="132" height="11" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.45 -0.2 0 0.93 219.35 86)">
+      <rect x="0" y="0" width="132" height="142" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <g transform="translate(1 2) matrix(0 1 1 0 0 0)">
+          <path d="M3 28.6q28.98 -2 74.52 0t55.2 0M27.6 96.2Q71.76 98.2 134 96.2M7 54.6q69 2 89.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 35.1q40.02 -2 85.56 .3M75.9 106.6h51.06" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="0" y="0" width="132" height="142" rx="1" fill="#412916" opacity="0.16"/>
+    </g>
+  <g transform="matrix(0.85 0.07 0 0.93 -1.5 19.26)">
+      <path d="M119 52L261 52l70.59 -34.38H189.59Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <path d="M126 51h133" stroke="#fff6df" stroke-width="0.9" opacity="0.65"/>
+      <g transform="matrix(1 0 -2.61 1 189.59 25)">
+          <g transform="translate(4 1)">
+              <path d="M3 4.46q27.3 -2 70.2 0t52 0M26 14.99Q67.6 16.99 126 14.99M7 8.5q65 2 84.5 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+              <path d="M2 5.47q37.7 -2 80.6 .3M71.5 16.61h48.1" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+            </g>
+        </g>
+      <rect x="125" y="191" width="130" height="12" rx="1" data-surface="edge" fill="#98643e" stroke="#735036" stroke-width="0.8"/>
+      <rect x="119" y="52" width="142" height="142" rx="3" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+      <rect x="122" y="56" width="136" height="135" rx="1" fill="#54392a"/>
+      <path d="M124 122.2l10 -8h112l10 8Z" fill="#cb9863"/>
+      <rect x="142" y="107.2" width="37" height="7" rx="1" fill="#bd8865"/>
+      <rect x="146" y="101.2" width="30" height="6" rx="1" fill="#9baf97"/>
+      <rect x="124" y="124" width="132" height="64.2" rx="1.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.55"/>
+      <path d="M127 126h126" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+      <g transform="translate(128 127)">
+          <path d="M3 12.8q26.04 -2 66.96 0t49.6 0M24.8 43.07Q64.48 45.07 120 43.07M7 24.44q62 2 80.6 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+          <path d="M2 15.71q35.96 -2 76.88 .3M68.2 47.72h45.88" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+        </g>
+      <rect x="172" y="154.35" width="36" height="3.5" rx="1.75" fill="#54422f"/>
+      <rect x="172" y="154.85" width="35" height="1.45" rx="1" fill="#ecd1a0"/>
+      <path d="M121 54h138" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+    </g>
+  <path d="M77.65 49h30M77.65 226.43h30M83.65 42V233.43M79.65 53l8-8M79.65 230.43l8-8M99.65 42v-18M280.35 42v-18M90.65 33H289.35M95.65 37l8-8M276.35 37l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>
