@@ -1,0 +1,10 @@
+.empty {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: var(--space-5);
+}
+.empty p {
+  max-width: 42ch;
+  color: var(--color-muted);
+}

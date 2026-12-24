@@ -1,0 +1,12 @@
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 50svh;
+  color: var(--color-accent);
+}

@@ -1,0 +1,75 @@
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: var(--space-8);
+}
+.copy {
+  padding-left: clamp(0rem, 2vw, var(--space-8));
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: var(--space-8);
+  height: 1px;
+  background: currentColor;
+}
+.hero h1 {
+  margin-block: var(--space-6);
+  font-size: var(--text-display);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.description {
+  max-width: 35ch;
+  margin-bottom: var(--space-8);
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+.drawing {
+  position: relative;
+  isolation: isolate;
+}
+.drawing::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 18% 0;
+  border-radius: 50%;
+  background: var(--color-warm);
+}
+.drawing img {
+  width: 100%;
+}
+@media (max-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+  .copy {
+    padding: 0;
+  }
+  .eyebrow {
+    justify-content: center;
+  }
+  .eyebrow::after {
+    content: '';
+    width: var(--space-8);
+    height: 1px;
+    background: currentColor;
+  }
+  .drawing {
+    width: min(100%, 28rem);
+  }
+}

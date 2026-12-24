@@ -1,0 +1,149 @@
+import type { Category, Color, Material, Product } from '../../types/product.types';
+import type { UserProfile } from '../../types/user.types';
+
+type StoredProduct = Omit<
+  Product,
+  'categoryName' | 'materials' | 'colors' | 'reviewCount' | 'averageRating'
+> & {
+  materials: { materialId: string; priceModifier: number }[];
+  colors: { colorId: string; priceModifier: number }[];
+};
+
+export interface MockState {
+  categories: Category[];
+  materials: Material[];
+  colors: Color[];
+  products: StoredProduct[];
+  users: UserProfile[];
+}
+
+const TIMESTAMPS = {
+  createdAt: '2026-12-01T10:00:00Z',
+  updatedAt: '2026-12-01T10:00:00Z',
+};
+
+export function createSeed(): MockState {
+  return {
+    users: [
+      {
+        id: '1',
+        firstName: 'Анна',
+        lastName: 'Примерова',
+        email: 'buyer@example.test',
+        phone: null,
+        role: 'USER',
+        isActive: true,
+        ...TIMESTAMPS,
+      },
+      {
+        id: '2',
+        firstName: 'Лев',
+        lastName: 'Тестов',
+        email: 'admin@example.test',
+        phone: null,
+        role: 'ADMIN',
+        isActive: true,
+        ...TIMESTAMPS,
+      },
+    ],
+    categories: [
+      {
+        id: '1',
+        name: 'Диваны',
+        description: 'Прямые и модульные диваны',
+        imageUrl: '/images/products/sofa.svg',
+        isActive: true,
+      },
+      {
+        id: '2',
+        name: 'Кресла',
+        description: 'Мягкие кресла для отдыха',
+        imageUrl: '/images/products/armchair.svg',
+        isActive: true,
+      },
+    ],
+    materials: [
+      { id: '1', name: 'Велюр', description: 'Мягкая ткань с коротким ворсом', isActive: true },
+      { id: '2', name: 'Рогожка', description: 'Плотная фактурная ткань', isActive: true },
+      { id: '3', name: 'Букле', description: 'Ткань с петельчатой текстурой', isActive: true },
+    ],
+    colors: [
+      { id: '1', name: 'Песочный', hexCode: '#D6C6B8', isActive: true },
+      { id: '2', name: 'Шалфей', hexCode: '#858E78', isActive: true },
+      { id: '3', name: 'Графит', hexCode: '#525450', isActive: true },
+    ],
+    products: [
+      {
+        id: '1',
+        categoryId: '1',
+        name: 'Диван «Линия»',
+        description: 'Прямой диван с широкими подлокотниками и двумя съёмными подушками.',
+        basePrice: 45000,
+        warranty: '18 месяцев',
+        isActive: true,
+        ...TIMESTAMPS,
+        images: [{ id: '1', imageUrl: '/images/products/sofa.svg', displayOrder: 0, isMain: true }],
+        materials: [
+          { materialId: '1', priceModifier: 3000 },
+          { materialId: '2', priceModifier: 0 },
+        ],
+        colors: [
+          { colorId: '1', priceModifier: 0 },
+          { colorId: '3', priceModifier: 1000 },
+        ],
+        parameters: [
+          {
+            id: '1',
+            name: 'Ширина',
+            unit: 'см',
+            isRequired: true,
+            values: [
+              { id: '1', value: '200', priceModifier: 0, isDefault: true },
+              { id: '2', value: '240', priceModifier: 5000, isDefault: false },
+            ],
+          },
+          {
+            id: '2',
+            name: 'Чехол',
+            unit: null,
+            isRequired: false,
+            values: [{ id: '3', value: 'Съёмный', priceModifier: 2000, isDefault: false }],
+          },
+        ],
+      },
+      {
+        id: '2',
+        categoryId: '2',
+        name: 'Кресло «Роща»',
+        description: 'Кресло с мягкой спинкой на деревянных ножках.',
+        basePrice: 23500,
+        warranty: '24 месяца',
+        isActive: true,
+        ...TIMESTAMPS,
+        images: [
+          { id: '2', imageUrl: '/images/products/armchair.svg', displayOrder: 0, isMain: true },
+        ],
+        materials: [
+          { materialId: '2', priceModifier: 0 },
+          { materialId: '3', priceModifier: 1500 },
+        ],
+        colors: [
+          { colorId: '1', priceModifier: 0 },
+          { colorId: '2', priceModifier: 500 },
+        ],
+        parameters: [
+          {
+            id: '3',
+            name: 'Глубина сиденья',
+            unit: 'см',
+            isRequired: true,
+            values: [
+              { id: '4', value: '50', priceModifier: -500, isDefault: false },
+              { id: '5', value: '55', priceModifier: 0, isDefault: true },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" fill="none">
+  <title>Эскиз кресла</title>
+  <defs>
+    <linearGradient id="fabric" x2=".15" y2="1">
+      <stop stop-color="#c2c6af"/><stop offset=".2" stop-color="#9aa48b"/>
+      <stop offset=".8" stop-color="#78856e"/><stop offset="1" stop-color="#515f49"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#362b1e" stop-opacity=".3"/><stop offset="1" stop-color="#362b1e" stop-opacity="0"/>
+    </radialGradient>
+    <g id="arm">
+      <path d="M223 335H248L232 394H217Z" fill="#835b3e"/>
+      <path d="M220 390L226 344H233L224 390Z" fill="#b28a68"/>
+      <path d="M193 246Q190 200 212 190H248Q264 190 265 211L273 336H202Z" fill="#617059"/>
+      <rect x="193" y="207" width="65" height="139" rx="20" fill="url(#fabric)" stroke="#526348"/>
+      <path d="M197 325V228Q197 210 216 210H234Q254 210 254 229" stroke="#d6ddc9" stroke-width="2"/>
+    </g>
+  </defs>
+  <ellipse cx="380" cy="393" rx="254" ry="22" fill="url(#shade)"/>
+  <rect x="214" y="89" width="332" height="260" rx="46" fill="#53634d"/>
+  <path d="M256 258Q190 77 264 73Q380 60 496 73Q570 77 504 258Z" fill="url(#fabric)" stroke="#56664f"/>
+  <path d="M233 164Q221 85 266 79Q380 66 494 79Q539 85 527 164" stroke="#d6ddc9" stroke-width="2"/>
+  <rect x="227" y="306" width="306" height="38" rx="9" fill="url(#fabric)"/>
+  <rect x="233" y="242" width="294" height="65" rx="21" fill="url(#fabric)" stroke="#526348"/>
+  <path d="M246 261Q380 251 514 261" stroke="#d6ddc9" stroke-width="2"/>
+  <use href="#arm"/><use href="#arm" transform="translate(760 0) scale(-1 1)"/>
+  <path d="M137 68H206M137 394H208M151 52V409M144 75L158 61M144 401L158 387M193 380V439M567 380V439M172 425H588M186 432L200 418M560 432L574 418" stroke="#857968"/>
+</svg>
