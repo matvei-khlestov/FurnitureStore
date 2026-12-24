@@ -4,6 +4,7 @@ import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
+import { FavoritesPage } from '../pages/favorites/FavoritesPage';
 import { HomePage } from '../pages/home/HomePage';
 import { CatalogError, CatalogLoading, CatalogPage } from '../pages/catalog/CatalogPage';
 import { categoryService } from '../services/catalogServices';
@@ -40,7 +41,9 @@ export const routes: RouteObject[] = [
       { path: PATHS.product, Component: ProductDetailsPage },
       {
         Component: ProtectedRoute,
-        children: CUSTOMER_ROUTES.map(({ path, title }) => placeholder(path, title)),
+        children: CUSTOMER_ROUTES.map(({ path, title }) =>
+          path === PATHS.favorites ? { path, Component: FavoritesPage } : placeholder(path, title),
+        ),
       },
       { path: '*', Component: NotFoundPage },
       {

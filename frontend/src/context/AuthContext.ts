@@ -10,6 +10,7 @@ export interface AuthContextValue {
   canRemember: boolean;
   login(data: LoginRequest, remember: boolean): Promise<void>;
   logout(): Promise<void>;
+  expireSession(token: string): void;
   refreshUser(): Promise<void>;
 }
 

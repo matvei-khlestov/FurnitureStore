@@ -1,0 +1,9 @@
+.favorite[aria-pressed='true']:not([aria-busy='true']) svg {
+  fill: currentColor;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

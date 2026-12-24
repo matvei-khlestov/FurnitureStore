@@ -1,7 +1,7 @@
 import { addProductImages } from './catalogSeed';
 import { storageService } from '../storage/storageService';
 import { SEED_VERSION, addProductDetails, createSeed, type MockState } from './seed';
-import { isMockState, isStoredState, readReviews } from './validateState';
+import { isMockState, isStoredState, readFavorites, readReviews } from './validateState';
 import { isMockAuth, readMockAuth } from './mockCredentials';
 
 const STATE_KEY = 'mock:v1';
@@ -19,6 +19,7 @@ function loadState(): MockState {
       seedVersion: saved.seedVersion ?? 1,
       auth: readMockAuth(saved.auth),
       reviews: readReviews(saved),
+      favorites: readFavorites(saved),
     };
     if (state.seedVersion < 3) {
       const initial = createSeed();
@@ -40,8 +41,8 @@ function loadState(): MockState {
       }
     }
     if (state.seedVersion < 4) addProductDetails(state.products);
+    if (state.seedVersion < 5) addProductImages(state.products);
     if (state.seedVersion < SEED_VERSION) {
-      addProductImages(state.products);
       state.seedVersion = SEED_VERSION;
       storageService.write(STATE_KEY, state);
     }
@@ -64,8 +65,9 @@ export const mockStore = {
     return select(loadState());
   },
 
-  async update<T>(change: (draft: MockState) => T): Promise<T> {
+  async update<T>(change: (draft: MockState) => T, signal?: AbortSignal): Promise<T> {
     await mockDelay();
+    signal?.throwIfAborted();
     const draft = loadState();
     const result = change(draft);
     if (!isMockState(draft) || !isMockAuth(draft.auth))

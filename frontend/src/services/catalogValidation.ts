@@ -100,21 +100,25 @@ export function isPage(value: unknown): value is Page<Row> {
     content.length === Math.max(0, Math.min(size, totalElements - page * size))
   );
 }
-export function isProductPage(value: unknown): value is Page<ProductSummary> {
+export function isProductSummary(item: unknown): item is ProductSummary {
   return (
-    isPage(value) &&
-    value.content.every(
-      (item) =>
-        isEntry(item) &&
-        item.isActive &&
-        typeof item.categoryId === 'string' &&
-        typeof item.basePrice === 'number' &&
-        Number.isFinite(item.basePrice) &&
-        item.basePrice >= 0 &&
-        isText(item.mainImageUrl) &&
-        validRating(item),
-    )
+    isRow(item) &&
+    typeof item.id === 'string' &&
+    /^\d+$/.test(item.id) &&
+    isEntry(item) &&
+    item.isActive === true &&
+    typeof item.categoryId === 'string' &&
+    /^\d+$/.test(item.categoryId) &&
+    typeof item.basePrice === 'number' &&
+    Number.isFinite(item.basePrice) &&
+    item.basePrice >= 0 &&
+    isText(item.mainImageUrl) &&
+    validRating(item)
   );
+}
+
+export function isProductPage(value: unknown): value is Page<ProductSummary> {
+  return isPage(value) && value.content.every(isProductSummary);
 }
 
 export function hasProductFields(product: Row) {

@@ -4,6 +4,13 @@ import type { UserProfile } from '../../types/user.types';
 import { addProductImages, createCatalogProducts, createCatalogReviews } from './catalogSeed';
 import { createMockAuth, type MockAuthData } from './mockCredentials';
 
+export interface StoredFavorite {
+  id: string;
+  userId: string;
+  productId: string;
+  createdAt: string;
+}
+
 export type StoredReview = Omit<ProductReview, 'authorName' | 'isOwn'> & { userId: string };
 
 export type StoredProduct = Omit<
@@ -21,6 +28,7 @@ export interface MockState {
   colors: Color[];
   products: StoredProduct[];
   reviews: StoredReview[];
+  favorites: StoredFavorite[];
   users: UserProfile[];
   auth: MockAuthData;
 }
@@ -30,7 +38,7 @@ const TIMESTAMPS = {
   updatedAt: '2026-12-01T10:00:00Z',
 };
 
-export const SEED_VERSION = 5;
+export const SEED_VERSION = 6;
 export function addProductDetails(products: StoredProduct[]) {
   const bed = products.find((product) => product.id === '3' && product.categoryId === '3');
   if (
@@ -61,6 +69,7 @@ export function createSeed(): MockState {
   const seed: MockState = {
     seedVersion: SEED_VERSION,
     reviews: createCatalogReviews(),
+    favorites: [],
     auth: createMockAuth(),
     users: [
       {
