@@ -1,6 +1,8 @@
 import { Armchair, Heart, LayoutGrid, ShoppingCart, UserRound } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Container } from '../components/ui';
+import { LogoutButton } from '../features/auth/LogoutButton';
+import { useAuth } from '../hooks/useAuth';
 import { PATHS } from '../router/paths';
 import styles from './Layouts.module.css';
 
@@ -12,6 +14,7 @@ const ACCOUNT_LINKS = [
 ];
 
 export function MainLayout() {
+  const { user, isInitializing } = useAuth();
   return (
     <div className={styles.shell}>
       <a className={styles.skip} href="#content">
@@ -44,8 +47,20 @@ export function MainLayout() {
       <footer className={styles.footer}>
         <Container className={styles.bar}>
           <span>© {CURRENT_YEAR} FurnitureStore</span>
-          <Link to={PATHS.login}>Вход</Link>
-          <Link to={PATHS.register}>Регистрация</Link>
+          {!isInitializing &&
+            (user ? (
+              <>
+                <Link to={user.role === 'ADMIN' ? PATHS.admin : PATHS.profile}>
+                  {user.role === 'ADMIN' ? 'Панель администратора' : 'Личный кабинет'}
+                </Link>
+                <LogoutButton />
+              </>
+            ) : (
+              <>
+                <Link to={PATHS.login}>Вход</Link>
+                <Link to={PATHS.register}>Регистрация</Link>
+              </>
+            ))}
         </Container>
       </footer>
     </div>

@@ -4,11 +4,10 @@ import {
   isMaterialList,
   isColorList,
   hasProductFields,
-  isRow,
   uniqueRows,
-  hasDates,
-  isText,
 } from '../catalogValidation';
+import { isProfile } from '../authValidation';
+import { isRow } from '../validation';
 
 function validLinks(value: unknown, key: string, entries: { id: string }[]) {
   return (
@@ -20,7 +19,9 @@ function validLinks(value: unknown, key: string, entries: { id: string }[]) {
   );
 }
 
-export function isMockState(value: unknown): value is MockState {
+type StoredState = Omit<MockState, 'auth'> & { auth?: unknown };
+
+export function isMockState(value: unknown): value is StoredState {
   if (!isRow(value)) return false;
   const { categories, materials, colors, users, products } = value;
   return (
@@ -29,16 +30,7 @@ export function isMockState(value: unknown): value is MockState {
     isColorList(colors) &&
     uniqueRows(users) &&
     new Set(users.map((user) => user.email)).size === users.length &&
-    users.every(
-      (user) =>
-        hasDates(user) &&
-        typeof user.firstName === 'string' &&
-        typeof user.lastName === 'string' &&
-        typeof user.email === 'string' &&
-        isText(user.phone) &&
-        typeof user.isActive === 'boolean' &&
-        (user.role === 'USER' || user.role === 'ADMIN'),
-    ) &&
+    users.every(isProfile) &&
     uniqueRows(products) &&
     products.every(
       (product) =>

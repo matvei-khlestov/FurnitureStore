@@ -7,7 +7,12 @@ import { HomePage } from '../pages/home/HomePage';
 import { CatalogError, CatalogLoading, CatalogPage } from '../pages/catalog/CatalogPage';
 import { categoryService } from '../services/catalogServices';
 import { NotFoundPage } from '../pages/not-found/NotFoundPage';
-import { ADMIN_LINKS, PATHS } from './paths';
+import { ADMIN_LINKS, CUSTOMER_ROUTES, PATHS } from './paths';
+import { AdminRoute, GuestRoute, ProtectedRoute } from './RouteGuards';
+import { LoginPage } from '../pages/auth/LoginPage';
+import { RegisterPage } from '../pages/auth/RegisterPage';
+import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
+import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
 
 function placeholder(path: string, title: string): RouteObject {
   return { path, element: <PlaceholderPage title={title} /> };
@@ -27,33 +32,44 @@ export const routes: RouteObject[] = [
       },
       placeholder(PATHS.category, 'Категория мебели'),
       placeholder(PATHS.product, 'Карточка изделия'),
-      placeholder(PATHS.favorites, 'Избранное'),
-      placeholder(PATHS.cart, 'Корзина'),
-      placeholder(PATHS.checkout, 'Оформление заявки'),
-      placeholder(PATHS.profile, 'Личный кабинет'),
-      placeholder(PATHS.editProfile, 'Редактирование профиля'),
-      placeholder(PATHS.changePassword, 'Изменение пароля'),
-      placeholder(PATHS.orders, 'История заявок'),
-      placeholder(PATHS.order, 'Подробности заявки'),
+      {
+        Component: ProtectedRoute,
+        children: CUSTOMER_ROUTES.map(({ path, title }) => placeholder(path, title)),
+      },
       { path: '*', Component: NotFoundPage },
       {
         Component: AuthLayout,
         children: [
-          placeholder(PATHS.login, 'Вход'),
-          placeholder(PATHS.register, 'Регистрация'),
-          placeholder(PATHS.forgotPassword, 'Восстановление пароля'),
-          placeholder(PATHS.resetPassword, 'Новый пароль'),
+          {
+            Component: GuestRoute,
+            children: [
+              { path: PATHS.login, Component: LoginPage },
+              { path: PATHS.register, Component: RegisterPage },
+            ],
+          },
+          { path: PATHS.forgotPassword, Component: ForgotPasswordPage },
+          { path: PATHS.resetPassword, Component: ResetPasswordPage },
         ],
       },
     ],
   },
   {
-    Component: AdminLayout,
+    Component: ProtectedRoute,
     children: [
-      ...ADMIN_LINKS.map(({ path, title }) => placeholder(path, title)),
-      placeholder(PATHS.adminNewProduct, 'Добавление изделия'),
-      placeholder(PATHS.adminEditProduct, 'Редактирование изделия'),
-      placeholder(PATHS.adminOrder, 'Просмотр заявки'),
+      {
+        Component: AdminRoute,
+        children: [
+          {
+            Component: AdminLayout,
+            children: [
+              ...ADMIN_LINKS.map(({ path, title }) => placeholder(path, title)),
+              placeholder(PATHS.adminNewProduct, 'Добавление изделия'),
+              placeholder(PATHS.adminEditProduct, 'Редактирование изделия'),
+              placeholder(PATHS.adminOrder, 'Просмотр заявки'),
+            ],
+          },
+        ],
+      },
     ],
   },
 ];

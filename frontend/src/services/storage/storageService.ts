@@ -1,10 +1,16 @@
 const KEY_PREFIX = 'furniturestore:';
 
+type Scope = 'local' | 'session';
+
+function getStorage(scope: Scope) {
+  return scope === 'session' ? sessionStorage : localStorage;
+}
+
 export const storageService = {
-  read<T>(key: string, isValid: (value: unknown) => value is T): T | null {
+  read<T>(key: string, isValid: (value: unknown) => value is T, scope: Scope = 'local'): T | null {
     let raw: string | null;
     try {
-      raw = localStorage.getItem(KEY_PREFIX + key);
+      raw = getStorage(scope).getItem(KEY_PREFIX + key);
     } catch (cause) {
       throw new Error('Не удалось прочитать данные в браузере.', { cause });
     }
@@ -20,17 +26,17 @@ export const storageService = {
     return isValid(value) ? value : null;
   },
 
-  write<T>(key: string, value: T): void {
+  write<T>(key: string, value: T, scope: Scope = 'local'): void {
     try {
-      localStorage.setItem(KEY_PREFIX + key, JSON.stringify(value));
+      getStorage(scope).setItem(KEY_PREFIX + key, JSON.stringify(value));
     } catch (cause) {
       throw new Error('Не удалось сохранить данные в браузере.', { cause });
     }
   },
 
-  remove(key: string): void {
+  remove(key: string, scope: Scope = 'local'): void {
     try {
-      localStorage.removeItem(KEY_PREFIX + key);
+      getStorage(scope).removeItem(KEY_PREFIX + key);
     } catch (cause) {
       throw new Error('Не удалось удалить данные из браузера.', { cause });
     }

@@ -1,5 +1,6 @@
 import type { Category, Color, Material, Product } from '../../types/product.types';
 import type { UserProfile } from '../../types/user.types';
+import { createMockAuth, type MockAuthData } from './mockCredentials';
 
 type StoredProduct = Omit<
   Product,
@@ -15,6 +16,7 @@ export interface MockState {
   colors: Color[];
   products: StoredProduct[];
   users: UserProfile[];
+  auth: MockAuthData;
 }
 
 const TIMESTAMPS = {
@@ -24,6 +26,7 @@ const TIMESTAMPS = {
 
 export function createSeed(): MockState {
   return {
+    auth: createMockAuth(),
     users: [
       {
         id: '1',
