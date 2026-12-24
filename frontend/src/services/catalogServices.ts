@@ -6,6 +6,8 @@ import type {
   Material,
   Product,
   ProductQuery,
+  ProductConfiguration,
+  ProductPrice,
   ProductSummary,
 } from '../types/product.types';
 import { restCatalog } from './api/restCatalog';
@@ -20,7 +22,16 @@ export interface CatalogServices {
   colorService: { getAll(signal?: AbortSignal): Promise<Color[]> };
   productService: {
     getAll(query?: ProductQuery, signal?: AbortSignal): Promise<Page<ProductSummary>>;
-    getById(id: string): Promise<Product>;
+    getById(id: string, signal?: AbortSignal): Promise<Product>;
+    getMaterials(id: string, signal?: AbortSignal): Promise<Product['materials']>;
+    getColors(id: string, signal?: AbortSignal): Promise<Product['colors']>;
+    getParameters(id: string, signal?: AbortSignal): Promise<Product['parameters']>;
+    getImages(id: string, signal?: AbortSignal): Promise<Product['images']>;
+    calculatePrice(
+      id: string,
+      configuration: ProductConfiguration,
+      signal?: AbortSignal,
+    ): Promise<ProductPrice>;
   };
 }
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стул «Вальс», вид сверху</title>
+  <defs>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#f6cfb0"/><stop offset="0.21" stop-color="#d49471"/><stop offset="0.76" stop-color="#b56448"/><stop offset="1" stop-color="#80412d"/></linearGradient>
+    <linearGradient id="cushion" x2="0.18" y2="1"><stop offset="0" stop-color="#b56448"/><stop offset="0.21" stop-color="#d49471"/><stop offset="0.76" stop-color="#f6cfb0"/><stop offset="1" stop-color="#80412d"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="199.64" rx="93.18" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="109.68" y="69.36" width="160.65" height="131.28" rx="27" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="111.68" y="67.36" width="156.65" height="128.28" rx="24" data-surface="seat" fill="url(#cushion)" stroke="#80412d" stroke-width="0.8"/>
+  <rect x="117.68" y="73.36" width="144.65" height="116.28" rx="21" stroke="#fff6df" stroke-width="1" opacity="0.69"/>
+  <path d="M109.68 69.36Q190 29.36 270.33 69.36q4 18 -10 18Q190 55.36 119.68 87.36q-14 0 -10 -18Z" data-surface="face" fill="url(#fabric)" stroke="#80412d" stroke-width="0.8"/>
+  <path d="M113.68 72.36Q190 35.36 266.33 72.36" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+  <path d="M122.68 178.64Q190 189.64 257.33 178.64" stroke="#80412d" stroke-width="0.9" opacity="0.5"/>
+  <path d="M87.68 49.36h30M87.68 200.64h30M93.68 42.36V207.64M89.68 53.36l8-8M89.68 204.64l8-8M109.68 42.36v-18M270.33 42.36v-18M100.68 33.36H279.33M105.68 37.36l8-8M266.33 37.36l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

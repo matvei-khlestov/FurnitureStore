@@ -1,5 +1,6 @@
+import { addProductImages } from './catalogSeed';
 import { storageService } from '../storage/storageService';
-import { createSeed, type MockState } from './seed';
+import { SEED_VERSION, addProductDetails, createSeed, type MockState } from './seed';
 import { isMockState, isStoredState, readReviews } from './validateState';
 import { isMockAuth, readMockAuth } from './mockCredentials';
 
@@ -24,7 +25,10 @@ function loadState(): MockState {
       addMissing(state.categories, initial.categories);
       addMissing(state.materials, initial.materials);
       addMissing(state.colors, initial.colors);
-      addMissing(state.products, initial.products);
+      addMissing(
+        state.products,
+        initial.products.map((item) => ({ ...item, images: [] })),
+      );
       if (
         saved.reviews === undefined &&
         state.users.some((user) => user.id === '1' && user.email === 'buyer@example.test')
@@ -34,7 +38,11 @@ function loadState(): MockState {
           return state.products.some(({ id, name }) => id === productId && name === original?.name);
         });
       }
-      state.seedVersion = initial.seedVersion;
+    }
+    if (state.seedVersion < 4) addProductDetails(state.products);
+    if (state.seedVersion < SEED_VERSION) {
+      addProductImages(state.products);
+      state.seedVersion = SEED_VERSION;
       storageService.write(STATE_KEY, state);
     }
     return state;

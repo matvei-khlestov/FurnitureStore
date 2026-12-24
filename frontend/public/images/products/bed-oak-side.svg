@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Кровать «Осло», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="cream" x2="0.11" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.21" stop-color="#fff8e9"/><stop offset="0.76" stop-color="#f4e9d5"/><stop offset="1" stop-color="#d7c6ae"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="203" rx="186" ry="12" fill="url(#shadow)"/>
+  <path d="M52 183h16l-5.16 20h-7.68Z" data-surface="edge" fill="url(#edge)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M59 186l-1 15" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M312 183h16l-3.16 20h-7.68Z" data-surface="edge" fill="url(#edge)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M319 186l1 15" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="37" y="58" width="12" height="130" rx="3" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M41 66V181" stroke="#fff6df" stroke-width="1.3" opacity="0.75"/>
+  <g transform="translate(37 58) matrix(0 1 1 0 0 0)">
+      <path d="M3 2.64q27.3 -2 70.2 0t52 0M26 8.88Q67.6 10.88 126 8.88M7 5.04q65 2 84.5 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 3.24q37.7 -2 80.6 .3M71.5 9.84h48.1" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <rect x="49" y="140" width="291" height="36" rx="9" fill="url(#cream)" stroke="#b89e81" stroke-width="0.8"/>
+  <path d="M56 146H334M55 159H333" stroke="#d0b596" stroke-width="0.95" opacity="0.7"/>
+  <path d="M50 139Q59 102 137 136Q142 144 50 139Z" fill="url(#cream)" stroke="#b79a78" stroke-width="0.8"/>
+  <path d="M54 135Q74 114 132 136" stroke="#d4b99c" stroke-width="1"/>
+  <rect x="47" y="164" width="296" height="24" rx="4" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(49 164)">
+      <path d="M3 5.28q61.74 -2 158.76 0t117.6 0M58.8 17.76Q152.88 19.76 290 17.76M7 10.08q147 2 191.1 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 6.48q85.26 -2 182.28 .3M161.7 19.68h108.78" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M51 166H339" stroke="#fff6df" stroke-width="1"/>
+  <rect x="137" y="131" width="205" height="20" rx="7" fill="#a7b49d" stroke="#998368" stroke-width="0.8"/>
+  <path d="M145 134H332" stroke="#fff6df" stroke-width="1.1" opacity="0.64"/>
+  <rect x="139" y="128" width="32" height="26" rx="6" fill="#a7b49d" stroke="#998368" stroke-width="0.8"/>
+  <rect x="273" y="130" width="70" height="21" rx="5" fill="#e4be94"/>
+  <path d="M279 134h57m-57 3h57" stroke="#fff6df" stroke-width="0.9" opacity="0.8"/>
+  <path d="M284 130v20M288 131v20" stroke="#735036" stroke-width="0.9" opacity="0.5"/>
+  <path d="M15 58h30M15 203h30M21 51V210M17 62l8-8M17 207l8-8M37 51v-18M343 51v-18M28 42H352M33 46l8-8M339 46l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

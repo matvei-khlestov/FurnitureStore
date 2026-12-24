@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Тумба «Куб», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="203" rx="104" ry="12" fill="url(#shadow)"/>
+  <rect x="130" y="191" width="120" height="12" rx="1" data-surface="edge" fill="#98643e" stroke="#735036" stroke-width="0.8"/>
+  <rect x="124" y="52" width="128" height="142" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="126" y="56" width="123" height="135" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(126 57) matrix(0 1 1 0 0 0)">
+      <path d="M3 27.06q28.14 -2 72.36 0t53.6 0M26.8 91.02Q69.68 93.02 130 91.02M7 51.66q67 2 87.1 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 33.21q38.86 -2 83.08 .3M73.7 100.86h49.58" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M130 58V190" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="250" y="124" width="6" height="66" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="256" y="155" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="123" y="52" width="134" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M125 53h130" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M102 52h30M102 203h30M108 45V210M104 56l8-8M104 207l8-8M124 45v-18M256 45v-18M115 36H265M120 40l8-8M252 40l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

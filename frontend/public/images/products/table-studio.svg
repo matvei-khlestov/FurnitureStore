@@ -1,0 +1,26 @@
+<svg data-color="#885A3E" data-material="Дуб" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Мастерская», вид спереди</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="186" ry="12" fill="url(#shadow)"/>
+  <rect x="59.5" y="89" width="16" height="113" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M62.5 92v107" stroke="#fff6df" stroke-width="0.9" opacity="0.8"/>
+  <rect x="304.5" y="89" width="16" height="113" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M307.5 92v107" stroke="#fff6df" stroke-width="0.9" opacity="0.8"/>
+  <rect x="77.5" y="89" width="225" height="26" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M190 91v23" stroke="#735036" stroke-width="2"/>
+  <path d="M114 104h34M232 104h34" stroke="#e4be8e" stroke-width="3"/>
+  <path d="M40.5 81l48 -14H291.5L339.5 81Z" data-surface="top" fill="#be906b" stroke="#735036" stroke-width="0.8"/>
+  <path d="M88.5 70H291.5" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <rect x="40.5" y="78" width="299" height="14" rx="2.5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M44.5 80h291" stroke="#fff6df" stroke-width="1.2" opacity="0.82"/>
+  <g transform="translate(45.5 80)">
+      <path d="M3 2.42q60.69 -2 156.06 0t115.6 0M57.8 8.14Q150.28 10.14 285 8.14M7 4.62q144.5 2 187.85 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 2.97q83.81 -2 179.18 .3M158.95 9.02h106.93" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M18.5 67h30M18.5 202h30M24.5 60V209M20.5 71l8-8M20.5 206l8-8M40.5 60v-18M339.5 60v-18M31.5 51H348.5M36.5 55l8-8M335.5 55l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

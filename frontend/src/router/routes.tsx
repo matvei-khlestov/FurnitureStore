@@ -1,3 +1,4 @@
+import { ProductDetailsPage } from '../pages/product-details/ProductDetailsPage';
 import type { RouteObject } from 'react-router-dom';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
@@ -36,7 +37,7 @@ export const routes: RouteObject[] = [
         HydrateFallback: CatalogLoading,
         ErrorBoundary: CatalogError,
       },
-      placeholder(PATHS.product, 'Карточка изделия'),
+      { path: PATHS.product, Component: ProductDetailsPage },
       {
         Component: ProtectedRoute,
         children: CUSTOMER_ROUTES.map(({ path, title }) => placeholder(path, title)),

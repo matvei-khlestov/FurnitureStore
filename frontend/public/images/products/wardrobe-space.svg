@@ -1,0 +1,28 @@
+<svg data-color="#858E78" data-material="МДФ" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Шкаф «Простор», вид спереди</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="207" rx="161" ry="12" fill="url(#shadow)"/>
+  <rect x="73" y="195" width="234" height="12" rx="1" data-surface="edge" fill="#98643e" stroke="#735036" stroke-width="0.8"/>
+  <rect x="67" y="43" width="246" height="155" rx="3" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="70" y="47" width="240" height="148" rx="1" fill="#54392a"/>
+  <rect x="70" y="46" width="78.4" height="149" rx="1.5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+  <path d="M73 48h72.4" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+  <rect x="136.65" y="87.46" width="3.5" height="78" rx="1.75" fill="#54422f"/>
+  <rect x="137.15" y="87.46" width="1.45" height="77" rx="1" fill="#ecd1a0"/>
+  <rect x="150" y="46" width="78.4" height="149" rx="1.5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+  <path d="M153 48h72.4" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+  <rect x="158.25" y="87.46" width="3.5" height="78" rx="1.75" fill="#54422f"/>
+  <rect x="158.75" y="87.46" width="1.45" height="77" rx="1" fill="#ecd1a0"/>
+  <rect x="230" y="46" width="78.4" height="149" rx="1.5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+  <path d="M233 48h72.4" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+  <rect x="238.25" y="87.46" width="3.5" height="78" rx="1.75" fill="#54422f"/>
+  <rect x="238.75" y="87.46" width="1.45" height="77" rx="1" fill="#ecd1a0"/>
+  <path d="M69 45h242" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+  <path d="M45 43h30M45 207h30M51 36V214M47 47l8-8M47 211l8-8M67 36v-18M313 36v-18M58 27H322M63 31l8-8M309 31l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

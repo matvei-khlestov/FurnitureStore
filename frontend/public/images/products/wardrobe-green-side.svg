@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Шкаф «Модуль», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="210" rx="73" ry="12" fill="url(#shadow)"/>
+  <rect x="161" y="200" width="58" height="10" rx="1" data-surface="edge" fill="#98643e" stroke="#735036" stroke-width="0.8"/>
+  <rect x="155" y="34" width="66" height="169" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="157" y="38" width="61" height="162" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(157 39) matrix(0 1 1 0 0 0)">
+      <path d="M3 13.42q33.81 -2 86.94 0t64.4 0M32.2 45.14Q83.72 47.14 157 45.14M7 25.62q80.5 2 104.65 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 16.47q46.69 -2 99.82 .3M88.55 50.02h59.57" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M161 40V199" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="219" y="37" width="6" height="163" rx="1" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="225" y="100.5" width="4" height="36" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="154" y="34" width="72" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M156 35h68" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M133 34h30M133 210h30M139 27V217M135 38l8-8M135 214l8-8M155 27v-18M225 27v-18M146 18H234M151 22l8-8M221 22l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

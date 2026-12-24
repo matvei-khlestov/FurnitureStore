@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стул «Нота», вид сверху</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="cushion" x2="0.18" y2="1"><stop offset="0" stop-color="#809071"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#d6dcc8"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="197.78" rx="83.78" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="117.78" y="71.22" width="144.45" height="127.56" rx="19" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="119.78" y="69.22" width="140.45" height="124.56" rx="16" data-surface="seat" fill="url(#cushion)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="125.78" y="75.22" width="128.45" height="112.56" rx="13" stroke="#fff6df" stroke-width="1" opacity="0.69"/>
+  <path d="M117.78 71.22Q190 31.22 262.23 71.22q4 18 -10 18Q190 57.22 127.78 89.22q-14 0 -10 -18Z" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M121.78 74.22Q190 37.22 258.23 74.22" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+  <path d="M130.77 176.78Q190 187.78 249.23 176.78" stroke="#495b46" stroke-width="0.9" opacity="0.5"/>
+  <path d="M95.78 51.22h30M95.78 198.78h30M101.78 44.22V205.78M97.78 55.22l8-8M97.78 202.78l8-8M117.78 44.22v-18M262.23 44.22v-18M108.78 35.22H271.23M113.78 39.22l8-8M258.23 39.22l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

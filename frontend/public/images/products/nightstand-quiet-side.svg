@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Тумба «Тишина», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#fffef9"/><stop offset="0.21" stop-color="#f9f2e7"/><stop offset="0.76" stop-color="#e4d8c6"/><stop offset="1" stop-color="#c1ad8e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="206" rx="100" ry="12" fill="url(#shadow)"/>
+  <path d="M140.5 158h9l-6.34 48h-4.32Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M144 161l-4 43" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M230.5 158h9l1.66 48h-4.32Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M234 161l4 43" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="128" y="57" width="120" height="106" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="130" y="61" width="115" height="99" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(130 62) matrix(0 1 1 0 0 0)">
+      <path d="M3 25.3q20.58 -2 52.92 0t39.2 0M19.6 85.1Q50.96 87.1 94 85.1M7 48.3q49 2 63.7 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 31.05q28.42 -2 60.76 .3M53.9 94.3h36.26" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M134 63V159" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="246" y="62" width="6" height="48" rx="1" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="252" y="84" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="246" y="111" width="6" height="48" rx="1" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="252" y="133" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="127" y="57" width="126" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M129 58h122" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M106 57h30M106 206h30M112 50V213M108 61l8-8M108 210l8-8M128 50v-18M252 50v-18M119 41H261M124 45l8-8M248 45l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

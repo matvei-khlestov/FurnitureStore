@@ -8,6 +8,7 @@ function returnPath(state: unknown) {
   const { from } = state;
   if (typeof from !== 'string' || from.includes('\\')) return PATHS.home;
   const { pathname } = parsePath(from);
+  if (pathname && /^\/products\/[1-9]\d*$/.test(pathname)) return from;
   return pathname && CUSTOMER_ROUTES.some(({ path }) => matchPath(path, pathname))
     ? from
     : PATHS.home;

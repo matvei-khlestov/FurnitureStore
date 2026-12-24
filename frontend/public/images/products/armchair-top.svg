@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Кресло «Роща», вид сверху</title>
+  <defs>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#c2c6af"/><stop offset="0.21" stop-color="#9aa48b"/><stop offset="0.76" stop-color="#78856e"/><stop offset="1" stop-color="#515f49"/></linearGradient>
+    <linearGradient id="curve" x2="1" y2="0.08"><stop offset="0" stop-color="#78856e"/><stop offset="0.21" stop-color="#c2c6af"/><stop offset="0.76" stop-color="#9aa48b"/><stop offset="1" stop-color="#515f49"/></linearGradient>
+    <linearGradient id="cushion" x2="0.18" y2="1"><stop offset="0" stop-color="#78856e"/><stop offset="0.21" stop-color="#9aa48b"/><stop offset="0.76" stop-color="#c2c6af"/><stop offset="1" stop-color="#515f49"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="208" rx="109.04" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="97" y="42" width="186" height="166" rx="18" data-surface="edge" fill="#515f49"/>
+  <rect x="99" y="41" width="182" height="32" rx="15" data-surface="face" fill="url(#fabric)" stroke="#515f49" stroke-width="0.8"/>
+  <rect x="124" y="90" width="131" height="119" rx="13" data-surface="seat" fill="url(#cushion)" stroke="#515f49" stroke-width="0.8"/>
+  <rect x="127" y="93" width="125" height="113" rx="11" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M137 204q52.5 4 105 0" stroke="#515f49" stroke-width="1" opacity="0.4"/>
+  <rect x="121" y="50" width="137" height="49" rx="18" data-surface="face" fill="url(#fabric)" stroke="#515f49" stroke-width="0.8"/>
+  <rect x="124" y="53" width="131" height="43" rx="16" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M139 94q50.5 4 101 0" stroke="#515f49" stroke-width="1" opacity="0.4"/>
+  <rect x="96" y="64" width="32" height="145" rx="14.72" data-surface="roll" fill="url(#curve)" stroke="#515f49" stroke-width="0.8"/>
+  <rect x="99" y="67" width="26" height="139" rx="12.72" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M110.72 204q1.28 4 2.56 0" stroke="#515f49" stroke-width="1" opacity="0.4"/>
+  <rect x="252" y="64" width="32" height="145" rx="14.72" data-surface="roll" fill="url(#curve)" stroke="#515f49" stroke-width="0.8"/>
+  <rect x="255" y="67" width="26" height="139" rx="12.72" stroke="#fff6df" stroke-width="1" opacity="0.56"/>
+  <path d="M266.72 204q1.28 4 2.56 0" stroke="#515f49" stroke-width="1" opacity="0.4"/>
+  <path d="M74 41h30M74 209h30M80 34V216M76 45l8-8M76 213l8-8M96 34v-18M284 34v-18M87 25H293M92 29l8-8M280 29l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

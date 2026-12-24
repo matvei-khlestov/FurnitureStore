@@ -1,4 +1,4 @@
-import type { MessageResponse } from '../types/api.types';
+import type { MessageResponse, Timestamps } from '../types/api.types';
 
 export type Row = Record<string, unknown>;
 
@@ -10,7 +10,7 @@ export function isText(value: unknown) {
   return value === null || typeof value === 'string';
 }
 
-export function hasDates(item: Row) {
+export function hasDates(item: Row): item is Row & Timestamps {
   return typeof item.createdAt === 'string' && typeof item.updatedAt === 'string';
 }
 

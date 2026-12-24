@@ -1,10 +1,10 @@
 import type { Category, Color, Material, Product } from '../../types/product.types';
 import type { ProductReview } from '../../types/review.types';
 import type { UserProfile } from '../../types/user.types';
-import { createCatalogProducts, createCatalogReviews } from './catalogSeed';
+import { addProductImages, createCatalogProducts, createCatalogReviews } from './catalogSeed';
 import { createMockAuth, type MockAuthData } from './mockCredentials';
 
-export type StoredReview = Omit<ProductReview, 'authorName'> & { userId: string };
+export type StoredReview = Omit<ProductReview, 'authorName' | 'isOwn'> & { userId: string };
 
 export type StoredProduct = Omit<
   Product,
@@ -30,9 +30,36 @@ const TIMESTAMPS = {
   updatedAt: '2026-12-01T10:00:00Z',
 };
 
+export const SEED_VERSION = 5;
+export function addProductDetails(products: StoredProduct[]) {
+  const bed = products.find((product) => product.id === '3' && product.categoryId === '3');
+  if (
+    bed &&
+    !bed.parameters.some((parameter) => parameter.name === 'Длина спального места') &&
+    !products.some((product) =>
+      product.parameters.some(
+        (parameter) =>
+          parameter.id === '4' ||
+          parameter.values.some((value) => value.id === '6' || value.id === '7'),
+      ),
+    )
+  ) {
+    bed.parameters.push({
+      id: '4',
+      name: 'Длина спального места',
+      unit: 'см',
+      isRequired: true,
+      values: [
+        { id: '6', value: '190', priceModifier: 0, isDefault: false },
+        { id: '7', value: '200', priceModifier: 1800, isDefault: false },
+      ],
+    });
+  }
+}
+
 export function createSeed(): MockState {
-  return {
-    seedVersion: 3,
+  const seed: MockState = {
+    seedVersion: SEED_VERSION,
     reviews: createCatalogReviews(),
     auth: createMockAuth(),
     users: [
@@ -149,7 +176,7 @@ export function createSeed(): MockState {
         warranty: '18 месяцев',
         isActive: true,
         ...TIMESTAMPS,
-        images: [{ id: '1', imageUrl: '/images/products/sofa.svg', displayOrder: 0, isMain: true }],
+        images: [],
         materials: [
           { materialId: '1', priceModifier: 3000 },
           { materialId: '2', priceModifier: 0 },
@@ -187,9 +214,7 @@ export function createSeed(): MockState {
         warranty: '24 месяца',
         isActive: true,
         ...TIMESTAMPS,
-        images: [
-          { id: '2', imageUrl: '/images/products/armchair.svg', displayOrder: 0, isMain: true },
-        ],
+        images: [],
         materials: [
           { materialId: '2', priceModifier: 0 },
           { materialId: '3', priceModifier: 1500 },
@@ -214,4 +239,7 @@ export function createSeed(): MockState {
       ...createCatalogProducts(),
     ],
   };
+  addProductDetails(seed.products);
+  addProductImages(seed.products);
+  return seed;
 }

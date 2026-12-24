@@ -1,6 +1,13 @@
 import { type Row, isRow, isText, hasDates } from './validation';
 import type { Page } from '../types/api.types';
-import type { Category, Color, Material, Product, ProductSummary } from '../types/product.types';
+import type {
+  Category,
+  Color,
+  Material,
+  Product,
+  ProductPrice,
+  ProductSummary,
+} from '../types/product.types';
 import { MAX_PAGE_SIZE } from '../features/catalog/productQuery';
 
 function rows(value: unknown): value is Row[] {
@@ -19,7 +26,7 @@ function isEntry(item: Row) {
   return typeof item.name === 'string' && typeof item.isActive === 'boolean';
 }
 
-function validParameters(value: unknown) {
+export function isProductParameters(value: unknown): value is Product['parameters'] {
   return (
     uniqueRows(value) &&
     value.every(
@@ -69,7 +76,17 @@ function isCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
 
-export function isProductPage(value: unknown): value is Page<ProductSummary> {
+function validRating(item: Row) {
+  return (
+    isCount(item.reviewCount) &&
+    typeof item.averageRating === 'number' &&
+    (item.reviewCount === 0
+      ? item.averageRating === 0
+      : item.averageRating >= 1 && item.averageRating <= 5)
+  );
+}
+
+export function isPage(value: unknown): value is Page<Row> {
   if (!isRow(value)) return false;
   const { content, page, size, totalElements, totalPages } = value;
   return (
@@ -80,8 +97,13 @@ export function isProductPage(value: unknown): value is Page<ProductSummary> {
     isCount(totalElements) &&
     totalPages === Math.ceil(totalElements / size) &&
     uniqueRows(content) &&
-    content.length === Math.max(0, Math.min(size, totalElements - page * size)) &&
-    content.every(
+    content.length === Math.max(0, Math.min(size, totalElements - page * size))
+  );
+}
+export function isProductPage(value: unknown): value is Page<ProductSummary> {
+  return (
+    isPage(value) &&
+    value.content.every(
       (item) =>
         isEntry(item) &&
         item.isActive &&
@@ -90,11 +112,7 @@ export function isProductPage(value: unknown): value is Page<ProductSummary> {
         Number.isFinite(item.basePrice) &&
         item.basePrice >= 0 &&
         isText(item.mainImageUrl) &&
-        isCount(item.reviewCount) &&
-        typeof item.averageRating === 'number' &&
-        (item.reviewCount === 0
-          ? item.averageRating === 0
-          : item.averageRating >= 1 && item.averageRating <= 5),
+        validRating(item),
     )
   );
 }
@@ -110,15 +128,8 @@ export function hasProductFields(product: Row) {
     typeof product.basePrice === 'number' &&
     Number.isFinite(product.basePrice) &&
     product.basePrice >= 0 &&
-    validParameters(product.parameters) &&
-    uniqueRows(product.images) &&
-    product.images.filter((image) => image.isMain).length <= 1 &&
-    product.images.every(
-      (image) =>
-        typeof image.imageUrl === 'string' &&
-        typeof image.isMain === 'boolean' &&
-        Number.isInteger(image.displayOrder),
-    )
+    isProductParameters(product.parameters) &&
+    isProductImages(product.images)
   );
 }
 
@@ -127,21 +138,57 @@ export function isProduct(value: unknown): value is Product {
     isRow(value) &&
     hasProductFields(value) &&
     typeof value.categoryName === 'string' &&
-    Number.isFinite(value.averageRating) &&
-    Number.isInteger(value.reviewCount) &&
-    uniqueRows(value.materials) &&
-    value.materials.every(
+    validRating(value) &&
+    isProductMaterials(value.materials) &&
+    isProductColors(value.colors)
+  );
+}
+
+export function isProductMaterials(value: unknown): value is Product['materials'] {
+  return (
+    uniqueRows(value) &&
+    value.every(
       (entry) =>
         typeof entry.name === 'string' &&
         isText(entry.description) &&
         Number.isFinite(entry.priceModifier),
-    ) &&
-    uniqueRows(value.colors) &&
-    value.colors.every(
+    )
+  );
+}
+export function isProductColors(value: unknown): value is Product['colors'] {
+  return (
+    uniqueRows(value) &&
+    value.every(
       (entry) =>
         typeof entry.name === 'string' &&
         isHexColor(entry.hexCode) &&
         Number.isFinite(entry.priceModifier),
+    )
+  );
+}
+export function isProductImages(value: unknown): value is Product['images'] {
+  return (
+    uniqueRows(value) &&
+    value.filter((image) => image.isMain).length <= 1 &&
+    value.every(
+      (image) =>
+        typeof image.imageUrl === 'string' &&
+        typeof image.isMain === 'boolean' &&
+        Number.isInteger(image.displayOrder),
+    )
+  );
+}
+export function isProductPrice(value: unknown): value is ProductPrice {
+  return (
+    isRow(value) &&
+    typeof value.productId === 'string' &&
+    isCount(value.quantity) &&
+    value.quantity > 0 &&
+    [value.basePrice, value.unitPrice, value.totalPrice].every(
+      (amount) => typeof amount === 'number' && amount >= 0 && Number.isFinite(amount),
+    ) &&
+    [value.materialPriceModifier, value.colorPriceModifier, value.parametersPriceModifier].every(
+      Number.isFinite,
     )
   );
 }

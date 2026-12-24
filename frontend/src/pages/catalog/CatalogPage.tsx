@@ -89,7 +89,7 @@ function CatalogView({ query, options, category }: CatalogViewProps) {
         <CatalogFilters options={options} query={query} />
         <section aria-label="Товары" aria-busy={page === undefined}>
           <ActiveFilters options={options} query={query} />
-          <ProductResults query={query} page={page} retry={retry} />
+          <ProductResults options={options} query={query} page={page} retry={retry} />
         </section>
       </div>
     </>
@@ -97,19 +97,28 @@ function CatalogView({ query, options, category }: CatalogViewProps) {
 }
 
 interface ProductResultsProps extends ReturnType<typeof useProducts> {
+  options: CatalogOptions;
   query: ProductQuery;
 }
 
-function ProductResults({ query, page, retry }: ProductResultsProps) {
+function ProductResults({ options, query, page, retry }: ProductResultsProps) {
   if (page === undefined) return <CatalogLoading />;
   if (page === null) return <LoadError retry={retry} />;
   if (page.content.length === 0) return <NoResults query={query} />;
 
+  const color = options.colors.find((item) => item.id === query.colorId);
+  const material = options.materials.find((item) => item.id === query.materialId);
   return (
     <>
       <div className={styles.grid}>
         {page.content.map((product, index) => (
-          <ProductCard key={product.id} product={product} priority={index < 3} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            color={color}
+            material={material}
+            priority={index < 3}
+          />
         ))}
       </div>
       <CatalogPagination query={query} page={page.page} totalPages={page.totalPages} />

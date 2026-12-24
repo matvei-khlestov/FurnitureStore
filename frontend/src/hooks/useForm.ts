@@ -24,7 +24,8 @@ export function useForm<T>(
     // Let React render error descriptions and re-enable controls after submission.
     requestAnimationFrame(() => {
       const first = form.elements.namedItem(issues[0].field);
-      if (first instanceof HTMLElement && first.isConnected) first.focus();
+      const control = first instanceof RadioNodeList ? first.item(0) : first;
+      if (control instanceof HTMLElement && control.isConnected) control.focus();
     });
   }
 

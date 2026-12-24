@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стул «Акцент», вид сверху</title>
+  <defs>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <linearGradient id="cushion" x2="0.18" y2="1"><stop offset="0" stop-color="#809071"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#d6dcc8"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="210.18" rx="104.92" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="99.55" y="58.82" width="180.9" height="152.36" rx="20" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="101.55" y="56.82" width="176.9" height="149.36" rx="17" data-surface="seat" fill="url(#cushion)" stroke="#495b46" stroke-width="0.8"/>
+  <rect x="107.55" y="62.82" width="164.9" height="137.36" rx="14" stroke="#fff6df" stroke-width="1" opacity="0.69"/>
+  <path d="M99.55 58.82Q190 18.82 280.45 58.82q4 24 -10 24Q190 50.82 109.55 82.82q-14 0 -10 -24Z" data-surface="face" fill="url(#fabric)" stroke="#495b46" stroke-width="0.8"/>
+  <path d="M103.55 61.82Q190 24.82 276.45 61.82" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+  <path d="M112.55 189.18Q190 200.18 267.45 189.18" stroke="#495b46" stroke-width="0.9" opacity="0.5"/>
+  <path d="M77.55 38.82h30M77.55 211.18h30M83.55 31.82V218.18M79.55 42.82l8-8M79.55 215.18l8-8M99.55 31.82v-18M280.45 31.82v-18M90.55 22.82H289.45M95.55 26.82l8-8M276.45 26.82l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

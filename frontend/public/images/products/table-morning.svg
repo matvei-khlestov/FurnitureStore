@@ -1,0 +1,23 @@
+<svg data-color="#D5AA7D" data-material="Ясень" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Утро», вид спереди</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="160" ry="12" fill="url(#shadow)"/>
+  <path d="M114 75h13l-6 115h-9ZM266 75h-13l6 115h9Z" data-surface="edge" fill="#98643e"/>
+  <path d="M96 75h20l-29 127h-10Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M264 75h20l19 127h-10Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="99" y="75" width="182" height="14" rx="2" data-surface="edge" fill="#aa7444" stroke="#735036" stroke-width="0.8"/>
+  <path d="M68 71l48 -14H264L312 71Z" data-surface="top" fill="#edc897" stroke="#735036" stroke-width="0.8"/>
+  <path d="M116 60H264" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <rect x="68" y="68" width="244" height="10" rx="5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M72 70h236" stroke="#fff6df" stroke-width="1.2" opacity="0.82"/>
+  <g transform="translate(73 70)">
+      <path d="M3 1.54q49.14 -2 126.36 0t93.6 0M46.8 5.18Q121.68 7.18 230 5.18M7 2.94q117 2 152.1 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 1.89q67.86 -2 145.08 .3M128.7 5.74h86.58" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M46 57h30M46 202h30M52 50V209M48 61l8-8M48 206l8-8M68 50v-18M312 50v-18M59 41H321M64 45l8-8M308 45l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

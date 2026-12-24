@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Контур», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="117" ry="12" fill="url(#shadow)"/>
+  <path d="M150 94h93l0 105h-90Z" data-surface="edge" fill="#553626"/>
+  <path d="M145 94h90l0 108h-90Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(145 99)">
+      <path d="M3 21.56q18.9 -2 48.6 0t36 0M18 72.52Q46.8 74.52 86 72.52M7 41.16q45 2 58.5 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 26.46q26.1 -2 55.8 .3M49.5 80.36h33.3" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M147 197h86" stroke="#735036" stroke-width="1"/>
+  <rect x="142" y="94" width="96" height="14" rx="2" data-surface="edge" fill="#68422a" stroke="#735036" stroke-width="0.8"/>
+  <path d="M111 83l21 -20H248L269 83Z" data-surface="top" fill="#be906b" stroke="#735036" stroke-width="0.8"/>
+  <path d="M132 66H248" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <rect x="111" y="80" width="158" height="17" rx="5" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M115 82h150" stroke="#fff6df" stroke-width="1.2" opacity="0.82"/>
+  <g transform="translate(116 82)">
+      <path d="M3 3.08q31.08 -2 79.92 0t59.2 0M29.6 10.36Q76.96 12.36 144 10.36M7 5.88q74 2 96.2 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 3.78q42.92 -2 91.76 .3M81.4 11.48h54.76" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M89 63h30M89 202h30M95 56V209M91 67l8-8M91 206l8-8M111 56v-18M269 56v-18M102 47H278M107 51l8-8M265 51l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

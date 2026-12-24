@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" fill="none">
+  <title>Диван «Линия», вид сбоку</title>
+  <defs>
+    <linearGradient id="frame" x2=".15" y2="1">
+      <stop stop-color="#fff5e6"/><stop offset=".18" stop-color="#e4d3bd"/><stop offset=".8" stop-color="#baa285"/><stop offset="1" stop-color="#967a5c"/>
+    </linearGradient>
+    <linearGradient id="arm" x2="0" y2="1">
+      <stop stop-color="#f8ead8"/><stop offset=".26" stop-color="#e1ceb6"/><stop offset=".87" stop-color="#ccb295"/><stop offset="1" stop-color="#a4896c"/>
+    </linearGradient>
+    <radialGradient id="shade"><stop stop-color="#53341a" stop-opacity=".35"/><stop offset="1" stop-color="#53341a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="380" cy="380" rx="257" ry="20" fill="url(#shade)"/>
+  <path d="M225 335h28l-9 46h-14zm273 0h28l-6 46h-14z" fill="#79563c"/>
+  <path d="M231 349h10l-2 29h-5zm274 0h9l-1 29h-4z" fill="#b68e64"/>
+  <rect x="207" y="286" width="343" height="62" rx="10" data-surface="edge" fill="#82674d"/>
+  <path d="M235 334L197 159Q195 139 222 138L282 142Q294 144 296 160L337 289L431 331Z" data-surface="face" fill="url(#frame)" stroke="#967b5f"/>
+  <path d="M243 246L218 143Q215 128 232 124Q266 115 289 128Q301 135 309 182L327 232Z" data-surface="face" fill="url(#frame)" stroke="#af9272"/>
+  <path d="M223 144Q222 128 240 129L277 131Q293 131 294 145" stroke="#fff9ee" stroke-width="2"/>
+  <path d="M219 224Q218 205 242 202Q379 196 528 203Q556 204 557 229L549 328Q548 341 533 342H251Q240 340 237 323Z" data-surface="roll" fill="url(#arm)" stroke="#94795c" stroke-width="1.5"/>
+  <path d="M224 227Q222 210 244 209Q390 203 528 209Q548 210 551 224" stroke="#fff4e5" stroke-width="2"/>
+  <path d="M244 230L257 320Q258 334 269 338M531 212Q541 212 541 227L534 321Q533 338 521 339" stroke="#917655" stroke-width="1.4"/>
+  <g stroke="#857968" opacity=".8"><path d="M152 121H193M152 381H202M165 104V396M158 128L172 114M158 388L172 374M197 110V65M557 188V65M180 80H576M190 87L204 73M550 87L564 73"/><path d="M120 381H640" stroke-dasharray="3 7"/></g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+<svg data-color="#F6F0DF" data-material="Букле" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
   <title>Кресло с высокой спинкой</title>
   <defs>
     <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
@@ -9,19 +9,19 @@
     </radialGradient>
   </defs>
   <ellipse cx="190" cy="209" rx="127" ry="12" fill="url(#shadow)"/>
-  <path d="M134 142Q117 87 126 58Q135 38 190 38Q245 38 254 58Q263 87 246 142Z" fill="url(#fabric)" stroke="#84664e"/>
+  <path d="M134 142Q117 87 126 58Q135 38 190 38Q245 38 254 58Q263 87 246 142Z" data-surface="face" fill="url(#fabric)" stroke="#84664e"/>
   <path d="M134 142Q117 87 126 58Q135 38 190 38Q245 38 254 58Q263 87 246 142Z" transform="translate(8 5) scale(.958)" stroke="#fff6e3" opacity=".7"/>
   <path d="M150 76q8 20 8 53M230 76q-8 20-8 53M169 66l8 60M211 66l-8 60" stroke="#6b4c37" opacity=".3" stroke-width="1.5"/>
-  <rect x="114" y="138" width="152" height="45" rx="8" fill="url(#fabric)" stroke="#856447"/>
-  <rect x="129" y="126" width="122" height="33" rx="13" fill="url(#fabric)" stroke="#835d41"/>
+  <rect x="114" y="138" width="152" height="45" rx="8" data-surface="face" fill="url(#fabric)" stroke="#856447"/>
+  <rect x="129" y="126" width="122" height="33" rx="13" data-surface="face" fill="url(#fabric)" stroke="#835d41"/>
   <path d="M137 134q53-9 106 0" stroke="#fff6df" opacity=".8"/>
   <path d="M120 170h18l-8 39h-7z" fill="url(#oak)"/>
-  <path d="M102 129q0-30 20-30q16 0 18 18v52q-1 13-13 13h-14q-12 0-12-16Z" fill="url(#curve)" stroke="#79593e"/>
-  <rect x="102" y="115" width="31" height="67" rx="13" fill="url(#fabric)" stroke="#895b3e"/>
+  <path d="M102 129q0-30 20-30q16 0 18 18v52q-1 13-13 13h-14q-12 0-12-16Z" data-surface="roll" fill="url(#curve)" stroke="#79593e"/>
+  <rect x="102" y="115" width="31" height="67" rx="13" data-surface="face" fill="url(#fabric)" stroke="#895b3e"/>
   <path d="M106 137q-1-26 20-16" stroke="#ffeed9" opacity=".8" stroke-width="2"/>
   <g transform="translate(380 0) scale(-1 1)"><path d="M120 170h18l-8 39h-7z" fill="url(#oak)"/>
-  <path d="M102 129q0-30 20-30q16 0 18 18v52q-1 13-13 13h-14q-12 0-12-16Z" fill="url(#curve)" stroke="#79593e"/>
-  <rect x="102" y="115" width="31" height="67" rx="13" fill="url(#fabric)" stroke="#895b3e"/>
+  <path d="M102 129q0-30 20-30q16 0 18 18v52q-1 13-13 13h-14q-12 0-12-16Z" data-surface="roll" fill="url(#curve)" stroke="#79593e"/>
+  <rect x="102" y="115" width="31" height="67" rx="13" data-surface="face" fill="url(#fabric)" stroke="#895b3e"/>
   <path d="M106 137q-1-26 20-16" stroke="#ffeed9" opacity=".8" stroke-width="2"/></g>
   <path d="M79 38h30M79 209h30M85 31V216M81 42l8-8M81 213l8-8M101 31v-18M279 31v-18M92 22H288M97 26l8-8M275 26l8-8" stroke="#95816c" stroke-width=".75"/>
 </svg>

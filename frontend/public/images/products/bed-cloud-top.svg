@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Кровать «Облако», вид сверху</title>
+  <defs>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#fffbf1"/><stop offset="0.21" stop-color="#e9d8bd"/><stop offset="0.76" stop-color="#c7ac8e"/><stop offset="1" stop-color="#94765b"/></linearGradient>
+    <linearGradient id="cushion" x2="0.18" y2="1"><stop offset="0" stop-color="#c7ac8e"/><stop offset="0.21" stop-color="#e9d8bd"/><stop offset="0.76" stop-color="#fffbf1"/><stop offset="1" stop-color="#94765b"/></linearGradient>
+    <linearGradient id="cream" x2="0.11" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.21" stop-color="#fff8e9"/><stop offset="0.76" stop-color="#f4e9d5"/><stop offset="1" stop-color="#d7c6ae"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="215" rx="77.14" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="123.5" y="39" width="133" height="177" rx="6" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="123.5" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="136.8" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="150.1" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="163.4" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="176.7" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="190" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="203.3" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="216.6" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="229.9" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="243.2" y="32" width="13.3" height="15" rx="5" data-surface="seat" fill="url(#cushion)" stroke="#b79775" stroke-width="0.8"/>
+  <rect x="127.5" y="48" width="125" height="161" rx="7" fill="url(#cream)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M133.5 87Q139.5 72 136.5 53Q161 59 185.5 53Q181.5 73 188.5 87Q161 82 133.5 87Z" fill="url(#cream)" stroke="#baa07e" stroke-width="0.8"/>
+  <path d="M140.5 58Q161 63 181.5 58M139.5 60l6 7m36 -7l-6 7" stroke="#d7c3a6" stroke-width="1"/>
+  <path d="M191.5 87Q197.5 72 194.5 53Q219 59 243.5 53Q239.5 73 246.5 87Q219 82 191.5 87Z" fill="url(#cream)" stroke="#baa07e" stroke-width="0.8"/>
+  <path d="M198.5 58Q219 63 239.5 58M197.5 60l6 7m36 -7l-6 7" stroke="#d7c3a6" stroke-width="1"/>
+  <rect x="126.5" y="88" width="127" height="121" rx="6" fill="url(#cream)" stroke="#b79a78" stroke-width="0.8"/>
+  <rect x="126.5" y="88" width="127" height="23" rx="4" fill="#dfc09f"/>
+  <path d="M128.5 93h123m0 14h-123" stroke="#fff6df" stroke-width="1" opacity="0.65"/>
+  <path d="M131.5 114l10 16m107 -16l-8 12M129.5 195h121" stroke="#cec0aa" stroke-width="1"/>
+  <rect x="210.8" y="111" width="34" height="104" rx="2" fill="#b57656"/>
+  <path d="M216.8 115v89m21 -89v89" stroke="#fff6df" stroke-width="1" opacity="0.4"/>
+  <path d="M210.8 207q17 4 34 0m-34 3q17 4 34 0" stroke="#fff6df" stroke-width="0.9" opacity="0.93"/>
+  <path d="M213.8 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M217.3 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M220.8 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M224.3 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M227.8 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M231.3 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M234.8 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M238.3 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M241.8 214l-1 3" stroke="#b57656" stroke-width="1.2"/>
+  <path d="M101.5 32h30M101.5 216h30M107.5 25V223M103.5 36l8-8M103.5 220l8-8M123.5 25v-18M256.5 25v-18M114.5 16H265.5M119.5 20l8-8M252.5 20l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

@@ -3,6 +3,7 @@ import type { StoredProduct, StoredReview } from './seed';
 
 interface Model extends Pick<Product, 'id' | 'categoryId' | 'name' | 'description' | 'basePrice'> {
   image: string;
+  previousImage?: string;
   materialIds: string[];
   colorIds: string[];
   width: number;
@@ -213,7 +214,8 @@ const MODELS: Model[] = [
     name: 'Кровать «Облако»',
     description: 'Мягкое изголовье с вертикальной прострочкой и обивкой из букле.',
     basePrice: 42000,
-    image: 'bed-linen',
+    image: 'bed-cloud',
+    previousImage: 'bed-linen',
     materialIds: ['3', '2'],
     colorIds: ['4', '1', '2'],
     width: 140,
@@ -224,7 +226,8 @@ const MODELS: Model[] = [
     name: 'Стол «Утро»',
     description: 'Компактный стол для завтрака с тонкой столешницей.',
     basePrice: 24900,
-    image: 'table-oak',
+    image: 'table-morning',
+    previousImage: 'table-oak',
     materialIds: ['5', '6'],
     colorIds: ['7', '1', '4'],
     width: 110,
@@ -235,7 +238,8 @@ const MODELS: Model[] = [
     name: 'Стул «Вальс»',
     description: 'Лёгкий стул с округлой спинкой и обивкой на выбор.',
     basePrice: 9450,
-    image: 'chair-rust',
+    image: 'chair-waltz',
+    previousImage: 'chair-rust',
     materialIds: ['2', '3'],
     colorIds: ['6', '4', '1'],
     width: 45,
@@ -246,7 +250,8 @@ const MODELS: Model[] = [
     name: 'Шкаф «Гармония»',
     description: 'Вместительный шкаф с тремя отделениями для гардеробной.',
     basePrice: 75900,
-    image: 'wardrobe-green',
+    image: 'wardrobe-harmony',
+    previousImage: 'wardrobe-green',
     materialIds: ['6', '4'],
     colorIds: ['2', '3', '4'],
     width: 200,
@@ -257,7 +262,8 @@ const MODELS: Model[] = [
     name: 'Комод «Клён»',
     description: 'Комод на невысоких ножках с ящиками для белья.',
     basePrice: 38200,
-    image: 'dresser-oak',
+    image: 'dresser-maple',
+    previousImage: 'dresser-oak',
     materialIds: ['5', '4'],
     colorIds: ['7', '1', '5'],
     width: 130,
@@ -268,7 +274,8 @@ const MODELS: Model[] = [
     name: 'Стеллаж «Квартал»',
     description: 'Стеллаж с секциями разной ширины для домашней библиотеки.',
     basePrice: 31800,
-    image: 'shelf-dark',
+    image: 'shelf-block',
+    previousImage: 'shelf-dark',
     materialIds: ['6', '4'],
     colorIds: ['3', '5', '7'],
     width: 120,
@@ -279,7 +286,8 @@ const MODELS: Model[] = [
     name: 'Тумба «Тишина»',
     description: 'Тумба на тонких опорах с парой вместительных ящиков.',
     basePrice: 13900,
-    image: 'nightstand-white',
+    image: 'nightstand-quiet',
+    previousImage: 'nightstand-white',
     materialIds: ['6', '4'],
     colorIds: ['4', '2', '3'],
     width: 50,
@@ -290,7 +298,8 @@ const MODELS: Model[] = [
     name: 'Диван «Берег»',
     description: 'Просторный диван для гостиной с тремя отдельными подушками.',
     basePrice: 72800,
-    image: 'sofa-sage',
+    image: 'sofa-coast',
+    previousImage: 'sofa-sage',
     materialIds: ['2', '3'],
     colorIds: ['2', '1', '4'],
     width: 260,
@@ -301,7 +310,8 @@ const MODELS: Model[] = [
     name: 'Кресло «Сад»',
     description: 'Компактное кресло со скруглёнными краями и высокой спинкой.',
     basePrice: 21900,
-    image: 'armchair-oat',
+    image: 'armchair-garden',
+    previousImage: 'armchair-oat',
     materialIds: ['3', '2'],
     colorIds: ['4', '2', '1'],
     width: 78,
@@ -312,7 +322,8 @@ const MODELS: Model[] = [
     name: 'Кровать «Лес»',
     description: 'Просторная кровать с деревянной спинкой и открытыми опорами.',
     basePrice: 59700,
-    image: 'bed-oak',
+    image: 'bed-forest',
+    previousImage: 'bed-oak',
     materialIds: ['4', '6'],
     colorIds: ['7', '3', '5'],
     width: 180,
@@ -323,7 +334,8 @@ const MODELS: Model[] = [
     name: 'Стол «Мастерская»',
     description: 'Рабочий стол с широкой столешницей для домашнего кабинета.',
     basePrice: 35300,
-    image: 'table-walnut',
+    image: 'table-studio',
+    previousImage: 'table-walnut',
     materialIds: ['4', '6'],
     colorIds: ['5', '3', '1'],
     width: 150,
@@ -334,7 +346,8 @@ const MODELS: Model[] = [
     name: 'Стул «Акцент»',
     description: 'Стул с поддержкой спины для обеденной группы.',
     basePrice: 11500,
-    image: 'chair-sage',
+    image: 'chair-accent',
+    previousImage: 'chair-sage',
     materialIds: ['2', '1'],
     colorIds: ['2', '3', '1'],
     width: 50,
@@ -345,7 +358,8 @@ const MODELS: Model[] = [
     name: 'Шкаф «Арка»',
     description: 'Узкий шкаф для прихожей с двумя фасадами.',
     basePrice: 49300,
-    image: 'wardrobe-oak',
+    image: 'wardrobe-arch',
+    previousImage: 'wardrobe-oak',
     materialIds: ['5', '6'],
     colorIds: ['7', '5', '4'],
     width: 120,
@@ -356,7 +370,8 @@ const MODELS: Model[] = [
     name: 'Комод «Мята»',
     description: 'Комод с цветными фасадами для небольших комнат.',
     basePrice: 31500,
-    image: 'dresser-green',
+    image: 'dresser-mint',
+    previousImage: 'dresser-green',
     materialIds: ['6', '4'],
     colorIds: ['2', '4', '3'],
     width: 100,
@@ -367,7 +382,8 @@ const MODELS: Model[] = [
     name: 'Стеллаж «Маяк»',
     description: 'Узкий книжный стеллаж с открытыми полками.',
     basePrice: 23500,
-    image: 'shelf-oak',
+    image: 'shelf-beacon',
+    previousImage: 'shelf-oak',
     materialIds: ['4', '5'],
     colorIds: ['7', '5', '1'],
     width: 80,
@@ -378,7 +394,8 @@ const MODELS: Model[] = [
     name: 'Тумба «Куб»',
     description: 'Маленькая тумба для спальни с открытой полкой.',
     basePrice: 11200,
-    image: 'nightstand-oak',
+    image: 'nightstand-cube',
+    previousImage: 'nightstand-oak',
     materialIds: ['5', '6'],
     colorIds: ['7', '1', '5'],
     width: 42,
@@ -389,7 +406,8 @@ const MODELS: Model[] = [
     name: 'Диван «Вечер»',
     description: 'Небольшой диван с плавными линиями и мягкой посадкой.',
     basePrice: 49300,
-    image: 'sofa-rust',
+    image: 'sofa-evening',
+    previousImage: 'sofa-rust',
     materialIds: ['1', '2'],
     colorIds: ['6', '2', '3'],
     width: 190,
@@ -400,7 +418,8 @@ const MODELS: Model[] = [
     name: 'Кресло «Закат»',
     description: 'Кресло с глубоким сиденьем и мягкими боковинами.',
     basePrice: 25500,
-    image: 'armchair-rust',
+    image: 'armchair-sunset',
+    previousImage: 'armchair-rust',
     materialIds: ['1', '3'],
     colorIds: ['6', '1', '4'],
     width: 88,
@@ -411,7 +430,8 @@ const MODELS: Model[] = [
     name: 'Кровать «Рассвет»',
     description: 'Двуспальная кровать с высокой текстильной спинкой.',
     basePrice: 56200,
-    image: 'bed-linen',
+    image: 'bed-dawn',
+    previousImage: 'bed-linen',
     materialIds: ['1', '3'],
     colorIds: ['1', '4', '3'],
     width: 180,
@@ -422,7 +442,8 @@ const MODELS: Model[] = [
     name: 'Стол «Семейный»',
     description: 'Длинный обеденный стол для большой кухни или гостиной.',
     basePrice: 45900,
-    image: 'table-oak',
+    image: 'table-family',
+    previousImage: 'table-oak',
     materialIds: ['4', '5'],
     colorIds: ['7', '5', '1'],
     width: 180,
@@ -433,7 +454,8 @@ const MODELS: Model[] = [
     name: 'Стул «Нота»',
     description: 'Стул с мягким сиденьем для небольшой кухни.',
     basePrice: 7900,
-    image: 'chair-sage',
+    image: 'chair-note',
+    previousImage: 'chair-sage',
     materialIds: ['2', '3'],
     colorIds: ['2', '1', '4'],
     width: 44,
@@ -444,7 +466,8 @@ const MODELS: Model[] = [
     name: 'Шкаф «Простор»',
     description: 'Шкаф с тремя секциями для хранения одежды и аксессуаров.',
     basePrice: 82900,
-    image: 'wardrobe-green',
+    image: 'wardrobe-space',
+    previousImage: 'wardrobe-green',
     materialIds: ['6', '5'],
     colorIds: ['2', '1', '4'],
     width: 220,
@@ -455,7 +478,8 @@ const MODELS: Model[] = [
     name: 'Комод «Горизонт»',
     description: 'Широкий комод для гостиной с тремя ящиками.',
     basePrice: 41900,
-    image: 'dresser-oak',
+    image: 'dresser-horizon',
+    previousImage: 'dresser-oak',
     materialIds: ['4', '5'],
     colorIds: ['7', '5', '3'],
     width: 140,
@@ -466,7 +490,8 @@ const MODELS: Model[] = [
     name: 'Стеллаж «Этюд»',
     description: 'Открытый стеллаж для рабочего кабинета с полками разной ширины.',
     basePrice: 29700,
-    image: 'shelf-dark',
+    image: 'shelf-etude',
+    previousImage: 'shelf-dark',
     materialIds: ['5', '6'],
     colorIds: ['5', '3', '7'],
     width: 110,
@@ -477,12 +502,69 @@ const MODELS: Model[] = [
     name: 'Тумба «Жемчуг»',
     description: 'Прикроватная тумба с гладкими светлыми фасадами.',
     basePrice: 14900,
-    image: 'nightstand-white',
+    image: 'nightstand-pearl',
+    previousImage: 'nightstand-white',
     materialIds: ['6', '5'],
     colorIds: ['4', '1', '2'],
     width: 54,
   },
 ];
+
+const GALLERIES: Pick<Model, 'id' | 'categoryId' | 'image' | 'previousImage'>[] = [
+  { id: '1', categoryId: '1', image: 'sofa' },
+  { id: '2', categoryId: '2', image: 'armchair' },
+  ...MODELS,
+];
+
+export function addProductImages(products: StoredProduct[]) {
+  const used = new Set(products.flatMap(({ images }) => images.map(({ id }) => id)));
+  let nextId = GALLERIES.length + 1;
+  function allocateId(preferred?: string) {
+    let id = preferred;
+    if (!id || used.has(id)) {
+      while (used.has(String(nextId))) nextId++;
+      id = String(nextId++);
+    }
+    used.add(id);
+    return id;
+  }
+
+  for (const { id, categoryId, image, previousImage } of GALLERIES) {
+    const product = products.find((item) => item.id === id && item.categoryId === categoryId);
+    if (!product) continue;
+    const { images } = product;
+    const root = '/images/products/' + image;
+    const front = root + '.svg';
+    const main = images.find((item) => item.isMain);
+    // Only replace the shared cover supplied by the old seed.
+    if (
+      previousImage &&
+      main?.id === id &&
+      main.imageUrl === '/images/products/' + previousImage + '.svg' &&
+      !images.some((item) => item.imageUrl === front)
+    ) {
+      main.imageUrl = front;
+    }
+    const perspective = ['6', '7', '8', '9'].includes(categoryId) ? '-angle' : '-top';
+    const urls = [front, root + '-side.svg', root + perspective + '.svg'];
+    const hasCustomCover = images.some((item) => !urls.includes(item.imageUrl));
+    for (const imageUrl of urls) {
+      if (imageUrl === front && hasCustomCover) continue;
+      if (images.some((item) => item.imageUrl === imageUrl)) continue;
+      const displayOrder = Math.max(-1, ...images.map((item) => item.displayOrder)) + 1;
+      images.push({
+        id: allocateId(imageUrl === front ? id : undefined),
+        imageUrl,
+        displayOrder,
+        isMain: false,
+      });
+    }
+    if (!main) {
+      const cover = images.find((item) => item.imageUrl === front) ?? images[0];
+      cover.isMain = true;
+    }
+  }
+}
 
 const TIMESTAMPS = {
   createdAt: '2026-12-05T12:00:00Z',
@@ -490,36 +572,39 @@ const TIMESTAMPS = {
 };
 
 export function createCatalogProducts(): StoredProduct[] {
-  return MODELS.map(({ image, materialIds, colorIds, width, ...product }) => {
-    const { id, categoryId } = product;
-    const step = categoryId === '5' || categoryId === '9' ? 4 : categoryId === '3' ? 20 : 10;
-    return {
-      ...product,
-      ...TIMESTAMPS,
-      isActive: true,
-      warranty: null,
-      images: [
-        { id, imageUrl: '/images/products/' + image + '.svg', isMain: true, displayOrder: 0 },
-      ],
-      materials: materialIds.map((materialId, index) => ({
-        materialId,
-        priceModifier: index * 1200,
-      })),
-      colors: colorIds.map((colorId, index) => ({ colorId, priceModifier: index * 300 })),
-      parameters: [
-        {
-          id: id + '0',
-          name: 'Ширина',
-          unit: 'см',
-          isRequired: true,
-          values: [
-            { id: id + '1', value: String(width), priceModifier: 0, isDefault: true },
-            { id: id + '2', value: String(width + step), priceModifier: 1500, isDefault: false },
-          ],
-        },
-      ],
-    };
-  });
+  return MODELS.map(
+    ({ id, categoryId, name, description, basePrice, materialIds, colorIds, width }) => {
+      const step = categoryId === '5' || categoryId === '9' ? 4 : categoryId === '3' ? 20 : 10;
+      return {
+        id,
+        categoryId,
+        name,
+        description,
+        basePrice,
+        ...TIMESTAMPS,
+        isActive: true,
+        warranty: null,
+        images: [],
+        materials: materialIds.map((materialId, index) => ({
+          materialId,
+          priceModifier: index * 1200,
+        })),
+        colors: colorIds.map((colorId, index) => ({ colorId, priceModifier: index * 300 })),
+        parameters: [
+          {
+            id: id + '0',
+            name: 'Ширина',
+            unit: 'см',
+            isRequired: true,
+            values: [
+              { id: id + '1', value: String(width), priceModifier: 0, isDefault: true },
+              { id: id + '2', value: String(width + step), priceModifier: 1500, isDefault: false },
+            ],
+          },
+        ],
+      };
+    },
+  );
 }
 
 // Each entry belongs to the fictional buyer from the original seed.

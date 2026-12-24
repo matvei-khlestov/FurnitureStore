@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стол «Утро», вид сверху</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <linearGradient id="edge" x2="0.1" y2="1"><stop offset="0" stop-color="#e4bf90"/><stop offset="0.21" stop-color="#cb9863"/><stop offset="0.76" stop-color="#aa7444"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="191" cy="217.5" rx="141.52" ry="10" fill="url(#shadow)" opacity="0.6"/>
+  <rect x="68" y="31.5" width="244" height="187" rx="35" data-surface="edge" fill="url(#edge)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="70" y="32.5" width="240" height="182" rx="35" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.65"/>
+  <rect x="73" y="35.5" width="234" height="176" rx="32" stroke="#fff6df" stroke-width="1" opacity="0.59"/>
+  <g transform="translate(80 41.5)">
+      <path d="M3 11.95q46.2 -2 118.8 0t88 0M44 40.21Q114.4 42.21 216 40.21M7 22.82q110 2 143 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 14.67q63.8 -2 136.4 .3M121 44.55h81.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <g transform="translate(80 95.83)">
+      <path d="M3 11.95q46.2 -2 118.8 0t88 0M44 40.21Q114.4 42.21 216 40.21M7 22.82q110 2 143 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 14.67q63.8 -2 136.4 .3M121 44.55h81.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M75 94.83h230" stroke="#735036" stroke-width="0.9" opacity="0.46"/>
+  <g transform="translate(80 150.17)">
+      <path d="M3 11.95q46.2 -2 118.8 0t88 0M44 40.21Q114.4 42.21 216 40.21M7 22.82q110 2 143 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 14.67q63.8 -2 136.4 .3M121 44.55h81.4" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M75 149.17h230" stroke="#735036" stroke-width="0.9" opacity="0.46"/>
+  <path d="M46 31.5h30M46 218.5h30M52 24.5V225.5M48 35.5l8-8M48 222.5l8-8M68 24.5v-18M312 24.5v-18M59 15.5H321M64 19.5l8-8M308 19.5l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

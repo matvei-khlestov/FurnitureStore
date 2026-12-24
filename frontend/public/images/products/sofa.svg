@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" fill="none">
+<svg data-color="#D6C6B8" data-material="Рогожка" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" fill="none">
   <title>Эскиз двухместного дивана</title>
   <defs>
     <linearGradient id="linen" x2=".12" y2="1">
@@ -20,30 +20,26 @@
     <radialGradient id="shadow">
       <stop stop-color="#402d1f" stop-opacity=".38"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
-      <path d="M0 0h4M0 2h4M0 0v4M2 0v4" stroke="#684e35" stroke-width=".45" opacity=".18"/>
-    </pattern>
     <g id="half">
       <path d="M110 336h27l-10 45h-13z" fill="#6c503b"/>
       <path d="M114 342h9l-3 36h-4z" fill="#a8805c"/>
-      <path d="M102 203Q105 150 153 145L360 147Q379 149 380 171V344H107Z" fill="#957b60"/>
-      <path d="M132 256Q113 146 135 136Q159 124 240 127Q362 123 372 138Q381 145 380 246L375 275H146Z" fill="url(#linen)"/>
+      <path d="M102 203Q105 150 153 145L360 147Q379 149 380 171V344H107Z" data-surface="edge" fill="#957b60"/>
+      <path d="M132 256Q113 146 135 136Q159 124 240 127Q362 123 372 138Q381 145 380 246L375 275H146Z" data-surface="face" fill="url(#linen)"/>
       <path d="M129 221Q119 149 138 141Q181 128 275 132Q368 129 372 146L378 238" stroke="#8b755d" stroke-width="1.2"/>
       <path d="M141 143Q194 131 259 134Q362 131 369 146" stroke="#fff9ee" stroke-width="2"/>
       <path d="M138 234Q231 249 379 238L380 269H138Z" fill="#775b41" opacity=".27"/>
-      <path d="M135 245Q143 238 255 241L369 243Q377 244 379 257L380 297Q380 307 368 307H131Z" fill="url(#linen)"/>
+      <path d="M135 245Q143 238 255 241L369 243Q377 244 379 257L380 297Q380 307 368 307H131Z" data-surface="face" fill="url(#linen)"/>
       <path d="M137 264Q232 256 361 261Q378 261 379 270M144 301Q242 305 371 301" stroke="#8a725c" stroke-width="1.25"/>
       <path d="M138 265Q248 259 368 263" stroke="#fef4e6" stroke-width="2"/>
-      <path d="M76 317L72 226Q76 193 102 189L140 191Q156 195 157 214L149 330Q148 344 136 344H91Q76 343 76 317Z" fill="url(#arm)"/>
-      <path d="M73 229Q70 207 90 204H131Q151 207 149 233L148 329Q147 344 133 344H89Q76 344 75 330Z" fill="url(#linen)" stroke="#957858" stroke-width="1.4"/>
+      <path d="M76 317L72 226Q76 193 102 189L140 191Q156 195 157 214L149 330Q148 344 136 344H91Q76 343 76 317Z" data-surface="roll" fill="url(#arm)"/>
+      <path d="M73 229Q70 207 90 204H131Q151 207 149 233L148 329Q147 344 133 344H89Q76 344 75 330Z" data-surface="face" fill="url(#linen)" stroke="#957858" stroke-width="1.4"/>
       <path d="M78 329L76 228Q76 208 92 207H129Q145 207 146 226" stroke="#fff8ee" stroke-width="2"/>
     </g>
   </defs>
   <ellipse cx="383" cy="378" rx="354" ry="25" fill="url(#shadow)"/>
-  <rect x="92" y="306" width="576" height="42" rx="9" fill="#755a44"/>
-  <rect x="96" y="306" width="568" height="36" rx="6" fill="url(#base)"/>
+  <rect x="92" y="306" width="576" height="42" rx="9" data-surface="edge" fill="#755a44"/>
+  <rect x="96" y="306" width="568" height="36" rx="6" data-surface="edge" fill="url(#base)"/>
   <use href="#half"/><use href="#half" transform="translate(760 0) scale(-1 1)"/>
-  <path d="M84 213H139V337H83zM157 144H366V300H157zM394 144H603V300H394zM622 213H677V337H622z" fill="url(#weave)"/>
   <g transform="translate(163 161) rotate(-13 50 50)">
     <path d="M-1 0Q41 9 99 0Q90 47 102 89Q56 99 2 92Q10 49-1 0" fill="#594836" opacity=".3" transform="translate(7 5)"/>
     <path d="M-1 0Q41 9 99 0Q90 47 102 89Q56 99 2 92Q10 49-1 0" fill="url(#sage)" stroke="#435441"/>

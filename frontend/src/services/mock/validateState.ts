@@ -1,3 +1,4 @@
+import { isRating } from '../reviewValidation';
 import type { MockState, StoredReview } from './seed';
 import {
   isCategoryList,
@@ -35,12 +36,11 @@ export function readReviews({ reviews, products, users }: StoredState): StoredRe
       !isRow(entry) ||
       typeof entry.id !== 'string' ||
       !/^\d+$/.test(entry.id) ||
-      typeof entry.rating !== 'number' ||
-      !Number.isInteger(entry.rating) ||
-      entry.rating < 1 ||
-      entry.rating > 5 ||
+      !isRating(entry.rating) ||
       !isText(entry.comment) ||
       !hasDates(entry) ||
+      !Number.isFinite(Date.parse(entry.createdAt)) ||
+      !Number.isFinite(Date.parse(entry.updatedAt)) ||
       !users.some((user) => user.id === entry.userId) ||
       !products.some((product) => product.id === entry.productId)
     )

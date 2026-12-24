@@ -57,6 +57,22 @@ function resetUser(state: MockState, digest: string) {
   return state.users.find((user) => user.id === grant?.userId && user.isActive);
 }
 
+export function sessionUser({ users, auth }: MockState, digest: string) {
+  const session = auth.sessions.find(
+    (item) => item.digest === digest && item.expiresAt > Date.now(),
+  );
+  const user = users.find((item) => item.id === session?.userId);
+  if (!user)
+    throw new ApiError({
+      path: '/api/users/me',
+      status: 401,
+      code: 'UNAUTHORIZED',
+      message: 'Войдите в аккаунт заново.',
+    });
+  checkActive(user, '/api/users/me');
+  return user;
+}
+
 export const mockAuth: AuthService = {
   demoNotice: 'Демонстрационный режим. Используйте вымышленные данные и тестовый пароль.',
   async register(data) {
@@ -128,21 +144,7 @@ export const mockAuth: AuthService = {
 
   async getMe(token) {
     const digest = await tokenDigest(token);
-    return mockStore.read(({ users, auth }) => {
-      const session = auth.sessions.find(
-        (item) => item.digest === digest && item.expiresAt > Date.now(),
-      );
-      const user = users.find((item) => item.id === session?.userId);
-      if (!user)
-        throw new ApiError({
-          path: '/api/users/me',
-          status: 401,
-          code: 'UNAUTHORIZED',
-          message: 'Войдите в аккаунт заново.',
-        });
-      checkActive(user, '/api/users/me');
-      return user;
-    });
+    return mockStore.read((state) => sessionUser(state, digest));
   },
 
   async logout(token) {

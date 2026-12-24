@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Комод «Линия», вид сбоку</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#aa7444"/><stop offset="0.21" stop-color="#e4bf90"/><stop offset="0.76" stop-color="#cb9863"/><stop offset="1" stop-color="#98643e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="87.5" ry="12" fill="url(#shadow)"/>
+  <path d="M150 174h15l-7.9 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M156.5 177l-4 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M215 174h15l0.1 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M221.5 177l4 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="140.5" y="64" width="95" height="115" rx="2" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="142.5" y="68" width="90" height="108" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <g transform="translate(142.5 69) matrix(0 1 1 0 0 0)">
+      <path d="M3 19.8q22.47 -2 57.78 0t42.8 0M21.4 66.6Q55.64 68.6 103 66.6M7 37.8q53.5 2 69.55 0" stroke="#735036" stroke-width="0.85" opacity="0.31"/>
+      <path d="M2 24.3q31.03 -2 66.34 .3M58.85 73.8h39.59" stroke="#fff6df" stroke-width="0.7" opacity="0.35"/>
+    </g>
+  <path d="M146.5 70V175" stroke="#fff6df" stroke-width="1" opacity="0.62"/>
+  <rect x="233.5" y="69" width="6" height="34.67" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="239.5" y="84.33" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="233.5" y="104.67" width="6" height="34.67" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="239.5" y="120" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="233.5" y="140.33" width="6" height="34.67" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="239.5" y="155.67" width="4" height="4" rx="1" fill="#ecd1a0" stroke="#54422f" stroke-width="0.8"/>
+  <rect x="139.5" y="64" width="101" height="5" rx="1" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <path d="M141.5 65h97" stroke="#fff6df" stroke-width="1" opacity="0.71"/>
+  <path d="M118.5 64h30M118.5 202h30M124.5 57V209M120.5 68l8-8M120.5 206l8-8M140.5 57v-18M239.5 57v-18M131.5 48H248.5M136.5 52l8-8M235.5 52l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg data-color="#F6F0DF" data-material="МДФ" xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Тумба «Жемчуг», вид спереди</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0.08"><stop offset="0" stop-color="#68422a"/><stop offset="0.21" stop-color="#b9855c"/><stop offset="0.76" stop-color="#916043"/><stop offset="1" stop-color="#553626"/></linearGradient>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#fffef9"/><stop offset="0.21" stop-color="#f9f2e7"/><stop offset="0.76" stop-color="#e4d8c6"/><stop offset="1" stop-color="#c1ad8e"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="203" rx="125.5" ry="12" fill="url(#shadow)"/>
+  <path d="M112 175h15l-3.9 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M118.5 178l0 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <path d="M253 175h15l-3.9 28h-7.2Z" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.7"/>
+  <path d="M259.5 178l0 23" stroke="#fff6df" stroke-width="0.9" opacity="0.42"/>
+  <rect x="102.5" y="61" width="175" height="119" rx="3" data-surface="panel" fill="url(#oak)" stroke="#735036" stroke-width="0.8"/>
+  <rect x="105.5" y="65" width="169" height="112" rx="1" fill="#54392a"/>
+  <rect x="107.5" y="67" width="165" height="52.7" rx="1.5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+  <path d="M110.5 69h159" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+  <path d="M171 69h38" stroke="#af896a" stroke-width="2"/>
+  <rect x="107.5" y="121.5" width="165" height="52.7" rx="1.5" data-surface="face" fill="url(#fabric)" stroke="#735036" stroke-width="0.55"/>
+  <path d="M110.5 123.5h159" stroke="#fff6df" stroke-width="1" opacity="0.61"/>
+  <path d="M171 123.5h38" stroke="#af896a" stroke-width="2"/>
+  <path d="M104.5 63h171" stroke="#fff6df" stroke-width="1.4" opacity="0.75"/>
+  <path d="M80.5 61h30M80.5 203h30M86.5 54V210M82.5 65l8-8M82.5 207l8-8M102.5 54v-18M277.5 54v-18M93.5 45H286.5M98.5 49l8-8M273.5 49l8-8" stroke="#95816c" stroke-width="0.75"/>
+</svg>

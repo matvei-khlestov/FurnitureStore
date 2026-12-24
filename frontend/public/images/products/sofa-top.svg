@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" fill="none">
+  <title>Диван «Линия», вид сверху</title>
+  <defs>
+    <linearGradient id="linen" x2=".04" y2="1">
+      <stop stop-color="#a98f73"/><stop offset=".25" stop-color="#d1baa1"/><stop offset=".7" stop-color="#edddc8"/><stop offset=".94" stop-color="#f2e5d2"/><stop offset="1" stop-color="#af9579"/>
+    </linearGradient>
+    <linearGradient id="arm"><stop stop-color="#ac8e71"/><stop offset=".32" stop-color="#f7ead7"/><stop offset=".69" stop-color="#dfcab2"/><stop offset="1" stop-color="#a48769"/></linearGradient>
+    <linearGradient id="pillow" x2=".12" y2="1"><stop stop-color="#505e47"/><stop offset=".6" stop-color="#96a182"/><stop offset="1" stop-color="#59654c"/></linearGradient>
+    <g id="half">
+      <rect x="78" y="101" width="302" height="296" rx="22" data-surface="edge" fill="#876d52"/>
+      <rect x="139" y="180" width="240" height="216" rx="14" data-surface="face" fill="url(#linen)" stroke="#967a5c"/>
+      <path d="M152 385Q253 392 366 385M372 218V376" stroke="#a48c70"/>
+      <rect x="85" y="99" width="294" height="102" rx="23" data-surface="face" fill="url(#linen)" stroke="#977f66"/>
+      <path d="M156 188Q241 196 361 188" stroke="#fff7eb" stroke-width="2"/>
+      <rect x="72" y="112" width="81" height="285" rx="20" data-surface="roll" fill="url(#arm)" stroke="#977f66"/>
+      <path d="M80 137V377Q81 393 96 392H128Q146 392 146 378V129" stroke="#a48971"/>
+    </g>
+  </defs>
+  <use href="#half"/><use href="#half" transform="translate(760 0) scale(-1 1)"/>
+  <path d="M158 212Q207 221 261 250Q263 272 241 309Q181 277 151 268Z" fill="#64492c" opacity=".2"/>
+  <path d="M159 198Q212 206 258 238Q237 257 234 286Q182 268 146 244Q161 228 159 198Z" fill="url(#pillow)" stroke="#4d5c46"/>
+  <path d="M158 242Q192 263 231 277" stroke="#cad1af" stroke-width="2"/>
+  <g stroke="#857968" opacity=".8"><path d="M29 99H66M29 397H66M40 80V415M33 106L47 92M33 404L47 390M72 94V42M688 94V42M55 56H705M65 63L79 49M681 63L695 49"/><path d="M40 412H714" stroke-dasharray="3 7"/></g>
+</svg>

@@ -111,6 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider
       value={{
         user: session?.user ?? null,
+        accessToken: session?.accessToken,
         isAuthenticated: !!session,
         isInitializing,
         canRemember: authSession.canRemember,
