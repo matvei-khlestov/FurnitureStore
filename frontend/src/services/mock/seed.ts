@@ -11,6 +11,7 @@ type StoredProduct = Omit<
 };
 
 export interface MockState {
+  seedVersion: number;
   categories: Category[];
   materials: Material[];
   colors: Color[];
@@ -26,6 +27,7 @@ const TIMESTAMPS = {
 
 export function createSeed(): MockState {
   return {
+    seedVersion: 2,
     auth: createMockAuth(),
     users: [
       {
@@ -62,6 +64,55 @@ export function createSeed(): MockState {
         name: 'Кресла',
         description: 'Мягкие кресла для отдыха',
         imageUrl: '/images/products/armchair.svg',
+        isActive: true,
+      },
+      {
+        id: '3',
+        name: 'Кровати',
+        description: 'Кровати с мягким изголовьем',
+        imageUrl: '/images/categories/bed.svg',
+        isActive: true,
+      },
+      {
+        id: '4',
+        name: 'Столы',
+        description: 'Обеденные и рабочие столы',
+        imageUrl: '/images/categories/table.svg',
+        isActive: true,
+      },
+      {
+        id: '5',
+        name: 'Стулья',
+        description: 'Стулья на деревянном каркасе',
+        imageUrl: '/images/categories/chair.svg',
+        isActive: true,
+      },
+      {
+        id: '6',
+        name: 'Шкафы',
+        description: 'Шкафы для одежды и белья',
+        imageUrl: '/images/categories/wardrobe.svg',
+        isActive: true,
+      },
+      {
+        id: '7',
+        name: 'Комоды',
+        description: 'Комоды с выдвижными ящиками',
+        imageUrl: '/images/categories/dresser.svg',
+        isActive: true,
+      },
+      {
+        id: '8',
+        name: 'Стеллажи',
+        description: 'Открытые стеллажи для книг и декора',
+        imageUrl: '/images/categories/shelving.svg',
+        isActive: true,
+      },
+      {
+        id: '9',
+        name: 'Тумбы',
+        description: 'Тумбы для спальни и гостиной',
+        imageUrl: '/images/categories/nightstand.svg',
         isActive: true,
       },
     ],

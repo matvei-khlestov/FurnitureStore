@@ -5,22 +5,13 @@ import type {
   ResetPasswordRequest,
   ForgotPasswordRequest,
 } from '../../types/auth.types';
+import { emailError, phoneError } from '../../utils/contactValidation';
 
-export function normalizeEmail(email: string) {
-  return email.trim().toLowerCase();
-}
+export { normalizeEmail } from '../../utils/contactValidation';
 
 export function validateEmail({ email }: ForgotPasswordRequest): FieldError[] {
-  const value = normalizeEmail(email);
-  if (!value) return [{ field: 'email', message: 'Введите электронную почту.' }];
-  if (
-    value.length > 255 ||
-    !/^[^\s@.]+(?:\.[^\s@.]+)*@[\p{L}\d-]+(?:\.[\p{L}\d-]+)+$/u.test(value) ||
-    /[@.]-|-(?:\.|$)/.test(value.slice(value.indexOf('@')))
-  ) {
-    return [{ field: 'email', message: 'Укажите корректный адрес электронной почты.' }];
-  }
-  return [];
+  const message = emailError(email);
+  return message ? [{ field: 'email', message }] : [];
 }
 
 export function validateLogin(data: LoginRequest): FieldError[] {
@@ -52,14 +43,8 @@ export function validateRegistration(data: RegisterRequest): FieldError[] {
   }
   errors.push(...validateEmail(data));
   const phone = data.phone?.trim();
-  if (
-    phone &&
-    (phone.length > 20 ||
-      !/^\+?\d+(?:[ -]?\(\d+\))?(?:[ -]?\d)*$/.test(phone) ||
-      !/^\d{10,15}$/.test(phone.replace(/\D/g, '')))
-  ) {
-    errors.push({ field: 'phone', message: 'Введите номер телефона, например +7 900 000-00-00.' });
-  }
+  const message = phone && phoneError(phone);
+  if (message) errors.push({ field: 'phone', message });
   errors.push(...validatePassword(data));
   if (!data.acceptTerms)
     errors.push({ field: 'acceptTerms', message: 'Для регистрации нужно подтвердить согласие.' });

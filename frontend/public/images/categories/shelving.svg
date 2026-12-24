@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Книжный стеллаж</title>
+  <defs>
+    <linearGradient id="oak" x2=".95" y2=".21">
+      <stop stop-color="#ae7d52"/><stop offset=".19" stop-color="#d5aa7d"/>
+      <stop offset=".57" stop-color="#c39367"/><stop offset=".92" stop-color="#dfb787"/><stop offset="1" stop-color="#ac7953"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+    <g id="shelf">
+      <rect x="89" y="40" width="202" height="8" fill="url(#oak)" stroke="#976943"/>
+      <path d="M90 41H290" stroke="#f4d0a6"/>
+    </g>
+  </defs>
+  <ellipse cx="190" cy="209" rx="139" ry="12" fill="url(#shadow)"/>
+  <path d="M93 41v168M287 41v168M190 41v168" stroke="#735037" stroke-width="10"/>
+  <path d="M91 41v168M285 41v168M188 41v168" stroke="#ce9d72" stroke-width="5"/>
+  <path d="M109 87V56h9v31m3 0V60h13v27" fill="#62765c"/>
+  <path d="M136 87V52h8v35" fill="#b88055"/>
+  <path d="M160 87l-12-29 8-3 12 30" fill="#abb49a"/>
+  <path d="M213 90h54v41h-54z" fill="#d2c2ab"/>
+  <path d="M219 89h43v41h-43z" fill="#dfd0bc"/>
+  <path d="M235 109h12" stroke="#736048" stroke-width="4" stroke-linecap="round"/>
+  <path d="M136 148h15v11c0 3 12 6 12 16q0 12-19 12t-19-12c0-10 11-13 11-16Z" fill="#71856d"/>
+  <path d="M204 181h43m-38-9h37" stroke="#bf815e" stroke-width="8"/>
+  <path d="M251 184v-35h9v35m4 0v-30h10v30" fill="#486052"/>
+  <use href="#shelf"/><use href="#shelf" y="45"/><use href="#shelf" y="90"/><use href="#shelf" y="143"/>
+  <path d="M67 40h30M67 209h30M73 33V216M69 44l8-8M69 213l8-8M89 33v-18M291 33v-18M80 24H300M85 28l8-8M287 28l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

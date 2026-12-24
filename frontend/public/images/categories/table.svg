@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Обеденный стол</title>
+  <defs>
+    <linearGradient id="oak" x2=".95" y2=".21">
+      <stop stop-color="#ae7d52"/><stop offset=".19" stop-color="#d5aa7d"/>
+      <stop offset=".57" stop-color="#c39367"/><stop offset=".92" stop-color="#dfb787"/><stop offset="1" stop-color="#ac7953"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#b68358"/><stop offset="1" stop-color="#855835"/>
+    </linearGradient>
+    <g id="legs">
+      <path d="M108 94h13l-9 96h-8z" fill="#885837"/>
+      <path d="M78 93h21L79 202H68z" fill="url(#oak)" stroke="#956948"/>
+      <path d="M94 112L76 201H79L99 112Z" fill="#885939"/>
+    </g>
+  </defs>
+  <ellipse cx="190" cy="202" rx="186" ry="12" fill="url(#shadow)"/>
+  <use href="#legs"/><use href="#legs" transform="translate(380 0) scale(-1 1)"/>
+  <path d="M86 94H294V111H86Z" fill="url(#edge)"/>
+  <path d="M43 81Q49 70 67 70H313Q331 70 337 81Z" fill="#e7c39a"/>
+  <rect x="40" y="78" width="300" height="18" rx="5" fill="url(#oak)" stroke="#976943"/>
+  <path d="M43 82H337" stroke="#f2d6ae" stroke-width="2"/>
+  <path d="M49 89Q88 83 126 88T211 89T325 89M58 90Q110 94 174 90T273 89" stroke="#905a33" opacity=".38"/>
+  <path d="M151 94h78l-22 8h-34z" fill="#825838" opacity=".25"/>
+  <path d="M18 70h30M18 202h30M24 63V209M20 74l8-8M20 206l8-8M40 63v-18M340 63v-18M31 54H349M36 58l8-8M336 58l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

@@ -1,6 +1,5 @@
 import type { User, UserProfile } from '../types/user.types';
 import type { LoginResponse } from '../types/auth.types';
-import type { MessageResponse } from '../types/api.types';
 import { isRow, isText, hasDates } from './validation';
 
 export function isUser(value: unknown): value is User {
@@ -31,8 +30,4 @@ export function isLoginResponse(value: unknown): value is LoginResponse {
     value.expiresIn > 0 &&
     isUser(value.user)
   );
-}
-
-export function isMessage(value: unknown): value is MessageResponse {
-  return isRow(value) && typeof value.message === 'string';
 }

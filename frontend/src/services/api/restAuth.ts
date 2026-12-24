@@ -1,5 +1,6 @@
 import type { AuthService } from '../authService';
-import { isLoginResponse, isMessage, isProfile, isUser } from '../authValidation';
+import { isLoginResponse, isProfile, isUser } from '../authValidation';
+import { isMessage } from '../validation';
 import { httpRequest } from './httpClient';
 import { ApiError } from './ApiError';
 

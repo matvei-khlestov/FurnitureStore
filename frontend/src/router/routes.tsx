@@ -22,7 +22,11 @@ export const routes: RouteObject[] = [
   {
     Component: MainLayout,
     children: [
-      { path: PATHS.home, Component: HomePage },
+      {
+        path: PATHS.home,
+        Component: HomePage,
+        loader: () => ({ categories: categoryService.getAll() }),
+      },
       {
         path: PATHS.catalog,
         Component: CatalogPage,

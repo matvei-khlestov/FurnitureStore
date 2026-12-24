@@ -19,12 +19,16 @@ function validLinks(value: unknown, key: string, entries: { id: string }[]) {
   );
 }
 
-type StoredState = Omit<MockState, 'auth'> & { auth?: unknown };
+type StoredState = Omit<MockState, 'auth' | 'seedVersion'> & {
+  auth?: unknown;
+  seedVersion?: number;
+};
 
 export function isMockState(value: unknown): value is StoredState {
   if (!isRow(value)) return false;
   const { categories, materials, colors, users, products } = value;
   return (
+    (value.seedVersion === undefined || Number.isInteger(value.seedVersion)) &&
     isCategoryList(categories) &&
     isMaterialList(materials) &&
     isColorList(colors) &&
