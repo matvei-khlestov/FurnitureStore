@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Circle, Minus, Plus, ShoppingCart } from 'lucide-react';
-import { Button, IconButton, Radio, Select } from '../../components/ui';
+import { Circle } from 'lucide-react';
+import { validQuantityInput } from '../../services/cartValidation';
+import { QuantitySelector } from '../../components/common/QuantitySelector';
+import { parameterChoices } from './configuration';
+import { Radio, Select } from '../../components/ui';
 import type { Product, ProductConfiguration } from '../../types/product.types';
 import { formatPrice } from '../../utils/formatPrice';
-import { ProductPriceSummary } from '../calculator/ProductPriceSummary';
+import { ProductPriceSummary, type ConfigurationAction } from '../calculator/ProductPriceSummary';
 import styles from './ProductConfigurator.module.css';
 
 function modifier(price: number) {
@@ -13,78 +16,29 @@ type FinishSelection = Pick<ProductConfiguration, 'colorId' | 'materialId'>;
 
 interface ConfiguratorProps extends FinishSelection {
   product: Product;
+  initial?: ProductConfiguration;
+  action: ConfigurationAction;
   onChange: (selection: FinishSelection) => void;
 }
 
-function QuantitySelector({
-  value,
+export function ProductConfigurator({
+  product,
+  initial,
+  action,
+  materialId,
+  colorId,
   onChange,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  const count = Number(value);
-  const valid = isQuantity(value);
-  return (
-    <div>
-      <div className={styles.quantity}>
-        <label htmlFor="quantity">Количество</label>
-        <div>
-          <IconButton
-            icon={Minus}
-            label="Уменьшить количество"
-            disabled={!valid || count === 1}
-            onClick={() => onChange(String(count - 1))}
-          />
-          <input
-            id="quantity"
-            name="quantity"
-            type="text"
-            inputMode="numeric"
-            value={value}
-            aria-invalid={!valid}
-            aria-describedby={valid ? undefined : 'quantity-error'}
-            onChange={(event) => onChange(event.target.value)}
-          />
-          <IconButton
-            icon={Plus}
-            label="Увеличить количество"
-            disabled={!valid || !Number.isSafeInteger(count + 1)}
-            onClick={() => onChange(String(count + 1))}
-          />
-        </div>
-      </div>
-      {!valid && (
-        <p className={styles.error} id="quantity-error" role="alert">
-          {count > Number.MAX_SAFE_INTEGER
-            ? 'Слишком большое количество. Уменьшите число изделий.'
-            : 'Укажите целое число больше нуля.'}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function isQuantity(value: string) {
-  return /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
-}
-
-export function ProductConfigurator({ product, materialId, colorId, onChange }: ConfiguratorProps) {
+}: ConfiguratorProps) {
   const { materials, colors, parameters } = product;
   const [choices, setChoices] = useState<Record<string, string>>(() =>
-    Object.fromEntries(
-      parameters.map((param) => [
-        param.id,
-        param.values.find((value) => value.isDefault)?.id ?? '',
-      ]),
-    ),
+    parameterChoices(product, initial?.parameterValueIds),
   );
-  const [quantity, setQuantity] = useState('1');
+  const [quantity, setQuantity] = useState(String(initial?.quantity ?? 1));
   const complete =
     materials.some((material) => material.id === materialId) &&
     colors.some((color) => color.id === colorId) &&
     parameters.every((param) => !param.isRequired || choices[param.id]) &&
-    isQuantity(quantity);
+    validQuantityInput(quantity);
   const configuration = useMemo<ProductConfiguration | null>(
     () =>
       complete
@@ -172,10 +126,7 @@ export function ProductConfigurator({ product, materialId, colorId, onChange }: 
         </div>
       )}
       <QuantitySelector value={quantity} onChange={setQuantity} />
-      <ProductPriceSummary product={product} configuration={configuration} />
-      <Button disabled title="Корзина пока недоступна">
-        <ShoppingCart size={19} aria-hidden="true" />В корзину · пока недоступно
-      </Button>
+      <ProductPriceSummary product={product} configuration={configuration} action={action} />
     </section>
   );
 }

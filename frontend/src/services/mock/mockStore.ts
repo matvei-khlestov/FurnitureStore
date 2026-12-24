@@ -1,7 +1,7 @@
 import { addProductImages } from './catalogSeed';
 import { storageService } from '../storage/storageService';
 import { SEED_VERSION, addProductDetails, createSeed, type MockState } from './seed';
-import { isMockState, isStoredState, readFavorites, readReviews } from './validateState';
+import { isMockState, isStoredState, readCart, readFavorites, readReviews } from './validateState';
 import { isMockAuth, readMockAuth } from './mockCredentials';
 
 const STATE_KEY = 'mock:v1';
@@ -16,6 +16,7 @@ function loadState(): MockState {
   if (saved) {
     const state: MockState = {
       ...saved,
+      ...readCart(saved),
       seedVersion: saved.seedVersion ?? 1,
       auth: readMockAuth(saved.auth),
       reviews: readReviews(saved),
@@ -65,11 +66,17 @@ export const mockStore = {
     return select(loadState());
   },
 
-  async update<T>(change: (draft: MockState) => T, signal?: AbortSignal): Promise<T> {
+  async update<T>(
+    change: (draft: MockState) => T,
+    signal?: AbortSignal,
+    skipUnchanged = false,
+  ): Promise<T> {
     await mockDelay();
     signal?.throwIfAborted();
     const draft = loadState();
+    const before = skipUnchanged ? JSON.stringify(draft) : undefined;
     const result = change(draft);
+    if (skipUnchanged && before === JSON.stringify(draft)) return result;
     if (!isMockState(draft) || !isMockAuth(draft.auth))
       throw new Error('Нарушена структура тестовых данных.');
     storageService.write(STATE_KEY, draft);

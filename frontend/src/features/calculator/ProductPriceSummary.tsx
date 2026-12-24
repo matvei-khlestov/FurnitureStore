@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Alert, Button, Spinner } from '../../components/ui';
 import { useRequest } from '../../hooks/useRequest';
 import { productService } from '../../services/catalogServices';
@@ -7,7 +7,13 @@ import type { Product, ProductConfiguration, ProductPrice } from '../../types/pr
 import { formatPrice } from '../../utils/formatPrice';
 import styles from './ProductPriceSummary.module.css';
 
+export type ConfigurationAction = (
+  configuration: ProductConfiguration | null,
+  unitPrice?: number,
+) => ReactNode;
+
 interface SummaryProps {
+  action: ConfigurationAction;
   product: Product;
   configuration: ProductConfiguration | null;
 }
@@ -69,7 +75,7 @@ function Breakdown({ product, configuration, price }: BreakdownProps) {
   );
 }
 
-export function ProductPriceSummary({ product, configuration }: SummaryProps) {
+export function ProductPriceSummary({ product, configuration, action }: SummaryProps) {
   const calculate = useMemo(
     () =>
       configuration &&
@@ -78,28 +84,33 @@ export function ProductPriceSummary({ product, configuration }: SummaryProps) {
   );
   const { data, loading, error, retry } = useRequest(calculate);
   return (
-    <section className={styles.summary} aria-label="Предварительная стоимость">
-      <h3>Предварительная стоимость</h3>
-      <div aria-live="polite" aria-busy={loading}>
-        {!configuration && <p>Для расчёта выберите обязательные параметры и укажите количество.</p>}
-        {loading && <Spinner label="Расчёт стоимости" />}
-        {error && (
-          <>
-            <Alert variant="error">
-              {error instanceof ApiError && error.status === 422
-                ? error.message
-                : 'Не удалось рассчитать стоимость.'}
-            </Alert>
-            <Button variant="secondary" onClick={retry}>
-              Повторить расчёт
-            </Button>
-          </>
-        )}
-        {configuration && data && (
-          <Breakdown price={data} configuration={configuration} product={product} />
-        )}
-      </div>
-      <p>Стоимость предварительная и может быть уточнена при согласовании заявки.</p>
-    </section>
+    <>
+      <section className={styles.summary} aria-label="Предварительная стоимость">
+        <h3>Предварительная стоимость</h3>
+        <div aria-live="polite" aria-busy={loading}>
+          {!configuration && (
+            <p>Для расчёта выберите обязательные параметры и укажите количество.</p>
+          )}
+          {loading && <Spinner label="Расчёт стоимости" />}
+          {error && (
+            <>
+              <Alert variant="error">
+                {error instanceof ApiError && error.status === 422
+                  ? error.message
+                  : 'Не удалось рассчитать стоимость.'}
+              </Alert>
+              <Button variant="secondary" onClick={retry}>
+                Повторить расчёт
+              </Button>
+            </>
+          )}
+          {configuration && data && (
+            <Breakdown price={data} configuration={configuration} product={product} />
+          )}
+        </div>
+        <p>Стоимость предварительная и может быть уточнена при согласовании заявки.</p>
+      </section>
+      {action(data ? configuration : null, data?.unitPrice)}
+    </>
   );
 }

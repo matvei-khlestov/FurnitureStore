@@ -1,5 +1,12 @@
+import { isId, isMoney, isQuantity } from '../cartValidation';
 import { isRating } from '../reviewValidation';
-import type { MockState, StoredFavorite, StoredReview } from './seed';
+import type {
+  MockState,
+  StoredCartItem,
+  StoredCartParameter,
+  StoredFavorite,
+  StoredReview,
+} from './seed';
 import {
   isCategoryList,
   isMaterialList,
@@ -20,11 +27,16 @@ function validLinks(value: unknown, key: string, entries: { id: string }[]) {
   );
 }
 
-type StoredState = Omit<MockState, 'auth' | 'seedVersion' | 'reviews' | 'favorites'> & {
+type StoredState = Omit<
+  MockState,
+  'auth' | 'seedVersion' | 'reviews' | 'favorites' | 'cartItems' | 'cartItemParameters'
+> & {
   auth?: unknown;
   seedVersion?: number;
   reviews?: unknown;
   favorites?: unknown;
+  cartItems?: unknown;
+  cartItemParameters?: unknown;
 };
 
 // A damaged review must not invalidate unrelated accounts or catalog edits.
@@ -77,6 +89,64 @@ export function readFavorites({ favorites, products, users }: StoredState): Stor
   });
 }
 
+// Keep links to temporarily unavailable options so the buyer can repair the selection.
+export function readCart({ cartItems, cartItemParameters, users }: StoredState) {
+  const ids = new Set<string>();
+  const items = Array.isArray(cartItems)
+    ? cartItems.filter((row: unknown): row is StoredCartItem => {
+        if (
+          !isRow(row) ||
+          !isId(row.id) ||
+          ids.has(row.id) ||
+          !users.some((user) => user.id === row.userId) ||
+          !isId(row.productId) ||
+          !isId(row.materialId) ||
+          !isId(row.colorId) ||
+          !isQuantity(row.quantity) ||
+          !isMoney(row.calculatedPrice) ||
+          row.calculatedPrice < 0 ||
+          !Number.isSafeInteger(Math.round(row.calculatedPrice * 100) * row.quantity) ||
+          !hasDates(row) ||
+          !Number.isFinite(Date.parse(row.createdAt)) ||
+          !Number.isFinite(Date.parse(row.updatedAt))
+        )
+          return false;
+        ids.add(row.id);
+        return true;
+      })
+    : [];
+  const linkIds = new Set<string>();
+  const pairs = new Set<string>();
+  const parameters = Array.isArray(cartItemParameters)
+    ? cartItemParameters.filter((row: unknown): row is StoredCartParameter => {
+        if (
+          !isRow(row) ||
+          !isId(row.id) ||
+          linkIds.has(row.id) ||
+          !isId(row.cartItemId) ||
+          !ids.has(row.cartItemId) ||
+          !isId(row.parameterValueId)
+        )
+          return false;
+        const pair = row.cartItemId + ':' + row.parameterValueId;
+        if (pairs.has(pair)) return false;
+        linkIds.add(row.id);
+        pairs.add(pair);
+        return true;
+      })
+    : [];
+  return { cartItems: items, cartItemParameters: parameters };
+}
+
+function validCart(state: StoredState) {
+  if (!Array.isArray(state.cartItems) || !Array.isArray(state.cartItemParameters)) return false;
+  const cart = readCart(state);
+  return (
+    cart.cartItems.length === state.cartItems.length &&
+    cart.cartItemParameters.length === state.cartItemParameters.length
+  );
+}
+
 export function isStoredState(value: unknown): value is StoredState {
   if (!isRow(value)) return false;
   const { categories, materials, colors, users, products } = value;
@@ -102,6 +172,7 @@ export function isStoredState(value: unknown): value is StoredState {
 export function isMockState(value: unknown) {
   return (
     isStoredState(value) &&
+    validCart(value) &&
     Array.isArray(value.favorites) &&
     readFavorites(value).length === value.favorites.length &&
     Array.isArray(value.reviews) &&

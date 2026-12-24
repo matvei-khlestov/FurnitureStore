@@ -88,7 +88,7 @@
   justify-content: center;
   border-radius: var(--radius-full);
 }
-.favorites {
+.countLink {
   position: relative;
 }
 .counter {
@@ -108,12 +108,21 @@
   font-weight: 650;
   line-height: 1;
 }
-.noticeBar {
+.notices {
+  display: grid;
+  gap: var(--space-2);
   position: fixed;
   z-index: 2;
   bottom: var(--space-5);
   right: var(--gutter);
   width: min(26rem, 100% - var(--gutter) * 2);
+}
+.noticeBar a {
+  display: block;
+  font-weight: 600;
+}
+.notices .noticeBar {
+  position: relative;
   padding-right: var(--space-12);
   box-shadow: var(--shadow-modal);
 }

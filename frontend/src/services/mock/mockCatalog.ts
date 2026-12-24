@@ -141,7 +141,7 @@ export function requireActiveProduct({ products, categories }: MockState, id: st
   return { product, category };
 }
 
-function getActiveProduct(state: MockState, id: string): Product {
+export function getActiveProduct(state: MockState, id: string): Product {
   const { materials, colors, reviews } = state;
   const { product, category } = requireActiveProduct(state, id);
   return {

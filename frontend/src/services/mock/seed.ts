@@ -1,8 +1,29 @@
+import type { CartItem } from '../../types/cart.types';
 import type { Category, Color, Material, Product } from '../../types/product.types';
 import type { ProductReview } from '../../types/review.types';
 import type { UserProfile } from '../../types/user.types';
 import { addProductImages, createCatalogProducts, createCatalogReviews } from './catalogSeed';
 import { createMockAuth, type MockAuthData } from './mockCredentials';
+
+export interface StoredCartItem extends Pick<
+  CartItem,
+  | 'id'
+  | 'productId'
+  | 'materialId'
+  | 'colorId'
+  | 'quantity'
+  | 'calculatedPrice'
+  | 'createdAt'
+  | 'updatedAt'
+> {
+  userId: string;
+}
+
+export interface StoredCartParameter {
+  id: string;
+  cartItemId: string;
+  parameterValueId: string;
+}
 
 export interface StoredFavorite {
   id: string;
@@ -29,6 +50,8 @@ export interface MockState {
   products: StoredProduct[];
   reviews: StoredReview[];
   favorites: StoredFavorite[];
+  cartItems: StoredCartItem[];
+  cartItemParameters: StoredCartParameter[];
   users: UserProfile[];
   auth: MockAuthData;
 }
@@ -38,7 +61,7 @@ const TIMESTAMPS = {
   updatedAt: '2026-12-01T10:00:00Z',
 };
 
-export const SEED_VERSION = 6;
+export const SEED_VERSION = 7;
 export function addProductDetails(products: StoredProduct[]) {
   const bed = products.find((product) => product.id === '3' && product.categoryId === '3');
   if (
@@ -70,6 +93,8 @@ export function createSeed(): MockState {
     seedVersion: SEED_VERSION,
     reviews: createCatalogReviews(),
     favorites: [],
+    cartItems: [],
+    cartItemParameters: [],
     auth: createMockAuth(),
     users: [
       {
