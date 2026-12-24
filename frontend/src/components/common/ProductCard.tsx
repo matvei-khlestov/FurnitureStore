@@ -1,4 +1,4 @@
-import { ArrowUpRight, ImageOff, ShoppingCart } from 'lucide-react';
+import { ArrowUpRight, ImageOff } from 'lucide-react';
 import { generatePath, Link } from 'react-router-dom';
 import { PATHS } from '../../router/paths';
 import type { ProductFinish } from '../../services/productSketch';
@@ -7,7 +7,7 @@ import { formatPrice } from '../../utils/formatPrice';
 import { FavoriteButton } from './FavoriteButton';
 import { ProductSketch } from './ProductSketch';
 import { ProductRating } from './ProductRating';
-import { IconButton } from '../ui';
+import { AddToCartButton } from './AddToCartButton';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps extends ProductFinish {
@@ -59,12 +59,7 @@ export function ProductCard({ product, priority, color, material }: ProductCardP
       </Link>
       <div className={styles.actions}>
         <FavoriteButton product={product} iconOnly />
-        <IconButton
-          icon={ShoppingCart}
-          disabled
-          label="Добавить в корзину — пока недоступно"
-          title="Корзина пока недоступна"
-        />
+        <AddToCartButton product={product} materialId={material?.id} colorId={color?.id} />
       </div>
     </article>
   );

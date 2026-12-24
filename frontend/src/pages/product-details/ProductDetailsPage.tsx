@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronRight, ShieldCheck } from 'lucide-react';
 import { generatePath, Link, useLocation, useParams } from 'react-router-dom';
+import { readSelection, selectedOption } from '../../features/product/configuration';
+import { AddToCartButton } from '../../components/common/AddToCartButton';
 import { EmptyState } from '../../components/common/EmptyState';
 import { FavoriteButton } from '../../components/common/FavoriteButton';
 import { ProductRating } from '../../components/common/ProductRating';
@@ -88,24 +90,18 @@ function Unavailable() {
   );
 }
 
-function selectedOption<T extends { id: string; priceModifier: number }>(
-  options: T[],
-  id: string | null,
-) {
-  return (
-    options.find((item) => item.id === id) ??
-    options.find((item) => item.priceModifier === 0) ??
-    options[0]
-  );
-}
-
 function ProductOverview({ product, search }: { product: Product; search: string }) {
+  const initial = readSelection(useLocation().state);
   const [selection, setSelection] = useState(() => {
     const params = new URLSearchParams(search);
-    return { materialId: params.get('materialId'), colorId: params.get('colorId') };
+    return initial ?? { materialId: params.get('materialId'), colorId: params.get('colorId') };
   });
-  const color = selectedOption(product.colors, selection.colorId);
-  const material = selectedOption(product.materials, selection.materialId);
+  const color = initial
+    ? product.colors.find((option) => option.id === selection.colorId)
+    : selectedOption(product.colors, selection.colorId);
+  const material = initial
+    ? product.materials.find((option) => option.id === selection.materialId)
+    : selectedOption(product.materials, selection.materialId);
   return (
     <div className={styles.layout}>
       <div className={styles.visual}>
@@ -131,10 +127,23 @@ function ProductOverview({ product, search }: { product: Product; search: string
           <strong>{formatPrice(product.basePrice)}</strong>
           {product.description && <p>{product.description.split(/(?<=[.!?])\s/)[0]}</p>}
         </div>
+        {initial && (!material || !color) && (
+          <Alert variant="warning">
+            Сохранённая отделка недоступна. Выберите доступные материал и цвет.
+          </Alert>
+        )}
         <ProductConfigurator
           product={product}
           colorId={color?.id ?? ''}
           materialId={material?.id ?? ''}
+          initial={initial}
+          action={(configuration, unitPrice) => (
+            <AddToCartButton
+              product={product}
+              configuration={configuration}
+              previewPrice={unitPrice}
+            />
+          )}
           onChange={setSelection}
         />
       </div>

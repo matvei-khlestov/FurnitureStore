@@ -22,6 +22,8 @@ export interface CartItem extends Omit<AddCartItemRequest, 'parameterValueIds'>,
   imageUrl: string | null;
   materialName: string;
   colorName: string;
+  colorHexCode: string | null;
+  isAvailable: boolean;
   calculatedPrice: number;
   totalPrice: number;
   parameters: CartItemParameter[];

@@ -4,16 +4,51 @@ import { Alert, Container, IconButton } from '../components/ui';
 import { LogoutButton } from '../features/auth/LogoutButton';
 import { catalogUrl, readCatalogQuery } from '../features/catalog/catalogQuery';
 import { useAuth } from '../hooks/useAuth';
+import { useCart } from '../hooks/useCart';
 import { useFavorites } from '../hooks/useFavorites';
 import { formatCount } from '../utils/formatCount';
 import { PATHS } from '../router/paths';
 import styles from './Layouts.module.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
-const ACCOUNT_LINKS = [
-  { path: PATHS.profile, label: 'Личный кабинет', icon: UserRound },
-  { path: PATHS.cart, label: 'Корзина', icon: ShoppingCart },
-];
+function CartLink() {
+  const { totalQuantity: count, dismissNotice } = useCart();
+  const label = count
+    ? 'Корзина, ' + formatCount(count, 'изделие', 'изделия', 'изделий')
+    : 'Корзина';
+  return (
+    <NavLink
+      className={styles.countLink}
+      to={PATHS.cart}
+      aria-label={label}
+      title={label}
+      onClick={dismissNotice}
+    >
+      <ShoppingCart size={23} strokeWidth={1.65} aria-hidden="true" />
+      {count > 0 && (
+        <span className={styles.counter} aria-hidden="true">
+          {count > 999 ? '999+' : count}
+        </span>
+      )}
+    </NavLink>
+  );
+}
+function CartNotice() {
+  const { notice, dismissNotice } = useCart();
+  const { pathname } = useLocation();
+  if (!notice || (notice.success && pathname === PATHS.cart)) return null;
+  return (
+    <Alert variant={notice.success ? 'success' : 'error'} className={styles.noticeBar}>
+      {notice.message}
+      {notice.success && (
+        <Link to={PATHS.cart} onClick={dismissNotice}>
+          Перейти в корзину
+        </Link>
+      )}
+      <IconButton icon={X} label="Закрыть уведомление о корзине" onClick={dismissNotice} />
+    </Alert>
+  );
+}
 
 function FavoritesLink() {
   const { count } = useFavorites();
@@ -21,7 +56,7 @@ function FavoritesLink() {
     ? 'Избранное, ' + formatCount(count, 'товар', 'товара', 'товаров')
     : 'Избранное';
   return (
-    <NavLink className={styles.favorites} to={PATHS.favorites} aria-label={label} title={label}>
+    <NavLink className={styles.countLink} to={PATHS.favorites} aria-label={label} title={label}>
       <Heart size={23} strokeWidth={1.65} aria-hidden="true" />
       {count > 0 && (
         <span className={styles.counter} aria-hidden="true">
@@ -92,16 +127,14 @@ export function MainLayout() {
           <SearchBar />
           <nav className={styles.account} aria-label="Разделы покупателя">
             {user?.role !== 'ADMIN' && <FavoritesLink />}
-            {ACCOUNT_LINKS.map(({ path, label, icon: Icon }) => (
-              <NavLink
-                key={path}
-                to={path}
-                aria-label={label}
-                title={path === PATHS.profile && user ? user.firstName + ' · ' + label : label}
-              >
-                <Icon size={23} strokeWidth={1.65} aria-hidden="true" />
-              </NavLink>
-            ))}
+            <NavLink
+              to={PATHS.profile}
+              aria-label="Личный кабинет"
+              title={user ? user.firstName + ' · Личный кабинет' : 'Личный кабинет'}
+            >
+              <UserRound size={23} strokeWidth={1.65} aria-hidden="true" />
+            </NavLink>
+            {user?.role !== 'ADMIN' && <CartLink />}
             {user && <LogoutButton iconOnly />}
           </nav>
         </Container>
@@ -111,7 +144,10 @@ export function MainLayout() {
           <Outlet />
         </Container>
       </main>
-      <FavoritesNotice />
+      <div className={styles.notices}>
+        <FavoritesNotice />
+        <CartNotice />
+      </div>
       <footer className={styles.footer}>
         <Container className={styles.bar}>
           <span>© {CURRENT_YEAR} FurnitureStore</span>

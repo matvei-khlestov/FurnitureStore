@@ -1,3 +1,4 @@
+import { kopecks } from '../../utils/money';
 import type { Product, ProductConfiguration, ProductPrice } from '../../types/product.types';
 import { ApiError } from '../api/ApiError';
 
@@ -28,10 +29,12 @@ export function calculateProductPrice(
     throw invalid('INVALID_PARAMETER', 'Проверьте выбранные значения параметров.');
 
   // Input amounts are numeric(12,2). All additions and multiplication use integer kopecks.
-  function kopecks(amount: number) {
-    const value = Math.round(amount * 100);
-    if (!Number.isSafeInteger(value)) throw invalid('INVALID_PRICE', 'Недопустимая сумма.');
-    return value;
+  function checkedAmount(amount: number) {
+    try {
+      return kopecks(amount);
+    } catch {
+      throw invalid('INVALID_PRICE', 'Недопустимая сумма.');
+    }
   }
 
   let parameters = 0;
@@ -42,7 +45,7 @@ export function calculateProductPrice(
     const option = values[0];
     if (option) {
       selected.delete(option.id);
-      parameters += kopecks(option.priceModifier);
+      parameters += checkedAmount(option.priceModifier);
     } else if (parameter.isRequired) {
       throw invalid(
         'REQUIRED_PARAMETER_MISSING',
@@ -52,15 +55,15 @@ export function calculateProductPrice(
   }
   if (selected.size) throw invalid('INVALID_PARAMETER', 'Значение не относится к этому изделию.');
   const unit =
-    kopecks(product.basePrice) +
-    kopecks(material.priceModifier) +
-    kopecks(color.priceModifier) +
+    checkedAmount(product.basePrice) +
+    checkedAmount(material.priceModifier) +
+    checkedAmount(color.priceModifier) +
     parameters;
   const total = unit * quantity;
   if (
     unit < 0 ||
     ![parameters, unit, total].every(
-      (value) => Number.isSafeInteger(value) && kopecks(value / 100) === value,
+      (value) => Number.isSafeInteger(value) && checkedAmount(value / 100) === value,
     )
   ) {
     throw invalid(

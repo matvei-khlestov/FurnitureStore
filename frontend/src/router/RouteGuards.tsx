@@ -1,4 +1,5 @@
 import { matchPath, parsePath, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { readSelection } from '../features/product/configuration';
 import { Spinner } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
 import { CUSTOMER_ROUTES, PATHS } from './paths';
@@ -36,5 +37,7 @@ export function GuestRoute() {
   const { state } = useLocation();
   if (isInitializing) return <Spinner label="Проверка сессии" />;
   if (!user) return <Outlet />;
-  return <Navigate to={user.role === 'ADMIN' ? PATHS.admin : returnPath(state)} replace />;
+  const to = user.role === 'ADMIN' ? PATHS.admin : returnPath(state);
+  const selection = to.startsWith('/products/') ? readSelection(state) : undefined;
+  return <Navigate to={to} state={selection ? { selection } : null} replace />;
 }

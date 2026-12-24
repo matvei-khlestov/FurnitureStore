@@ -4,6 +4,7 @@ import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
+import { CartPage } from '../pages/cart/CartPage';
 import { FavoritesPage } from '../pages/favorites/FavoritesPage';
 import { HomePage } from '../pages/home/HomePage';
 import { CatalogError, CatalogLoading, CatalogPage } from '../pages/catalog/CatalogPage';
@@ -41,9 +42,11 @@ export const routes: RouteObject[] = [
       { path: PATHS.product, Component: ProductDetailsPage },
       {
         Component: ProtectedRoute,
-        children: CUSTOMER_ROUTES.map(({ path, title }) =>
-          path === PATHS.favorites ? { path, Component: FavoritesPage } : placeholder(path, title),
-        ),
+        children: CUSTOMER_ROUTES.map(({ path, title }) => {
+          if (path === PATHS.cart) return { path, Component: CartPage };
+          if (path === PATHS.favorites) return { path, Component: FavoritesPage };
+          return placeholder(path, title);
+        }),
       },
       { path: '*', Component: NotFoundPage },
       {
