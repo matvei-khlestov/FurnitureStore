@@ -1,6 +1,6 @@
-import { Armchair, Heart, LayoutGrid, ShoppingCart, UserRound } from 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Container } from '../components/ui';
+import { Armchair, Heart, LayoutGrid, Search, ShoppingCart, UserRound } from 'lucide-react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Container, IconButton } from '../components/ui';
 import { LogoutButton } from '../features/auth/LogoutButton';
 import { useAuth } from '../hooks/useAuth';
 import { PATHS } from '../router/paths';
@@ -12,6 +12,37 @@ const ACCOUNT_LINKS = [
   { path: PATHS.profile, label: 'Личный кабинет', icon: UserRound },
   { path: PATHS.cart, label: 'Корзина', icon: ShoppingCart },
 ];
+
+function SearchBar() {
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  const query = pathname === PATHS.catalog ? new URLSearchParams(search).get('search') : null;
+  return (
+    <form
+      role="search"
+      className={styles.search}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const value = new FormData(event.currentTarget).get('search');
+        const term = typeof value === 'string' ? value.trim() : '';
+        void navigate({
+          pathname: PATHS.catalog,
+          search: term ? '?' + new URLSearchParams({ search: term }) : '',
+        });
+      }}
+    >
+      <input
+        key={pathname + search}
+        type="search"
+        name="search"
+        aria-label="Поиск мебели"
+        placeholder="Поиск мебели"
+        defaultValue={query ?? ''}
+      />
+      <IconButton type="submit" icon={Search} label="Искать в каталоге" />
+    </form>
+  );
+}
 
 export function MainLayout() {
   const { user, isInitializing } = useAuth();
@@ -30,12 +61,19 @@ export function MainLayout() {
             <LayoutGrid size={18} aria-hidden="true" />
             Каталог
           </NavLink>
+          <SearchBar />
           <nav className={styles.account} aria-label="Разделы покупателя">
             {ACCOUNT_LINKS.map(({ path, label, icon: Icon }) => (
-              <NavLink key={path} to={path} aria-label={label} title={label}>
+              <NavLink
+                key={path}
+                to={path}
+                aria-label={label}
+                title={path === PATHS.profile && user ? user.firstName + ' · ' + label : label}
+              >
                 <Icon size={23} strokeWidth={1.65} aria-hidden="true" />
               </NavLink>
             ))}
+            {user && <LogoutButton iconOnly />}
           </nav>
         </Container>
       </header>
@@ -47,6 +85,8 @@ export function MainLayout() {
       <footer className={styles.footer}>
         <Container className={styles.bar}>
           <span>© {CURRENT_YEAR} FurnitureStore</span>
+          <Link to={PATHS.home}>Главная</Link>
+          <Link to={PATHS.catalog}>Каталог</Link>
           {!isInitializing &&
             (user ? (
               <>

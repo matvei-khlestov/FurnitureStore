@@ -1,3 +1,5 @@
+import type { MessageResponse } from '../types/api.types';
+
 export type Row = Record<string, unknown>;
 
 export function isRow(value: unknown): value is Row {
@@ -10,4 +12,8 @@ export function isText(value: unknown) {
 
 export function hasDates(item: Row) {
   return typeof item.createdAt === 'string' && typeof item.updatedAt === 'string';
+}
+
+export function isMessage(value: unknown): value is MessageResponse {
+  return isRow(value) && typeof value.message === 'string' && value.message.trim().length > 0;
 }

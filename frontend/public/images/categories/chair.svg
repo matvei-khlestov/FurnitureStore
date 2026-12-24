@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Стул с мягким сиденьем</title>
+  <defs>
+    <linearGradient id="oak" x2=".95" y2=".21">
+      <stop stop-color="#ae7d52"/><stop offset=".19" stop-color="#d5aa7d"/>
+      <stop offset=".57" stop-color="#c39367"/><stop offset=".92" stop-color="#dfb787"/><stop offset="1" stop-color="#ac7953"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="seat" x2=".05" y2="1">
+      <stop stop-color="#d7daca"/><stop offset=".25" stop-color="#98a98b"/>
+      <stop offset=".82" stop-color="#788869"/><stop offset="1" stop-color="#546047"/>
+    </linearGradient>
+    <g id="frame">
+      <path d="M132 50h10l23 148h-9z" fill="#825c3f"/>
+      <path d="M137 126h14l-11 84h-8z" fill="url(#oak)" stroke="#9e704d"/>
+    </g>
+  </defs>
+  <ellipse cx="190" cy="210" rx="102" ry="12" fill="url(#shadow)"/>
+  <use href="#frame"/><use href="#frame" transform="translate(380 0) scale(-1 1)"/>
+  <path d="M127 54Q125 44 139 40Q190 31 241 40Q255 44 253 54l-5 24q-2 7-16 5q-42-9-84 0q-14 2-16-5z" fill="url(#seat)" stroke="#657459"/>
+  <path d="M131 55Q130 45 147 43Q190 36 233 43Q250 45 249 55" stroke="#f4f2dc" stroke-width="2"/>
+  <rect x="134" y="122" width="112" height="15" rx="4" fill="url(#oak)" stroke="#855d3c"/>
+  <path d="M126 119q1-12 16-13q48-4 96 0q15 1 16 13q1 8-7 8H133q-8 0-7-8Z" fill="url(#seat)" stroke="#536447"/>
+  <path d="M130 118q2-6 13-7q47-4 94 0q11 1 13 7" stroke="#d2dcc4"/>
+  <path d="M104 36h30M104 210h30M110 29V217M106 40l8-8M106 214l8-8M126 29v-18M254 29v-18M117 20H263M122 24l8-8M250 24l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

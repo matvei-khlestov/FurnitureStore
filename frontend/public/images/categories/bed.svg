@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Кровать с мягким изголовьем</title>
+  <defs>
+    <linearGradient id="oak" x2=".95" y2=".21">
+      <stop stop-color="#ae7d52"/><stop offset=".19" stop-color="#d5aa7d"/>
+      <stop offset=".57" stop-color="#c39367"/><stop offset=".92" stop-color="#dfb787"/><stop offset="1" stop-color="#ac7953"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="linen" x2=".12" y2="1">
+      <stop stop-color="#e8d8c2"/><stop offset=".6" stop-color="#cbb398"/><stop offset="1" stop-color="#9d8064"/>
+    </linearGradient>
+    <linearGradient id="quilt" x2=".12" y2="1">
+      <stop stop-color="#b9c3aa"/><stop offset=".45" stop-color="#88977b"/><stop offset="1" stop-color="#586b54"/>
+    </linearGradient>
+    <path id="pillow" d="M86 92Q129 97 179 92Q186 109 184 132H78Q84 116 86 92" fill="#fcf5e9" stroke="#b09a81"/>
+  </defs>
+  <ellipse cx="190" cy="202" rx="184" ry="12" fill="url(#shadow)"/>
+  <path d="M62 179h17l-3 23h-9zM301 179h17l-5 23h-9z" fill="url(#oak)"/>
+  <rect x="64" y="58" width="252" height="112" rx="18" fill="url(#linen)" stroke="#947555"/>
+  <rect x="67" y="61" width="246" height="105" rx="15" stroke="#fff7eb"/>
+  <path d="M112 59v68M164 59v68M216 59v68M268 59v68" stroke="#a78b71"/>
+  <use href="#pillow"/><use href="#pillow" transform="translate(380 0) scale(-1 1)"/>
+  <path d="M48 154L65 125H315L332 154Z" fill="#e1cfb9"/>
+  <rect x="44" y="134" width="292" height="34" rx="10" fill="#faf2e5" stroke="#ae9578"/>
+  <rect x="44" y="161" width="292" height="26" rx="5" fill="url(#linen)" stroke="#967857"/>
+  <path d="M48 165H331" stroke="#f8eadd"/>
+  <path d="M208 125q18-4 38 0l17 11v48q-21 6-40 1v-46z" fill="url(#quilt)"/>
+  <path d="M223 176q22 5 40-1m-40 5q22 5 40-1" stroke="#d7ddc6"/>
+  <path d="M226 185v5m6-4v5m6-4v5m6-5v5m6-6v5m6-6v5m5-6v5" stroke="#68765f" stroke-width="2"/>
+  <path d="M22 58h30M22 202h30M28 51V209M24 62l8-8M24 206l8-8M44 51v-18M336 51v-18M35 42H345M40 46l8-8M332 46l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

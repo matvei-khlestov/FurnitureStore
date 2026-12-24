@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Комод с тремя ящиками</title>
+  <defs>
+    <linearGradient id="oak" x2=".95" y2=".21">
+      <stop stop-color="#ae7d52"/><stop offset=".19" stop-color="#d5aa7d"/>
+      <stop offset=".57" stop-color="#c39367"/><stop offset=".92" stop-color="#dfb787"/><stop offset="1" stop-color="#ac7953"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sage" x2=".35" y2="1">
+      <stop stop-color="#a8b399"/><stop offset="1" stop-color="#68775d"/>
+    </linearGradient>
+    <g id="drawer">
+      <rect x="82" y="72" width="216" height="33" rx="2" fill="url(#sage)"/>
+      <path d="M84 74H296" stroke="#cdd4ba"/>
+      <rect x="167" y="85" width="46" height="5" rx="2.5" fill="#414b3a"/>
+      <rect x="167" y="84" width="46" height="4" rx="2" fill="#deba8a"/>
+    </g>
+  </defs>
+  <ellipse cx="190" cy="202" rx="154" ry="12" fill="url(#shadow)"/>
+  <path d="M91 177h17l-5 25h-9zM272 177h17l-3 25h-9z" fill="#835731"/>
+  <rect x="76" y="63" width="228" height="119" rx="3" fill="url(#oak)" stroke="#896140"/>
+  <rect x="81" y="69" width="218" height="108" fill="#413d33"/>
+  <use href="#drawer"/><use href="#drawer" y="35"/><use href="#drawer" y="70"/>
+  <rect x="74" y="59" width="232" height="10" rx="2" fill="url(#oak)" stroke="#976943"/>
+  <path d="M77 61H303" stroke="#f8dfbf"/>
+  <path d="M52 59h30M52 202h30M58 52V209M54 63l8-8M54 206l8-8M74 52v-18M306 52v-18M65 43H315M70 47l8-8M302 47l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

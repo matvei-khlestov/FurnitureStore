@@ -50,9 +50,37 @@
   font-weight: 550;
   min-height: 2.75rem;
 }
+.search {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--control-height);
+  min-width: 10rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+}
+.search:focus-within {
+  border-color: var(--color-focus);
+}
+.search input {
+  min-width: 0;
+  padding-inline: var(--space-5) var(--space-2);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  appearance: none;
+}
+.search input::placeholder {
+  color: var(--color-muted);
+}
 .account {
   margin-left: auto;
   gap: var(--space-1);
+}
+.account button {
+  --control-height: 2.75rem;
 }
 .account a {
   width: 2.75rem;
@@ -120,6 +148,16 @@
   margin-bottom: var(--space-5);
   color: var(--color-accent);
 }
+@media (max-width: 55rem) {
+  .search {
+    order: 1;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .header .bar {
+    row-gap: var(--space-2);
+  }
+}
 @media (max-width: 46rem) {
   .bar {
     gap: var(--space-3);
@@ -146,6 +184,12 @@
   }
   .brand {
     flex-basis: 100%;
+  }
+  .search {
+    margin-top: var(--space-2);
+  }
+  .account {
+    gap: 0;
   }
   .footer span {
     flex-basis: 100%;
