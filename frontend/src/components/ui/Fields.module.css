@@ -24,6 +24,20 @@ textarea.control {
 .control::placeholder {
   color: var(--color-muted);
 }
+.adorned {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.adorned > * {
+  grid-area: 1 / 1;
+}
+.adorned .control {
+  padding-right: var(--control-height);
+}
+.adorned > :last-child {
+  justify-self: end;
+}
 .control:is(:hover, :focus):enabled {
   border-color: var(--color-accent);
 }

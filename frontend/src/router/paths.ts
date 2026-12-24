@@ -38,3 +38,14 @@ export const ADMIN_LINKS = [
   { path: PATHS.adminUsers, title: 'Покупатели' },
   { path: PATHS.adminStatistics, title: 'Статистика' },
 ];
+
+export const CUSTOMER_ROUTES = [
+  { path: PATHS.favorites, title: 'Избранное' },
+  { path: PATHS.cart, title: 'Корзина' },
+  { path: PATHS.checkout, title: 'Оформление заявки' },
+  { path: PATHS.profile, title: 'Личный кабинет' },
+  { path: PATHS.editProfile, title: 'Редактирование профиля' },
+  { path: PATHS.changePassword, title: 'Изменение пароля' },
+  { path: PATHS.orders, title: 'История заявок' },
+  { path: PATHS.order, title: 'Подробности заявки' },
+];

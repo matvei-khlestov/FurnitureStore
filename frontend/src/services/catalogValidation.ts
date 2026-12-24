@@ -1,10 +1,5 @@
+import { type Row, isRow, isText, hasDates } from './validation';
 import type { Category, Color, Material, Product } from '../types/product.types';
-
-type Row = Record<string, unknown>;
-
-export function isRow(value: unknown): value is Row {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function rows(value: unknown): value is Row[] {
   return Array.isArray(value) && value.every(isRow);
@@ -18,16 +13,8 @@ export function uniqueRows(value: unknown, key = 'id'): value is Row[] {
   );
 }
 
-export function isText(value: unknown) {
-  return value === null || typeof value === 'string';
-}
-
 function isEntry(item: Row) {
   return typeof item.name === 'string' && typeof item.isActive === 'boolean';
-}
-
-export function hasDates(item: Row) {
-  return typeof item.createdAt === 'string' && typeof item.updatedAt === 'string';
 }
 
 function validParameters(value: unknown) {

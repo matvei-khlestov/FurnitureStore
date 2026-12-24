@@ -1,12 +1,13 @@
 import { storageService } from '../storage/storageService';
 import { createSeed, type MockState } from './seed';
 import { isMockState } from './validateState';
+import { isMockAuth, readMockAuth } from './mockCredentials';
 
 const STATE_KEY = 'mock:v1';
 
 function loadState(): MockState {
   const saved = storageService.read(STATE_KEY, isMockState);
-  if (saved) return saved;
+  if (saved) return { ...saved, auth: readMockAuth(saved.auth) };
 
   const initial = createSeed();
   storageService.write(STATE_KEY, initial);
@@ -27,7 +28,8 @@ export const mockStore = {
     await delay();
     const draft = loadState();
     const result = change(draft);
-    if (!isMockState(draft)) throw new Error('Нарушена структура тестовых данных.');
+    if (!isMockState(draft) || !isMockAuth(draft.auth))
+      throw new Error('Нарушена структура тестовых данных.');
     storageService.write(STATE_KEY, draft);
     return result;
   },

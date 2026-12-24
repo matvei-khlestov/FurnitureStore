@@ -63,6 +63,7 @@ type ControlProps<Tag extends 'input' | 'textarea' | 'select'> = FieldProps &
   Omit<ComponentProps<Tag>, 'aria-invalid'>;
 
 export function Input({
+  endAdornment,
   label,
   hint,
   error,
@@ -70,12 +71,22 @@ export function Input({
   'aria-describedby': description,
   className = '',
   ...props
-}: ControlProps<'input'>) {
+}: ControlProps<'input'> & { endAdornment?: ReactNode }) {
   return (
     <Field label={label} hint={hint} error={error} id={id} aria-describedby={description}>
-      {(attributes) => (
-        <input {...props} {...attributes} className={`${styles.control} ${className}`} />
-      )}
+      {(attributes) => {
+        const input = (
+          <input {...props} {...attributes} className={`${styles.control} ${className}`} />
+        );
+        return endAdornment ? (
+          <span className={styles.adorned}>
+            {input}
+            {endAdornment}
+          </span>
+        ) : (
+          input
+        );
+      }}
     </Field>
   );
 }
