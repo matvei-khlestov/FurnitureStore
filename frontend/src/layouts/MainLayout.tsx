@@ -1,18 +1,47 @@
-import { Armchair, Heart, LayoutGrid, Search, ShoppingCart, UserRound } from 'lucide-react';
+import { Armchair, Heart, LayoutGrid, Search, ShoppingCart, UserRound, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Container, IconButton } from '../components/ui';
+import { Alert, Container, IconButton } from '../components/ui';
 import { LogoutButton } from '../features/auth/LogoutButton';
 import { catalogUrl, readCatalogQuery } from '../features/catalog/catalogQuery';
 import { useAuth } from '../hooks/useAuth';
+import { useFavorites } from '../hooks/useFavorites';
+import { formatCount } from '../utils/formatCount';
 import { PATHS } from '../router/paths';
 import styles from './Layouts.module.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const ACCOUNT_LINKS = [
-  { path: PATHS.favorites, label: 'Избранное', icon: Heart },
   { path: PATHS.profile, label: 'Личный кабинет', icon: UserRound },
   { path: PATHS.cart, label: 'Корзина', icon: ShoppingCart },
 ];
+
+function FavoritesLink() {
+  const { count } = useFavorites();
+  const label = count
+    ? 'Избранное, ' + formatCount(count, 'товар', 'товара', 'товаров')
+    : 'Избранное';
+  return (
+    <NavLink className={styles.favorites} to={PATHS.favorites} aria-label={label} title={label}>
+      <Heart size={23} strokeWidth={1.65} aria-hidden="true" />
+      {count > 0 && (
+        <span className={styles.counter} aria-hidden="true">
+          {count}
+        </span>
+      )}
+    </NavLink>
+  );
+}
+
+function FavoritesNotice() {
+  const { notice, dismissNotice } = useFavorites();
+  if (!notice) return null;
+  return (
+    <Alert variant="error" className={styles.noticeBar}>
+      {notice}
+      <IconButton icon={X} label="Закрыть уведомление" onClick={dismissNotice} />
+    </Alert>
+  );
+}
 
 function SearchBar() {
   const { pathname, search, key } = useLocation();
@@ -62,6 +91,7 @@ export function MainLayout() {
           </NavLink>
           <SearchBar />
           <nav className={styles.account} aria-label="Разделы покупателя">
+            {user?.role !== 'ADMIN' && <FavoritesLink />}
             {ACCOUNT_LINKS.map(({ path, label, icon: Icon }) => (
               <NavLink
                 key={path}
@@ -81,6 +111,7 @@ export function MainLayout() {
           <Outlet />
         </Container>
       </main>
+      <FavoritesNotice />
       <footer className={styles.footer}>
         <Container className={styles.bar}>
           <span>© {CURRENT_YEAR} FurnitureStore</span>

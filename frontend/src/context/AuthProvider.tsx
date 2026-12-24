@@ -31,13 +31,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState('');
 
   const endSession = useCallback((token: string) => {
-    setSession(null);
+    setSession((current) => (current?.accessToken === token ? null : current));
     try {
       authSession.clear(token);
     } catch {
       setNotice('Не удалось удалить сохранённую сессию. Проверьте доступ к хранилищу браузера.');
     }
   }, []);
+
+  const expireSession = useCallback(
+    (token: string) => {
+      setNotice('Срок действия сессии истёк. Войдите снова.');
+      endSession(token);
+    },
+    [endSession],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -69,11 +77,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!session) return;
     const timer = window.setTimeout(() => {
-      setNotice('Срок действия сессии истёк. Войдите снова.');
-      endSession(session.accessToken);
+      expireSession(session.accessToken);
     }, session.expiresAt - Date.now());
     return () => window.clearTimeout(timer);
-  }, [session, endSession]);
+  }, [session, expireSession]);
 
   async function login(data: LoginRequest, remember: boolean) {
     const { user, accessToken, expiresIn } = await authService.login(data);
@@ -117,6 +124,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         canRemember: authSession.canRemember,
         login,
         logout,
+        expireSession,
         refreshUser,
       }}
     >

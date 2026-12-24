@@ -1,9 +1,10 @@
-import { ArrowUpRight, Heart, ImageOff, ShoppingCart } from 'lucide-react';
+import { ArrowUpRight, ImageOff, ShoppingCart } from 'lucide-react';
 import { generatePath, Link } from 'react-router-dom';
 import { PATHS } from '../../router/paths';
 import type { ProductFinish } from '../../services/productSketch';
 import type { ProductSummary } from '../../types/product.types';
 import { formatPrice } from '../../utils/formatPrice';
+import { FavoriteButton } from './FavoriteButton';
 import { ProductSketch } from './ProductSketch';
 import { ProductRating } from './ProductRating';
 import { IconButton } from '../ui';
@@ -57,12 +58,7 @@ export function ProductCard({ product, priority, color, material }: ProductCardP
         </span>
       </Link>
       <div className={styles.actions}>
-        <IconButton
-          icon={Heart}
-          disabled
-          label="Добавить в избранное — пока недоступно"
-          title="Избранное пока недоступно"
-        />
+        <FavoriteButton product={product} iconOnly />
         <IconButton
           icon={ShoppingCart}
           disabled

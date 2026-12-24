@@ -88,6 +88,41 @@
   justify-content: center;
   border-radius: var(--radius-full);
 }
+.favorites {
+  position: relative;
+}
+.counter {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-full);
+  color: var(--color-surface);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-page);
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1;
+}
+.noticeBar {
+  position: fixed;
+  z-index: 2;
+  bottom: var(--space-5);
+  right: var(--gutter);
+  width: min(26rem, 100% - var(--gutter) * 2);
+  padding-right: var(--space-12);
+  box-shadow: var(--shadow-modal);
+}
+.noticeBar button {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  --control-height: 2.5rem;
+}
 .account a:is(:hover, [aria-current]),
 .admin a:is(:hover, [aria-current]) {
   color: var(--color-accent);

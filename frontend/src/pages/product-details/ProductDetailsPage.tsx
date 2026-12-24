@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronRight, Heart, ShieldCheck } from 'lucide-react';
+import { ChevronRight, ShieldCheck } from 'lucide-react';
 import { generatePath, Link, useLocation, useParams } from 'react-router-dom';
 import { EmptyState } from '../../components/common/EmptyState';
+import { FavoriteButton } from '../../components/common/FavoriteButton';
 import { ProductRating } from '../../components/common/ProductRating';
 import { Alert, Button, Spinner } from '../../components/ui';
 import { ProductGallery } from '../../features/product/ProductGallery';
@@ -115,14 +116,7 @@ function ProductOverview({ product, search }: { product: Product; search: string
           name={product.name}
         />
         <div className={styles.actions}>
-          <Button
-            variant="ghost"
-            disabled
-            title="Избранное пока недоступно"
-            aria-label="Добавить в избранное — пока недоступно"
-          >
-            <Heart size={20} aria-hidden="true" />В избранное
-          </Button>
+          <FavoriteButton product={product} />
           <a href="#reviews">
             <ProductRating
               averageRating={product.averageRating}

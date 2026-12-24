@@ -72,6 +72,22 @@ function getRating(reviews: StoredReview[], id: string) {
   };
 }
 
+export function productSummary(
+  state: MockState,
+  item: MockState['products'][number],
+): ProductSummary {
+  const url = item.images.find((image) => image.isMain)?.imageUrl;
+  return {
+    id: item.id,
+    name: item.name,
+    categoryId: item.categoryId,
+    basePrice: item.basePrice,
+    isActive: item.isActive,
+    mainImageUrl: url ?? null,
+    ...getRating(state.reviews, item.id),
+  };
+}
+
 function getProducts(
   state: MockState,
   { categoryId, materialId, colorId, search, page = 0, size = DEFAULT_PAGE_SIZE }: ProductQuery,
@@ -106,18 +122,9 @@ function getProducts(
       (!colorId || (colorActive && item.colors.some((link) => link.colorId === colorId))) &&
       (!term || normalizeSearch(item.name).toLocaleLowerCase('ru').includes(term)),
   );
-  const content = matches.slice(page * size, (page + 1) * size).map<ProductSummary>((item) => {
-    const url = item.images.find((image) => image.isMain)?.imageUrl;
-    return {
-      id: item.id,
-      name: item.name,
-      categoryId: item.categoryId,
-      basePrice: item.basePrice,
-      isActive: item.isActive,
-      mainImageUrl: url ?? null,
-      ...getRating(state.reviews, item.id),
-    };
-  });
+  const content = matches
+    .slice(page * size, (page + 1) * size)
+    .map((item) => productSummary(state, item));
   return {
     content,
     page,
