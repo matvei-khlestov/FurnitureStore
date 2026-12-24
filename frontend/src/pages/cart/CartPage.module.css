@@ -57,6 +57,8 @@
   min-height: var(--control-height);
   font-size: var(--text-sm);
   font-weight: 600;
+}
+.back {
   justify-self: start;
 }
 .catalog {
