@@ -1,0 +1,68 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    transform var(--duration);
+}
+
+.button svg {
+  flex: none;
+}
+.primary,
+.danger {
+  color: var(--color-surface);
+  background: var(--color-accent);
+}
+.primary:hover:not(:disabled) {
+  color: var(--color-surface);
+  background: var(--color-hover);
+}
+.primary:active:not(:disabled) {
+  background: var(--color-active);
+}
+.danger {
+  background: var(--color-danger);
+}
+.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 80%, black);
+}
+.secondary,
+.ghost {
+  color: var(--color-accent);
+}
+.secondary {
+  border-color: currentColor;
+}
+.secondary:hover:not(:disabled),
+.ghost:hover:not(:disabled) {
+  background: var(--color-soft);
+}
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.button:disabled {
+  opacity: 0.55;
+}
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+.icon {
+  width: var(--control-height);
+  padding: 0;
+  border-radius: var(--radius-full);
+  flex: none;
+}

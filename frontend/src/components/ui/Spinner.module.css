@@ -1,0 +1,17 @@
+.spinner {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: rotate 850ms linear infinite;
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}

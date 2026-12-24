@@ -1,0 +1,25 @@
+.modal {
+  width: min(var(--form-width), 100% - var(--space-8));
+  max-height: calc(100dvh - var(--space-8));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  padding: clamp(var(--space-4), 4vw, var(--space-8));
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+.modal::backdrop {
+  background: var(--color-overlay);
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+:global(body):has(.modal[open]) {
+  overflow: hidden;
+}
