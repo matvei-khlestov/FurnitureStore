@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" fill="none">
+  <title>Трёхместный диван</title>
+  <defs>
+    <linearGradient id="fabric" x2="0.09" y2="1"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <linearGradient id="curve" x2="0.92" y2="0.3"><stop offset="0" stop-color="#d6dcc8"/><stop offset="0.21" stop-color="#a6b499"/><stop offset="0.76" stop-color="#809071"/><stop offset="1" stop-color="#495b46"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#402d1f" stop-opacity=".34"/><stop offset="1" stop-color="#402d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="190" cy="202" rx="186" ry="12" fill="url(#shadow)"/>
+  <rect x="40" y="90" width="300" height="91" rx="14" fill="#604b36"/>
+  <rect x="42" y="156" width="296" height="27" rx="6" fill="url(#fabric)"/>
+  <path d="M42 175h296" stroke="#624934" opacity=".3"/>
+  <g transform="translate(58 0)">
+    <rect y="78" width="87" height="72" rx="12" fill="url(#fabric)" stroke="#5a3826" stroke-opacity=".5"/>
+    <rect x="3" y="81" width="81" height="66" rx="10" stroke="#fffaf0" stroke-opacity=".55"/>
+    <rect y="139" width="87" height="25" rx="8" fill="url(#fabric)" stroke="#593823" stroke-opacity=".45"/>
+    <path d="M4 146q40-5 79 0" stroke="#fffaf0" stroke-opacity=".75"/>
+  </g>
+  <g transform="translate(146 0)">
+    <rect y="78" width="87" height="72" rx="12" fill="url(#fabric)" stroke="#5a3826" stroke-opacity=".5"/>
+    <rect x="3" y="81" width="81" height="66" rx="10" stroke="#fffaf0" stroke-opacity=".55"/>
+    <rect y="139" width="87" height="25" rx="8" fill="url(#fabric)" stroke="#593823" stroke-opacity=".45"/>
+    <path d="M4 146q40-5 79 0" stroke="#fffaf0" stroke-opacity=".75"/>
+  </g>
+  <g transform="translate(234 0)">
+    <rect y="78" width="87" height="72" rx="12" fill="url(#fabric)" stroke="#5a3826" stroke-opacity=".5"/>
+    <rect x="3" y="81" width="81" height="66" rx="10" stroke="#fffaf0" stroke-opacity=".55"/>
+    <rect y="139" width="87" height="25" rx="8" fill="url(#fabric)" stroke="#593823" stroke-opacity=".45"/>
+    <path d="M4 146q40-5 79 0" stroke="#fffaf0" stroke-opacity=".75"/>
+  </g>
+  <path d="M59 170l-4 32h-6l-6-32z" fill="#795435"/>
+  <rect x="28" y="115" width="38" height="66" rx="12" fill="url(#curve)" stroke="#664834" stroke-opacity=".5"/>
+  <rect x="29" y="126" width="33" height="55" rx="12" fill="url(#fabric)" stroke="#5d402c" stroke-opacity=".4"/>
+  <path d="M33 142q-2-13 9-13h6q10 0 11 8" stroke="#fff9ee" stroke-opacity=".7" />
+  <g transform="translate(380 0) scale(-1 1)"><path d="M59 170l-4 32h-6l-6-32z" fill="#795435"/>
+  <rect x="28" y="115" width="38" height="66" rx="12" fill="url(#curve)" stroke="#664834" stroke-opacity=".5"/>
+  <rect x="29" y="126" width="33" height="55" rx="12" fill="url(#fabric)" stroke="#5d402c" stroke-opacity=".4"/>
+  <path d="M33 142q-2-13 9-13h6q10 0 11 8" stroke="#fff9ee" stroke-opacity=".7" /></g>
+  <g transform="translate(258 101) rotate(10 20 20)">
+    <path d="M0 0Q20 5 41 0Q38 22 42 39Q20 45 0 40Q5 20 0 0" fill="#684e39" opacity=".3" transform="translate(2 2)"/>
+    <path d="M0 0Q20 5 41 0Q38 22 42 39Q20 45 0 40Q5 20 0 0" fill="#e7d4ae" stroke="#b48e6c"/>
+    <path d="M4 3l8 7M38 3l-9 7M5 38l4-7M38 37l-6-7" stroke="#b19270" opacity=".6"/>
+  </g>
+  <path d="M6 78h30M6 202h30M12 71V209M8 82l8-8M8 206l8-8M28 71v-18M352 71v-18M19 62H361M24 66l8-8M348 66l8-8" stroke="#95816c" stroke-width=".75"/>
+</svg>

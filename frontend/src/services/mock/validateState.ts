@@ -1,4 +1,4 @@
-import type { MockState } from './seed';
+import type { MockState, StoredReview } from './seed';
 import {
   isCategoryList,
   isMaterialList,
@@ -7,7 +7,7 @@ import {
   uniqueRows,
 } from '../catalogValidation';
 import { isProfile } from '../authValidation';
-import { isRow } from '../validation';
+import { hasDates, isRow, isText } from '../validation';
 
 function validLinks(value: unknown, key: string, entries: { id: string }[]) {
   return (
@@ -19,12 +19,41 @@ function validLinks(value: unknown, key: string, entries: { id: string }[]) {
   );
 }
 
-type StoredState = Omit<MockState, 'auth' | 'seedVersion'> & {
+type StoredState = Omit<MockState, 'auth' | 'seedVersion' | 'reviews'> & {
   auth?: unknown;
   seedVersion?: number;
+  reviews?: unknown;
 };
 
-export function isMockState(value: unknown): value is StoredState {
+// A damaged review must not invalidate unrelated accounts or catalog edits.
+export function readReviews({ reviews, products, users }: StoredState): StoredReview[] {
+  if (!Array.isArray(reviews)) return [];
+  const ids = new Set<string>();
+  const pairs = new Set<string>();
+  return reviews.filter((entry: unknown): entry is StoredReview => {
+    if (
+      !isRow(entry) ||
+      typeof entry.id !== 'string' ||
+      !/^\d+$/.test(entry.id) ||
+      typeof entry.rating !== 'number' ||
+      !Number.isInteger(entry.rating) ||
+      entry.rating < 1 ||
+      entry.rating > 5 ||
+      !isText(entry.comment) ||
+      !hasDates(entry) ||
+      !users.some((user) => user.id === entry.userId) ||
+      !products.some((product) => product.id === entry.productId)
+    )
+      return false;
+    const pair = entry.userId + ':' + entry.productId;
+    if (ids.has(entry.id) || pairs.has(pair)) return false;
+    ids.add(entry.id);
+    pairs.add(pair);
+    return true;
+  });
+}
+
+export function isStoredState(value: unknown): value is StoredState {
   if (!isRow(value)) return false;
   const { categories, materials, colors, users, products } = value;
   return (
@@ -43,5 +72,13 @@ export function isMockState(value: unknown): value is StoredState {
         validLinks(product.materials, 'materialId', materials) &&
         validLinks(product.colors, 'colorId', colors),
     )
+  );
+}
+
+export function isMockState(value: unknown) {
+  return (
+    isStoredState(value) &&
+    Array.isArray(value.reviews) &&
+    readReviews(value).length === value.reviews.length
   );
 }

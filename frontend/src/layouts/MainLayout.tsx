@@ -2,6 +2,7 @@ import { Armchair, Heart, LayoutGrid, Search, ShoppingCart, UserRound } from 'lu
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Container, IconButton } from '../components/ui';
 import { LogoutButton } from '../features/auth/LogoutButton';
+import { catalogUrl, readCatalogQuery } from '../features/catalog/catalogQuery';
 import { useAuth } from '../hooks/useAuth';
 import { PATHS } from '../router/paths';
 import styles from './Layouts.module.css';
@@ -14,9 +15,9 @@ const ACCOUNT_LINKS = [
 ];
 
 function SearchBar() {
-  const { pathname, search } = useLocation();
+  const { pathname, search, key } = useLocation();
   const navigate = useNavigate();
-  const query = pathname === PATHS.catalog ? new URLSearchParams(search).get('search') : null;
+  const query = readCatalogQuery(pathname, search);
   return (
     <form
       role="search"
@@ -24,20 +25,18 @@ function SearchBar() {
       onSubmit={(event) => {
         event.preventDefault();
         const value = new FormData(event.currentTarget).get('search');
-        const term = typeof value === 'string' ? value.trim() : '';
-        void navigate({
-          pathname: PATHS.catalog,
-          search: term ? '?' + new URLSearchParams({ search: term }) : '',
-        });
+        void navigate(
+          catalogUrl({ ...query, search: typeof value === 'string' ? value : '', page: 0 }),
+        );
       }}
     >
       <input
-        key={pathname + search}
+        key={key}
         type="search"
         name="search"
         aria-label="Поиск мебели"
         placeholder="Поиск мебели"
-        defaultValue={query ?? ''}
+        defaultValue={query.search ?? ''}
       />
       <IconButton type="submit" icon={Search} label="Искать в каталоге" />
     </form>
