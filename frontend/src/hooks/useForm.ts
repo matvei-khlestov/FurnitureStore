@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { ApiError } from '../services/api/ApiError';
 import type { FieldError } from '../types/api.types';
 
@@ -19,14 +19,25 @@ export function useForm<T>(
   const [succeeded, setSucceeded] = useState(false);
   const busy = useRef(false);
 
+  const invalidForm = useRef<HTMLFormElement | null>(null);
+  // Wait for React to commit the messages and re-enable the submitted fieldset.
+  useLayoutEffect(() => {
+    const form = invalidForm.current;
+    if (loading || !form) return;
+    invalidForm.current = null;
+    for (const name of Object.keys(errors)) {
+      const field = form.elements.namedItem(name);
+      const control = field instanceof RadioNodeList ? field.item(0) : field;
+      if (control instanceof HTMLElement && control.isConnected && !control.matches(':disabled')) {
+        control.focus();
+        break;
+      }
+    }
+  }, [errors, loading]);
+
   function showFields(form: HTMLFormElement, issues: FieldError[]) {
+    invalidForm.current = form;
     setErrors(Object.fromEntries(issues.map(({ field, message }) => [field, message])));
-    // Let React render error descriptions and re-enable controls after submission.
-    requestAnimationFrame(() => {
-      const first = form.elements.namedItem(issues[0].field);
-      const control = first instanceof RadioNodeList ? first.item(0) : first;
-      if (control instanceof HTMLElement && control.isConnected) control.focus();
-    });
   }
 
   function clearFeedback(name: string) {

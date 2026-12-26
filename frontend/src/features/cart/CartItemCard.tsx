@@ -54,7 +54,7 @@ function CartQuantityControl({
   );
 }
 
-const ItemDetails = memo(function ItemDetails({ item }: { item: CartItem }) {
+export const CartItemDetails = memo(function CartItemDetails({ item }: { item: CartItem }) {
   const path = generatePath(PATHS.product, { productId: item.productId });
   const selection = itemConfiguration(item);
   const state = { selection };
@@ -123,7 +123,7 @@ export function CartItemCard({ item, onEdit, onDirty }: CardProps) {
   return (
     <article className={styles.card} aria-label={item.productName} aria-busy={pending}>
       <div className={styles.top}>
-        <ItemDetails item={item} />
+        <CartItemDetails item={item} />
         <IconButton
           icon={Trash2}
           label={'Удалить из корзины · ' + item.productName}

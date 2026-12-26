@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react';
-import { Paperclip, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { AttachmentPicker } from '../../components/common/AttachmentPicker';
 import { Alert, Button, IconButton, Input, Textarea } from '../../components/ui';
 import { fieldText, useForm } from '../../hooks/useForm';
 import { ApiError } from '../../services/api/ApiError';
@@ -7,7 +8,8 @@ import { estimateRequestService } from '../../services/estimateRequestService';
 import type { EstimateRequest } from '../../types/order.types';
 import type { UserContacts } from '../../types/user.types';
 import { normalizeEmail } from '../../utils/contactValidation';
-import { ACCEPT_ATTACHMENTS, attachmentError, validateEstimate } from './validation';
+import { attachmentError } from '../../utils/attachmentValidation';
+import { validateEstimate } from './validation';
 import styles from './EstimateRequestForm.module.css';
 
 function readEstimate(form: FormData): EstimateRequest {
@@ -109,24 +111,19 @@ export function EstimateRequestForm({ user }: { user: UserContacts | null }) {
       />
       <div className={styles.attachment}>
         <div className={styles.fileRow}>
-          <label className={styles.picker}>
-            <Paperclip aria-hidden="true" size={19} />
-            <span>{file ? file.name : 'Прикрепить эскиз или фото'}</span>
-            <input
-              ref={input}
-              name="attachments"
-              type="file"
-              accept={ACCEPT_ATTACHMENTS}
-              disabled={loading}
-              aria-label={file ? 'Заменить файл ' + file.name : 'Прикрепить эскиз или фото'}
-              aria-invalid={issue ? true : undefined}
-              aria-describedby={hintId}
-              onChange={(event) => {
-                setFile(event.currentTarget.files?.[0]);
-                clearFeedback('attachments');
-              }}
-            />
-          </label>
+          <AttachmentPicker
+            label={file ? file.name : 'Прикрепить эскиз или фото'}
+            ref={input}
+            name="attachments"
+            disabled={loading}
+            aria-label={file ? 'Заменить файл ' + file.name : 'Прикрепить эскиз или фото'}
+            aria-invalid={issue ? true : undefined}
+            aria-describedby={hintId}
+            onChange={(event) => {
+              setFile(event.currentTarget.files?.[0]);
+              clearFeedback('attachments');
+            }}
+          />
           {file && (
             <IconButton icon={X} label="Удалить файл" onClick={removeFile} disabled={loading} />
           )}

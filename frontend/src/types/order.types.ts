@@ -31,6 +31,7 @@ type DeliveryOptions = (
 export type OrderPriceRequest = DeliveryOptions & { cartItemIds: string[] };
 
 export interface OrderPrice {
+  calculationId: string;
   itemsPrice: number;
   deliveryPrice: number;
   assemblyPrice: number;
@@ -39,9 +40,15 @@ export interface OrderPrice {
 
 export type CreateOrderRequest = CustomerContacts &
   DeliveryOptions & {
+    calculationId: string;
     comment?: string | null;
     items: { cartItemId: string; comment?: string | null }[];
   };
+
+export interface OrderFiles {
+  attachments: File[];
+  itemAttachments: Record<string, File[]>;
+}
 
 export interface Attachment extends UploadedFile {
   id: string;

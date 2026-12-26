@@ -1,4 +1,5 @@
-import { attachmentError, validateEstimate } from '../../features/estimate/validation';
+import { attachmentError, matchesFileType } from '../../utils/attachmentValidation';
+import { validateEstimate } from '../../features/estimate/validation';
 import { ApiError } from '../api/ApiError';
 import type { EstimateRequestService } from '../estimateRequestService';
 import { storageService } from '../storage/storageService';
@@ -6,23 +7,6 @@ import { mockDelay } from './mockStore';
 
 const PATH = '/api/estimate-requests';
 const LAST_ID_KEY = 'mock:estimate:lastId';
-
-async function matchesFileType(file: File) {
-  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  const header = String.fromCharCode(...bytes);
-  switch (file.type) {
-    case 'image/jpeg':
-      return header.startsWith('\xff\xd8\xff');
-    case 'image/png':
-      return header.startsWith('\x89PNG\r\n\x1a\n');
-    case 'image/webp':
-      return header.startsWith('RIFF') && header.slice(8) === 'WEBP';
-    case 'application/pdf':
-      return header.startsWith('%PDF-');
-    default:
-      return false;
-  }
-}
 
 function nextRequestId() {
   const last = storageService.read(

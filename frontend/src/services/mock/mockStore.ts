@@ -1,3 +1,4 @@
+import { readOrders } from './orderState';
 import { addProductImages } from './catalogSeed';
 import { storageService } from '../storage/storageService';
 import { SEED_VERSION, addProductDetails, createSeed, type MockState } from './seed';
@@ -17,6 +18,7 @@ function loadState(): MockState {
     const state: MockState = {
       ...saved,
       ...readCart(saved),
+      ...readOrders(saved),
       seedVersion: saved.seedVersion ?? 1,
       auth: readMockAuth(saved.auth),
       reviews: readReviews(saved),
@@ -73,13 +75,19 @@ export const mockStore = {
   ): Promise<T> {
     await mockDelay();
     signal?.throwIfAborted();
-    const draft = loadState();
-    const before = skipUnchanged ? JSON.stringify(draft) : undefined;
-    const result = change(draft);
-    if (skipUnchanged && before === JSON.stringify(draft)) return result;
-    if (!isMockState(draft) || !isMockAuth(draft.auth))
-      throw new Error('Нарушена структура тестовых данных.');
-    storageService.write(STATE_KEY, draft);
-    return result;
+    function commit() {
+      signal?.throwIfAborted();
+      const draft = loadState();
+      const before = skipUnchanged ? JSON.stringify(draft) : undefined;
+      const result = change(draft);
+      if (skipUnchanged && before === JSON.stringify(draft)) return result;
+      if (!isMockState(draft) || !isMockAuth(draft.auth))
+        throw new Error('Нарушена структура тестовых данных.');
+      storageService.write(STATE_KEY, draft);
+      return result;
+    }
+    // Keep read, validation and the single write together across tabs when Web Locks are available.
+    const locks = globalThis.window?.navigator.locks;
+    return locks ? locks.request('furniturestore:mock:v1', commit) : commit();
   },
 };
