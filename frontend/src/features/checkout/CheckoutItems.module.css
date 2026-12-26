@@ -1,0 +1,89 @@
+.items,
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.heading,
+.selection,
+.amount {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.heading > span {
+  flex: none;
+}
+.selection,
+.amount {
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.selection label {
+  color: var(--color-ink);
+}
+.item {
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.product {
+  display: grid;
+  grid-template-columns: auto minmax(9rem, 33%) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.product label {
+  gap: 0;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.amount {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-3);
+}
+.amount strong {
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+.wishes {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.wishes:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  align-items: start;
+  gap: var(--space-4);
+}
+.wishes > div + div {
+  margin-top: calc(var(--text-sm) * 1.55 + var(--space-2));
+}
+@media (max-width: 70rem) {
+  .wishes:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wishes > div + div {
+    margin-top: 0;
+  }
+}
+@media (max-width: 40rem) {
+  .product {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .product > a {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}

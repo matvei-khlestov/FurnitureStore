@@ -1,3 +1,4 @@
+import type { OrderState } from './orderState';
 import type { CartItem } from '../../types/cart.types';
 import type { Category, Color, Material, Product } from '../../types/product.types';
 import type { ProductReview } from '../../types/review.types';
@@ -42,8 +43,10 @@ export type StoredProduct = Omit<
   colors: { colorId: string; priceModifier: number }[];
 };
 
-export interface MockState {
+export interface MockState extends OrderState {
   seedVersion: number;
+  // Mock sequence metadata is not part of the order DTO or its stored rows.
+  orderSequences?: Partial<Record<keyof OrderState | 'number', string>>;
   categories: Category[];
   materials: Material[];
   colors: Color[];
@@ -61,7 +64,7 @@ const TIMESTAMPS = {
   updatedAt: '2026-12-01T10:00:00Z',
 };
 
-export const SEED_VERSION = 7;
+export const SEED_VERSION = 8;
 export function addProductDetails(products: StoredProduct[]) {
   const bed = products.find((product) => product.id === '3' && product.categoryId === '3');
   if (
@@ -93,6 +96,11 @@ export function createSeed(): MockState {
     seedVersion: SEED_VERSION,
     reviews: createCatalogReviews(),
     favorites: [],
+    orders: [],
+    orderItems: [],
+    orderItemParameters: [],
+    orderAttachments: [],
+    orderStatusHistory: [],
     cartItems: [],
     cartItemParameters: [],
     auth: createMockAuth(),

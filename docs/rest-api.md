@@ -839,10 +839,11 @@ POST /orders/calculate-price
 
 ```json
 {
+  "calculationId": "c14202cd-7b6f-4fa2-bbf9-40a909b1f5dd",
   "itemsPrice": 106000.00,
-  "deliveryPrice": 2500.00,
-  "assemblyPrice": 3500.00,
-  "totalPrice": 112000.00
+  "deliveryPrice": 2000.00,
+  "assemblyPrice": 5300.00,
+  "totalPrice": 113300.00
 }
 ```
 
@@ -862,7 +863,16 @@ totalPrice =
 Тарифы доставки и сборки определяются бизнес-логикой
 серверной части.
 
-На этапе Mock API используются тестовые тарифы.
+Сборка доступна только с доставкой. При переходе на самовывоз клиент
+отключает сборку. Для PICKUP запрос с assemblyRequired = true недопустим.
+В Mock API действуют демонстрационные тарифы. Доставка стоит 2 000 ₽
+за заявку. Сборка стоит 5% от itemsPrice с математическим округлением
+до копеек. Расчёт выполняется в целых копейках, без включения доставки
+в базу расчёта сборки.
+
+Сервис возвращает обязательный calculationId (string). Он связывает
+расчёт с покупателем, выбранными позициями, их конфигурациями,
+количеством, актуальными ценами, способом получения, адресом и сборкой.
 
 ### 12.5. Создание заявки
 
@@ -880,6 +890,7 @@ Content-Type: multipart/form-data
 
 ```json
 {
+  "calculationId": "c14202cd-7b6f-4fa2-bbf9-40a909b1f5dd",
   "customerName": "Иван Иванов",
   "customerEmail": "ivan@example.com",
   "customerPhone": "+79990000000",
@@ -909,9 +920,9 @@ Content-Type: multipart/form-data
   "deliveryType": "DELIVERY",
   "deliveryAddress": "Москва, ул. Примерная, д. 10",
   "assemblyRequired": true,
-  "deliveryPrice": 2500.00,
-  "assemblyPrice": 3500.00,
-  "totalPrice": 112000.00,
+  "deliveryPrice": 2000.00,
+  "assemblyPrice": 5300.00,
+  "totalPrice": 113300.00,
   "comment": "Позвонить перед доставкой.",
   "rejectionReason": null,
   "createdAt": "2026-12-24T10:00:00Z",
@@ -921,6 +932,21 @@ Content-Type: multipart/form-data
 
 Правила создания заявки:
 
+- Поле calculationId (string) обязательно в части data. При создании
+  заявки сервер повторно проверяет принадлежность и актуальность расчёта.
+  Изменение состава, конфигурации, количества, цен или условий получения,
+  чужой, неизвестный или уже использованный расчёт приводят к HTTP 409
+  ORDER_CALCULATION_OUTDATED. Заявка не создаётся, корзина сохраняется.
+  Клиент обновляет расчёт и запрашивает повторное подтверждение.
+- После успешного создания расчёт нельзя использовать повторно.
+  calculationId не сохраняется в orders. В Spring Boot нужны серверное
+  хранение или защищённая проверка расчётов, ограничение срока их
+  действия и атомарная проверка в транзакции создания заявки.
+- Адрес доставки содержит до 500 символов. Общий и каждый индивидуальный
+  комментарий содержат до 2 000 символов. Длина считается после удаления
+  пробелов в начале и конце строки. Для каждого вложения разрешены JPEG,
+  PNG, WebP и PDF до 10 МБ без ограничения количества и общего размера.
+  Mock API сохраняет только метаданные без возможности скачивания.
 - Пользователь должен быть авторизован.
 - Заявка должна содержать хотя бы одно изделие.
 - Все позиции корзины должны принадлежать пользователю.
@@ -958,7 +984,7 @@ GET /orders?page=0&size=10
       "id": "1",
       "orderNumber": "FS-2026-000001",
       "status": "PENDING",
-      "totalPrice": 112000.00,
+      "totalPrice": 113300.00,
       "deliveryType": "DELIVERY",
       "assemblyRequired": true,
       "itemCount": 2,
@@ -991,9 +1017,9 @@ GET /orders/1
   "deliveryType": "DELIVERY",
   "deliveryAddress": "Москва, ул. Примерная, д. 10",
   "assemblyRequired": true,
-  "deliveryPrice": 2500.00,
-  "assemblyPrice": 3500.00,
-  "totalPrice": 112000.00,
+  "deliveryPrice": 2000.00,
+  "assemblyPrice": 5300.00,
+  "totalPrice": 113300.00,
   "comment": "Позвонить перед доставкой.",
   "rejectionReason": null,
   "items": [
@@ -1076,7 +1102,7 @@ GET /orders/1/history
     "id": "1",
     "previousStatus": null,
     "newStatus": "PENDING",
-    "comment": "Заявка создана.",
+    "comment": "Заявка создана покупателем",
     "changedAt": "2026-12-24T10:00:00Z"
   },
   {
@@ -1857,6 +1883,7 @@ PUT заменяет текущий набор доступных цветов.
 | FAVORITE_ALREADY_EXISTS | Изделие уже в избранном |
 | CART_EMPTY | Корзина пуста |
 | INVALID_DELIVERY_ADDRESS | Некорректный адрес доставки |
+| ORDER_CALCULATION_OUTDATED | Расчёт заявки устарел или недоступен. Требуется новый расчёт и подтверждение |
 | INVALID_ORDER_STATUS | Недопустимый статус заявки |
 | ORDER_CANNOT_BE_CANCELLED | Отмена заявки невозможна |
 | REJECTION_REASON_REQUIRED | Не указана причина отклонения |

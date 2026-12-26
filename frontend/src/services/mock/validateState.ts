@@ -1,3 +1,4 @@
+import { validOrders, type OrderState } from './orderState';
 import { isId, isMoney, isQuantity } from '../cartValidation';
 import { isRating } from '../reviewValidation';
 import type {
@@ -29,15 +30,22 @@ function validLinks(value: unknown, key: string, entries: { id: string }[]) {
 
 type StoredState = Omit<
   MockState,
-  'auth' | 'seedVersion' | 'reviews' | 'favorites' | 'cartItems' | 'cartItemParameters'
-> & {
-  auth?: unknown;
-  seedVersion?: number;
-  reviews?: unknown;
-  favorites?: unknown;
-  cartItems?: unknown;
-  cartItemParameters?: unknown;
-};
+  | keyof OrderState
+  | 'auth'
+  | 'seedVersion'
+  | 'reviews'
+  | 'favorites'
+  | 'cartItems'
+  | 'cartItemParameters'
+> &
+  Partial<Record<keyof OrderState, unknown>> & {
+    auth?: unknown;
+    seedVersion?: number;
+    reviews?: unknown;
+    favorites?: unknown;
+    cartItems?: unknown;
+    cartItemParameters?: unknown;
+  };
 
 // A damaged review must not invalidate unrelated accounts or catalog edits.
 export function readReviews({ reviews, products, users }: StoredState): StoredReview[] {
@@ -173,6 +181,7 @@ export function isMockState(value: unknown) {
   return (
     isStoredState(value) &&
     validCart(value) &&
+    validOrders(value) &&
     Array.isArray(value.favorites) &&
     readFavorites(value).length === value.favorites.length &&
     Array.isArray(value.reviews) &&

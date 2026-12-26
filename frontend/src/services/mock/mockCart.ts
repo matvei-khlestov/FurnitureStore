@@ -170,7 +170,13 @@ function save(
   return result;
 }
 
-function removeItems(state: MockState, ids: Set<string>) {
+export function currentCartItem(state: MockState, userId: string, id: string) {
+  const row = ownedItem(state, userId, id);
+  const calculatedPrice = price(state, row.productId, configuration(state, row));
+  return toItem(state, { ...row, calculatedPrice }, true);
+}
+
+export function removeCartItems(state: MockState, ids: Set<string>) {
   state.cartItems = state.cartItems.filter((item) => !ids.has(item.id));
   state.cartItemParameters = state.cartItemParameters.filter((link) => !ids.has(link.cartItemId));
 }
@@ -223,11 +229,11 @@ export const mockCart: CartService = {
   remove: (id, token, signal) =>
     request('/api/cart/items/' + id, token, signal, (state, userId) => {
       ownedItem(state, userId, id);
-      removeItems(state, new Set([id]));
+      removeCartItems(state, new Set([id]));
     }),
   clear: (token, signal) =>
     request('/api/cart', token, signal, (state, userId) => {
-      removeItems(
+      removeCartItems(
         state,
         new Set(state.cartItems.filter((item) => item.userId === userId).map((item) => item.id)),
       );

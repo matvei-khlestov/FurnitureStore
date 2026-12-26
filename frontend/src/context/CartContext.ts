@@ -11,7 +11,8 @@ export interface CartSelection {
 }
 
 export type CartResult =
-  { status: 'success' | 'configure' | 'cancelled' } | { status: 'error'; message: string };
+  | { status: 'success' | 'configure' | 'cancelled' | 'outdated' }
+  | { status: 'error'; message: string };
 
 export interface CartContextValue extends Cart {
   itemCount: number;
@@ -32,6 +33,11 @@ export interface CartContextValue extends Cart {
   changeQuantity(item: CartItem, quantity: number): Promise<CartResult>;
   remove(item: CartItem): Promise<CartResult>;
   clear(): Promise<CartResult>;
+  refresh(): Promise<CartResult>;
+  checkout(
+    selected: CartItem[],
+    create: (signal: AbortSignal) => Promise<void>,
+  ): Promise<CartResult>;
   reload(): void;
   dismissNotice(): void;
 }

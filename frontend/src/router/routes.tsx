@@ -4,7 +4,7 @@ import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
-import { CartPage } from '../pages/cart/CartPage';
+import { Spinner } from '../components/ui';
 import { FavoritesPage } from '../pages/favorites/FavoritesPage';
 import { HomePage } from '../pages/home/HomePage';
 import { CatalogError, CatalogLoading, CatalogPage } from '../pages/catalog/CatalogPage';
@@ -43,7 +43,20 @@ export const routes: RouteObject[] = [
       {
         Component: ProtectedRoute,
         children: CUSTOMER_ROUTES.map(({ path, title }) => {
-          if (path === PATHS.cart) return { path, Component: CartPage };
+          if (path === PATHS.checkout)
+            return {
+              path,
+              lazy: async () => ({
+                Component: (await import('../pages/checkout/CheckoutPage')).CheckoutPage,
+              }),
+              HydrateFallback: () => <Spinner label="Загрузка оформления" />,
+            };
+          if (path === PATHS.cart)
+            return {
+              path,
+              lazy: async () => ({ Component: (await import('../pages/cart/CartPage')).CartPage }),
+              HydrateFallback: () => <Spinner label="Загрузка корзины" />,
+            };
           if (path === PATHS.favorites) return { path, Component: FavoritesPage };
           return placeholder(path, title);
         }),

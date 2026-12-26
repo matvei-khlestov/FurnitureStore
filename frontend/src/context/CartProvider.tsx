@@ -9,6 +9,7 @@ import type { Cart, CartItem } from '../types/cart.types';
 import type { ProductConfiguration } from '../types/product.types';
 import {
   cartTotals,
+  checkoutSnapshot,
   DUPLICATE_CONFIGURATION,
   itemConfiguration,
   sameConfiguration,
@@ -125,6 +126,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     action: (session: Session, token: string) => Promise<CartResult>,
   ): Promise<CartResult> {
     const active = session.current;
+    const exclusive = ['clear', 'checkout', 'refresh'];
     if (
       !token ||
       !current ||
@@ -132,8 +134,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       active.token !== token ||
       active.signal.aborted ||
       active.locks.has(key) ||
-      active.locks.has('clear') ||
-      (key === 'clear' && active.locks.size)
+      exclusive.some((operation) => active.locks.has(operation)) ||
+      (exclusive.includes(key) && active.locks.size)
     )
       return Promise.resolve(CANCELLED);
     active.locks.add(key);
@@ -149,6 +151,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
           expireSession(token);
           return CANCELLED;
         }
+        // Checkout displays its own validation errors and handles uncertain POST outcomes.
+        if (key === 'checkout') throw error;
         const message = failureMessage(error);
         setView((prev) => prev && { ...prev, notice: { message, success: false } });
         return { status: 'error', message };
@@ -263,6 +267,45 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  async function synchronize(active: Session, token: string, purchased?: Set<string>) {
+    let changed = false;
+    const updated = await cartService.get(token, active.signal, () => {
+      changed = true;
+    });
+    if (purchased && updated.items.some((item) => purchased.has(item.id)))
+      throw new Error('Получены устаревшие данные корзины.');
+    return confirm(active, updated.items, false, changed);
+  }
+
+  function checkout(selected: CartItem[], create: (signal: AbortSignal) => Promise<void>) {
+    return run('checkout', 'checkout', async (active, token) => {
+      const purchased = new Set(selected.map((item) => item.id));
+      // A different tab may have changed a row before the latest calculation was issued.
+      const current = await cartService.get(token, active.signal);
+      if (active.signal.aborted) return CANCELLED;
+      const rows = current.items.filter((item) => purchased.has(item.id));
+      if (JSON.stringify(checkoutSnapshot(selected)) !== JSON.stringify(checkoutSnapshot(rows))) {
+        confirm(active, current.items);
+        return { status: 'outdated' };
+      }
+      await create(active.signal);
+      if (active.signal.aborted) return CANCELLED;
+      confirm(
+        active,
+        active.cart.items.filter((item) => !purchased.has(item.id)),
+      );
+      try {
+        return await synchronize(active, token, purchased);
+      } catch (error) {
+        if (active.signal.aborted || invalidSession(error)) throw error;
+        const message =
+          'Заявка создана. Не удалось обновить корзину. Обновите страницу для проверки оставшихся позиций.';
+        setView((prev) => prev && { ...prev, notice: { success: false, message } });
+        return { status: 'success' };
+      }
+    });
+  }
+
   return (
     <CartContext.Provider
       value={{
@@ -274,14 +317,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
         clearing: pending.includes('clear'),
         notice: current?.notice ?? null,
         pricesChanged: !!current?.pricesChanged,
-        isPending: (id) => pending.includes(id),
-        isAdding: (id) => pending.includes('add:' + id),
+        isPending: (id) =>
+          pending.includes(id) || pending.includes('checkout') || pending.includes('refresh'),
+        isAdding: (id) =>
+          pending.includes('add:' + id) ||
+          pending.includes('checkout') ||
+          pending.includes('refresh'),
         add,
         update: (item, selection, previewPrice) =>
           update(item, selection.quantity, selection, previewPrice),
         changeQuantity: update,
         remove,
         clear,
+        refresh: () => run('refresh', 'refresh', synchronize),
+        checkout,
         reload,
         dismissNotice: () => setView((prev) => prev && { ...prev, notice: null }),
       }}

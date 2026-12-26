@@ -1,0 +1,25 @@
+.attachments {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+.attachments ul {
+  list-style: none;
+  padding: 0;
+}
+.attachments li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.attachments li button {
+  flex: none;
+  --control-height: 2.5rem;
+}
+.error {
+  color: var(--color-danger);
+}
