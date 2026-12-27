@@ -1,0 +1,44 @@
+.page,
+.feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.crumbs,
+.title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.crumbs {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.crumbs a {
+  text-decoration: none;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+}
+.title {
+  justify-content: space-between;
+}
+.greeting {
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+.form {
+  max-width: 44rem;
+}
+.feedback {
+  justify-items: start;
+}
+@media (max-width: 36rem) {
+  .page {
+    gap: var(--space-4);
+  }
+  .title button {
+    padding-inline: 0;
+  }
+}

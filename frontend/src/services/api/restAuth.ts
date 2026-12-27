@@ -1,16 +1,27 @@
 import type { AuthService } from '../authService';
-import { isLoginResponse, isProfile, isUser } from '../authValidation';
+import { isLoginResponse, isProfile, isUser, profileDto, userDto } from '../authValidation';
 import { isMessage } from '../validation';
 import { httpRequest } from './httpClient';
 import { ApiError } from './ApiError';
 
 export const restAuth: AuthService = {
-  register: (body) => httpRequest('/auth/register', { method: 'POST', body, validate: isUser }),
-  login: (body) => httpRequest('/auth/login', { method: 'POST', body, validate: isLoginResponse }),
+  register: async (body) =>
+    userDto(await httpRequest('/auth/register', { method: 'POST', body, validate: isUser })),
+  async login(body) {
+    const { user, accessToken, tokenType, expiresIn } = await httpRequest('/auth/login', {
+      method: 'POST',
+      body,
+      validate: isLoginResponse,
+    });
+    return { user: userDto(user), accessToken, tokenType, expiresIn };
+  },
   async logout(token) {
     await httpRequest('/auth/logout', { method: 'POST', token });
   },
-  getMe: (token) => httpRequest('/users/me', { token, validate: isProfile }),
+  getMe: async (token, signal) =>
+    profileDto(
+      await httpRequest('/users/me', { token, signal, expectedStatus: 200, validate: isProfile }),
+    ),
   async forgotPassword(body) {
     try {
       await httpRequest('/auth/forgot-password', { method: 'POST', body, validate: isMessage });

@@ -62,6 +62,22 @@ export async function mockDelay() {
 }
 
 export const mockStore = {
+  watchUser(userId: string, refresh: () => void) {
+    return storageService.watch(STATE_KEY, isStoredState, (before, after) => {
+      const previous = before?.users.find((user) => user.id === userId);
+      const current = after?.users.find((user) => user.id === userId);
+      if (
+        !current ||
+        !current.isActive ||
+        previous?.updatedAt !== current.updatedAt ||
+        (isMockAuth(before?.auth) &&
+          isMockAuth(after?.auth) &&
+          before.auth.sessions.filter((s) => s.userId === userId).length >
+            after.auth.sessions.filter((s) => s.userId === userId).length)
+      )
+        refresh();
+    });
+  },
   async read<T>(select: (state: MockState) => T, signal?: AbortSignal): Promise<T> {
     await mockDelay();
     signal?.throwIfAborted();

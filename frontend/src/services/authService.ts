@@ -15,13 +15,14 @@ export interface AuthService {
   register(data: RegisterRequest): Promise<User>;
   login(data: LoginRequest): Promise<LoginResponse>;
   logout(token: string): Promise<void>;
-  getMe(token: string): Promise<UserProfile>;
+  getMe(token: string, signal?: AbortSignal): Promise<UserProfile>;
   forgotPassword(
     data: ForgotPasswordRequest,
     preview?: (token: string) => void,
   ): Promise<MessageResponse>;
   resetPassword(data: ResetPasswordRequest): Promise<MessageResponse>;
   checkResetToken?(token: string): Promise<boolean>;
+  watchUser?(id: string, refresh: () => void): () => void;
   demoNotice?: string;
 }
 

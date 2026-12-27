@@ -43,6 +43,14 @@ export const routes: RouteObject[] = [
       {
         Component: ProtectedRoute,
         children: CUSTOMER_ROUTES.map(({ path, title }) => {
+          if (path === PATHS.profile || path === PATHS.editProfile || path === PATHS.changePassword)
+            return {
+              path,
+              lazy: async () => ({
+                Component: (await import('../pages/profile/ProfilePage')).ProfilePage,
+              }),
+              HydrateFallback: () => <Spinner label="Загрузка профиля" />,
+            };
           if (path === PATHS.checkout)
             return {
               path,

@@ -5,6 +5,7 @@ import type {
   ResetPasswordRequest,
   ForgotPasswordRequest,
 } from '../../types/auth.types';
+import type { UserContacts } from '../../types/user.types';
 import { emailError, phoneError } from '../../utils/contactValidation';
 
 export { normalizeEmail } from '../../utils/contactValidation';
@@ -33,7 +34,7 @@ export function validatePassword({
   return errors;
 }
 
-export function validateRegistration(data: RegisterRequest): FieldError[] {
+export function validateContacts(data: UserContacts): FieldError[] {
   const errors: FieldError[] = [];
   for (const field of ['firstName', 'lastName'] as const) {
     const name = data[field].trim();
@@ -45,6 +46,11 @@ export function validateRegistration(data: RegisterRequest): FieldError[] {
   const phone = data.phone?.trim();
   const message = phone && phoneError(phone);
   if (message) errors.push({ field: 'phone', message });
+  return errors;
+}
+
+export function validateRegistration(data: RegisterRequest): FieldError[] {
+  const errors = validateContacts({ ...data, phone: data.phone ?? null });
   errors.push(...validatePassword(data));
   if (!data.acceptTerms)
     errors.push({ field: 'acceptTerms', message: 'Для регистрации нужно подтвердить согласие.' });

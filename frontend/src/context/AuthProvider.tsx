@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Alert } from '../components/ui';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Alert, Button } from '../components/ui';
 import { ApiError } from '../services/api/ApiError';
 import { authService } from '../services/authService';
+import { isProfile } from '../services/authValidation';
 import { authSession, type Session } from '../services/storage/authSession';
 import type { LoginRequest } from '../types/auth.types';
-import type { User } from '../types/user.types';
-import { AuthContext } from './AuthContext';
+import type { User, UserProfile } from '../types/user.types';
+import { AuthContext, type LogoutGuard } from './AuthContext';
 
 interface ActiveSession extends Session {
   user: User;
@@ -27,7 +28,10 @@ function isInvalidSession(error: unknown) {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<ActiveSession | null>(null);
+  const logoutGuardRef = useRef<LogoutGuard | null>(null);
   const [isInitializing, setInitializing] = useState(true);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
+  const [restoreFailed, setRestoreFailed] = useState(false);
   const [notice, setNotice] = useState('');
 
   const endSession = useCallback((token: string) => {
@@ -48,31 +52,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    const { signal } = controller;
     async function restore() {
       const saved = authSession.read();
       if (!saved) return;
       try {
-        const user = await authService.getMe(saved.accessToken);
+        const user = await authService.getMe(saved.accessToken, signal);
         ensureActive(user);
-        if (!cancelled) setSession({ ...saved, user });
+        if (!signal.aborted) setSession({ ...saved, user });
       } catch (error) {
         if (!isInvalidSession(error)) throw error;
-        if (!cancelled) endSession(saved.accessToken);
+        if (!signal.aborted) endSession(saved.accessToken);
       }
     }
     restore()
       .catch(() => {
-        if (!cancelled)
-          setNotice('Не удалось восстановить сессию. Проверьте доступ к хранилищу браузера.');
+        if (!signal.aborted) setRestoreFailed(true);
       })
       .finally(() => {
-        if (!cancelled) setInitializing(false);
+        if (!signal.aborted) setInitializing(false);
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
-  }, [endSession]);
+  }, [endSession, restoreAttempt]);
 
   useEffect(() => {
     if (!session) return;
@@ -87,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ensureActive(user);
     const next = { accessToken, expiresAt: Date.now() + expiresIn * 1000 };
     authSession.save(next, remember);
+    setRestoreFailed(false);
     setNotice('');
     setSession({ ...next, user });
   }
@@ -102,17 +107,59 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function refreshUser() {
-    if (!session) return;
-    try {
-      const user = await authService.getMe(session.accessToken);
-      ensureActive(user);
-      setSession((current) => (current === session ? { ...current, user } : current));
-    } catch (error) {
-      if (isInvalidSession(error)) endSession(session.accessToken);
-      throw error;
-    }
-  }
+  const token = session?.accessToken;
+  const userId = session?.user.id;
+  const role = session?.user.role;
+  const applyProfile = useCallback(
+    (profile: UserProfile) => {
+      if (!token || profile.id !== userId || profile.role !== role)
+        throw new Error('Профиль не соответствует текущей сессии.');
+      ensureActive(profile);
+      setSession((current) => {
+        if (current?.accessToken !== token) return current;
+        // A refresh from another tab can finish while this session is saving.
+        if (
+          isProfile(current.user) &&
+          Date.parse(current.user.updatedAt) > Date.parse(profile.updatedAt)
+        )
+          return current;
+        return { ...current, user: profile };
+      });
+    },
+    [token, userId, role],
+  );
+
+  const refreshUser = useCallback(
+    async (signal?: AbortSignal) => {
+      if (!token) return;
+      try {
+        const user = await authService.getMe(token, signal);
+        if (!signal?.aborted) applyProfile(user);
+      } catch (error) {
+        if (!signal?.aborted && isInvalidSession(error)) expireSession(token);
+        throw error;
+      }
+    },
+    [token, applyProfile, expireSession],
+  );
+
+  useEffect(() => {
+    if (!userId || !authService.watchUser) return;
+    let active: AbortController | undefined;
+    const stop = authService.watchUser(userId, () => {
+      active?.abort();
+      const controller = new AbortController();
+      active = controller;
+      refreshUser(controller.signal).catch((error) => {
+        if (!controller.signal.aborted && !isInvalidSession(error))
+          setNotice('Не удалось обновить профиль. Обновите страницу.');
+      });
+    });
+    return () => {
+      active?.abort();
+      stop();
+    };
+  }, [userId, refreshUser]);
 
   return (
     <AuthContext.Provider
@@ -124,10 +171,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         canRemember: authSession.canRemember,
         login,
         logout,
+        logoutGuardRef,
         expireSession,
         refreshUser,
+        applyProfile,
       }}
     >
+      {restoreFailed && !session && (
+        <Alert variant="warning">
+          Не удалось восстановить сессию. Проверьте подключение и доступ к хранилищу браузера.
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setRestoreFailed(false);
+              setInitializing(true);
+              setRestoreAttempt((value) => value + 1);
+            }}
+          >
+            Повторить загрузку
+          </Button>
+        </Alert>
+      )}
       {notice && <Alert variant="warning">{notice}</Alert>}
       {children}
     </AuthContext.Provider>

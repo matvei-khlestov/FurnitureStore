@@ -6,11 +6,16 @@ import { useAuth } from '../../hooks/useAuth';
 import { PATHS } from '../../router/paths';
 
 export function LogoutButton({ iconOnly = false }: { iconOnly?: boolean }) {
-  const { logout } = useAuth();
+  const { logout, logoutGuardRef } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
-  async function handleLogout() {
+  function handleLogout() {
+    if (logoutGuardRef.current) logoutGuardRef.current(performLogout);
+    else void performLogout();
+  }
+
+  async function performLogout() {
     if (loading) return;
     setLoading(true);
     await logout();

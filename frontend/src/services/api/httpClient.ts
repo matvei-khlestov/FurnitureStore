@@ -3,6 +3,7 @@ import { ApiError, httpError } from './ApiError';
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  expectedStatus?: number;
   headers?: HeadersInit;
   token?: string;
   body?: object;
@@ -73,7 +74,10 @@ export async function httpRequest(
     }
   }
   if (!ok) throw httpError(status, path, data);
-  if (options.validate && !options.validate(data)) {
+  if (
+    (options.expectedStatus !== undefined && status !== options.expectedStatus) ||
+    (options.validate && !options.validate(data))
+  ) {
     throw new ApiError({
       status,
       path,

@@ -19,6 +19,14 @@ export function isProfile(value: unknown): value is UserProfile {
   return isRow(value) && hasDates(value) && isUser(value);
 }
 
+export function userDto({ id, firstName, lastName, email, phone, role, isActive }: User): User {
+  return { id, firstName, lastName, email, phone, role, isActive };
+}
+
+export function profileDto(user: UserProfile): UserProfile {
+  return { ...userDto(user), createdAt: user.createdAt, updatedAt: user.updatedAt };
+}
+
 export function isLoginResponse(value: unknown): value is LoginResponse {
   return (
     isRow(value) &&

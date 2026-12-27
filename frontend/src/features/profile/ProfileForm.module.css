@@ -1,0 +1,24 @@
+.form,
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--space-5);
+}
+.fields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+@media (max-width: 36rem) {
+  .actions > * {
+    width: 100%;
+  }
+}
