@@ -1,5 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
-import { useAuth } from '../../hooks/useAuth';
+import { useSessionAction } from '../../hooks/useSessionAction';
 import { ApiError } from '../../services/api/ApiError';
 import { ProfileConflict } from '../../services/userValidation';
 import { WRONG_PASSWORD } from './validation';
@@ -19,28 +18,6 @@ export function profileError(cause: unknown) {
 }
 
 export function useProfileAction(token: string) {
-  const { expireSession } = useAuth();
-  const controller = useRef<AbortController | null>(null);
-  useLayoutEffect(() => () => controller.current?.abort(), [token]);
-  return async function run<T>(request: (signal: AbortSignal) => Promise<T>) {
-    const active = new AbortController();
-    controller.current?.abort();
-    controller.current = active;
-    try {
-      const data = await request(active.signal);
-      active.signal.throwIfAborted();
-      return data;
-    } catch (error) {
-      if (
-        !active.signal.aborted &&
-        error instanceof ApiError &&
-        (error.code === 'ACCOUNT_DISABLED' ||
-          (error.status === 401 && error.code !== 'INVALID_CREDENTIALS'))
-      )
-        expireSession(token);
-      throw error;
-    } finally {
-      if (controller.current === active) controller.current = null;
-    }
-  };
+  // A wrong current password does not invalidate the active session.
+  return useSessionAction(token, 'INVALID_CREDENTIALS');
 }

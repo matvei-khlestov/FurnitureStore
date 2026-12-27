@@ -13,6 +13,10 @@ interface RequestOptions {
 
 type Validator<T> = (value: unknown) => value is T;
 
+export function httpRequest(
+  path: string,
+  options: RequestOptions & { responseType: 'blob' },
+): Promise<{ blob: Blob; headers: Headers }>;
 export function httpRequest<T>(
   path: string,
   options: RequestOptions & { validate: Validator<T> },
@@ -20,12 +24,12 @@ export function httpRequest<T>(
 export function httpRequest(path: string, options?: RequestOptions): Promise<unknown>;
 export async function httpRequest(
   path: string,
-  options: RequestOptions & { validate?: Validator<unknown> } = {},
+  options: RequestOptions & { validate?: Validator<unknown>; responseType?: 'blob' } = {},
 ): Promise<unknown> {
   const { method = 'GET', token, body, signal, query } = options;
   const url = API_BASE_URL + '/' + path.replace(/^\/+/, '') + (query?.size ? '?' + query : '');
   const headers = new Headers(options.headers);
-  headers.set('Accept', 'application/json');
+  if (!headers.has('Accept')) headers.set('Accept', 'application/json');
   if (token) headers.set('Authorization', 'Bearer ' + token);
 
   let payload: FormData | string | undefined;
@@ -41,9 +45,23 @@ export async function httpRequest(
   let text: string;
   try {
     response = await fetch(url, { method, headers, body: payload, signal });
+    if (response.ok && options.responseType === 'blob') {
+      if (response.status !== options.expectedStatus && options.expectedStatus !== undefined)
+        throw new ApiError({
+          status: response.status,
+          path,
+          code: 'INVALID_RESPONSE',
+          message: 'Сервер не вернул файл.',
+        });
+      const blob = await response.blob();
+      signal?.throwIfAborted();
+      return { blob, headers: response.headers };
+    }
     text = await response.text();
+    signal?.throwIfAborted();
   } catch (cause) {
-    if (signal?.aborted) throw cause;
+    signal?.throwIfAborted();
+    if (cause instanceof ApiError) throw cause;
     throw new ApiError(
       {
         status: 0,

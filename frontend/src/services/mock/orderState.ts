@@ -5,9 +5,15 @@ import type {
   OrderItemParameter,
   OrderStatusHistoryEntry,
 } from '../../types/order.types';
-import { isId, isMoney, isQuantity } from '../cartValidation';
-import { isOrder, isOrderStatus, validAmount } from '../orderValidation';
-import { isRow, isText, type Row } from '../validation';
+import { isId } from '../cartValidation';
+import {
+  isOrder,
+  itemFields,
+  parameterFields,
+  attachmentFields,
+  historyFields,
+} from '../orderValidation';
+import { isRow, type Row } from '../validation';
 
 interface StoredOrder extends Order {
   userId: string;
@@ -43,41 +49,19 @@ function records<T extends { id: string }>(source: unknown, valid: (row: Row) =>
   });
 }
 
-function timestamp(value: unknown) {
-  return typeof value === 'string' && Number.isFinite(Date.parse(value));
-}
-
 // Historical labels and prices belong to the order, independent of the current catalog.
 export function readOrders(saved: SavedOrders): OrderState {
   const orders = records<StoredOrder>(saved.orders, (r) => isId(r.userId) && isOrder(r));
   const orderIds = new Set(orders.map((o) => o.id));
   const belongs = (r: Row) => isId(r.orderId) && orderIds.has(r.orderId);
-  const orderItems = records<StoredItem>(
-    saved.orderItems,
-    (r) =>
-      belongs(r) &&
-      isId(r.productId) &&
-      typeof r.productName === 'string' &&
-      typeof r.materialName === 'string' &&
-      typeof r.colorName === 'string' &&
-      isQuantity(r.quantity) &&
-      validAmount(r.unitPrice) &&
-      validAmount(r.totalPrice) &&
-      isText(r.comment),
-  );
+  const orderItems = records<StoredItem>(saved.orderItems, (r) => belongs(r) && itemFields(r));
   const owners = new Map(orderItems.map((i) => [i.id, i.orderId]));
   return {
     orders,
     orderItems,
     orderItemParameters: records(
       saved.orderItemParameters,
-      (r) =>
-        isId(r.orderItemId) &&
-        owners.has(r.orderItemId) &&
-        typeof r.parameterName === 'string' &&
-        typeof r.parameterValue === 'string' &&
-        isText(r.unit) &&
-        isMoney(r.priceModifier),
+      (r) => isId(r.orderItemId) && owners.has(r.orderItemId) && parameterFields(r),
     ),
     orderAttachments: records(
       saved.orderAttachments,
@@ -85,20 +69,11 @@ export function readOrders(saved: SavedOrders): OrderState {
         belongs(r) &&
         (r.orderItemId === null ||
           (isId(r.orderItemId) && owners.get(r.orderItemId) === r.orderId)) &&
-        typeof r.fileName === 'string' &&
-        typeof r.fileType === 'string' &&
-        typeof r.fileUrl === 'string' &&
-        timestamp(r.uploadedAt),
+        attachmentFields(r),
     ),
     orderStatusHistory: records(
       saved.orderStatusHistory,
-      (r) =>
-        belongs(r) &&
-        isId(r.changedBy) &&
-        (r.previousStatus === null || isOrderStatus(r.previousStatus)) &&
-        isOrderStatus(r.newStatus) &&
-        isText(r.comment) &&
-        timestamp(r.changedAt),
+      (r) => belongs(r) && isId(r.changedBy) && historyFields(r),
     ),
   };
 }

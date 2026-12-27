@@ -5,12 +5,28 @@ import { catalogUrl } from './catalogQuery';
 import styles from './CatalogPagination.module.css';
 
 interface PaginationProps {
-  query: ProductQuery;
+  label: string;
+  headingId: string;
+  pageUrl(index: number): string;
   page: number;
   totalPages: number;
 }
 
-export function CatalogPagination({ query, page, totalPages }: PaginationProps) {
+export function CatalogPagination({
+  query,
+  ...pages
+}: Pick<PaginationProps, 'page' | 'totalPages'> & { query: ProductQuery }) {
+  return (
+    <Pagination
+      {...pages}
+      label="Страницы каталога"
+      headingId="catalog-heading"
+      pageUrl={(page) => catalogUrl({ ...query, page })}
+    />
+  );
+}
+
+export function Pagination({ label, headingId, pageUrl, page, totalPages }: PaginationProps) {
   if (totalPages <= 1) return null;
   const start = Math.max(0, Math.min(page - 2, totalPages - 5));
   const pages = Array.from({ length: Math.min(totalPages, 5) }, (_, i) => start + i);
@@ -34,11 +50,11 @@ export function CatalogPagination({ query, page, totalPages }: PaginationProps) 
     return (
       <Link
         key={index + label}
-        to={catalogUrl({ ...query, page: index })}
+        to={pageUrl(index)}
         aria-label={label}
         onClick={(event) => {
           if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-            document.getElementById('catalog-heading')?.focus();
+            document.getElementById(headingId)?.focus();
           }
         }}
       >
@@ -48,7 +64,7 @@ export function CatalogPagination({ query, page, totalPages }: PaginationProps) 
   }
 
   return (
-    <nav className={styles.pagination} aria-label="Страницы каталога">
+    <nav className={styles.pagination} aria-label={label}>
       {pageLink(page - 1, 'Предыдущая страница', ChevronLeft)}
       {pages.map((index) => pageLink(index, 'Страница ' + (index + 1)))}
       {pageLink(page + 1, 'Следующая страница', ChevronRight)}

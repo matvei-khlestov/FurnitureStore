@@ -15,7 +15,9 @@ import { sessionUser } from './mockAuth';
 import { currentCartItem } from './mockCart';
 import { tokenDigest } from './mockCredentials';
 import { mockStore } from './mockStore';
-import { saveOrder } from './saveOrder';
+import { CANCELLATION_COMMENT, canCancelOrder } from '../../constants/orderStatus';
+import { orderPage, orderDetails, orderHistory } from './orderQueries';
+import { nextOrderId, saveOrder } from './saveOrder';
 import type { MockState } from './seed';
 
 const DELIVERY_KOPECKS = 200_000;
@@ -52,7 +54,7 @@ function customer(state: MockState, digest: string) {
       path: PATH,
       status: 403,
       code: 'ACCESS_DENIED',
-      message: 'Оформление доступно только покупателям.',
+      message: 'Заявки доступны только покупателям.',
     });
   return user.id;
 }
@@ -115,7 +117,111 @@ function orderError(cause: unknown, path: string, signal?: AbortSignal) {
   );
 }
 
+const DOWNLOAD_NOTICE =
+  'В демонстрационном режиме сохраняются только сведения о прикреплённых файлах. Скачивание содержимого недоступно';
+
+async function withCustomer<T>(
+  token: string,
+  signal: AbortSignal | undefined,
+  path: string,
+  operation: (state: MockState, userId: string) => T,
+  write = false,
+) {
+  try {
+    const digest = await tokenDigest(token);
+    const run = write ? mockStore.update : mockStore.read;
+    return await run((state) => operation(state, customer(state, digest)), signal);
+  } catch (cause) {
+    throw orderError(cause, PATH + path, signal);
+  }
+}
+
+function ownedOrder(state: MockState, userId: string, id: string) {
+  const order = state.orders.find((row) => row.userId === userId && row.id === id);
+  if (!order)
+    throw new ApiError({
+      path: PATH,
+      status: 404,
+      code: 'RESOURCE_NOT_FOUND',
+      message: 'Заявка не найдена',
+    });
+  return order;
+}
+
 export const mockOrders: OrderService = {
+  watchOrders: mockStore.watchOrders,
+  downloadNotice: DOWNLOAD_NOTICE,
+  getAll(query, token, signal) {
+    return withCustomer(token, signal, '', (state, userId) => orderPage(state, userId, query));
+  },
+  getById(id, token, signal) {
+    return withCustomer(token, signal, '/' + id, (state, userId) =>
+      orderDetails(state, ownedOrder(state, userId, id)),
+    );
+  },
+  getHistory(id, token, signal) {
+    return withCustomer(token, signal, '/' + id + '/history', (state, userId) =>
+      orderHistory(state, ownedOrder(state, userId, id).id),
+    );
+  },
+  getAttachments(id, token, signal) {
+    return withCustomer(token, signal, '/' + id + '/attachments', (state, userId) => {
+      ownedOrder(state, userId, id);
+      return state.orderAttachments.filter((file) => file.orderId === id);
+    });
+  },
+  download(id, attachment, token, signal) {
+    return withCustomer(
+      token,
+      signal,
+      '/' + id + '/attachments/' + attachment.id + '/download',
+      (state, userId) => {
+        ownedOrder(state, userId, id);
+        const exists = state.orderAttachments.some(
+          (file) => file.orderId === id && file.id === attachment.id,
+        );
+        throw new ApiError({
+          path: PATH,
+          status: 404,
+          code: 'RESOURCE_NOT_FOUND',
+          message: exists ? DOWNLOAD_NOTICE : 'Вложение не найдено',
+        });
+      },
+    );
+  },
+  cancel(id, token, signal) {
+    return withCustomer(
+      token,
+      signal,
+      '/' + id + '/cancel',
+      (state, userId) => {
+        const order = ownedOrder(state, userId, id);
+        const previousStatus = order.status;
+        if (!canCancelOrder(previousStatus))
+          throw new ApiError({
+            path: PATH,
+            status: 409,
+            code: 'ORDER_CANNOT_BE_CANCELLED',
+            message: 'Заявка не может быть отменена в текущем статусе',
+          });
+        const changedAt = new Date().toISOString();
+        order.status = 'CANCELLED';
+        order.updatedAt = changedAt;
+        state.orderStatusHistory.push({
+          id: nextOrderId(state, 'orderStatusHistory'),
+          orderId: id,
+          previousStatus,
+          newStatus: order.status,
+          changedBy: userId,
+          comment: CANCELLATION_COMMENT,
+          changedAt,
+        });
+        const { userId: _owner, ...updated } = order;
+        return updated;
+      },
+      true,
+    );
+  },
   demoNotice:
     'Демонстрационный режим. Используйте вымышленные данные. Сохраняются только сведения о файлах. Содержимое файлов не загружается. Скачать их позже нельзя.',
   async calculatePrice(data, token, signal) {

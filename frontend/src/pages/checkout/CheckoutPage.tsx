@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronRight, CircleCheck, ShoppingBag } from 'lucide-react';
-import { Link, Navigate } from 'react-router-dom';
+import { generatePath, Link, Navigate } from 'react-router-dom';
+import button from '../../components/ui/Button.module.css';
 import { EmptyState } from '../../components/common/EmptyState';
 import { OrderStatusBadge } from '../../components/common/OrderStatusBadge';
 import { Alert, Button, Spinner } from '../../components/ui';
@@ -33,9 +34,15 @@ function Confirmation({ order }: { order: Order }) {
       <p>
         После рассмотрения заявки с вами свяжутся для согласования стоимости и сроков изготовления.
       </p>
-      <Link to={PATHS.catalog} className={styles.catalog}>
-        Продолжить покупки
-      </Link>
+      <div className={success.links}>
+        <Link to={generatePath(PATHS.order, { orderId: order.id })} className={styles.catalog}>
+          Подробнее о заявке
+        </Link>
+        <Link to={PATHS.orders} className={button.button + ' ' + button.secondary}>
+          Мои заявки
+        </Link>
+      </div>
+      <Link to={PATHS.catalog}>Продолжить покупки</Link>
     </section>
   );
 }

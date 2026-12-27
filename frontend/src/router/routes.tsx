@@ -51,6 +51,14 @@ export const routes: RouteObject[] = [
               }),
               HydrateFallback: () => <Spinner label="Загрузка профиля" />,
             };
+          if (path === PATHS.orders || path === PATHS.order)
+            return {
+              path,
+              lazy: async () => ({
+                Component: (await import('../pages/orders/OrdersPage')).OrdersPage,
+              }),
+              HydrateFallback: () => <Spinner label="Загрузка заявок" />,
+            };
           if (path === PATHS.checkout)
             return {
               path,

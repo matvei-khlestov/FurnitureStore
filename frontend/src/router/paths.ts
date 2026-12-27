@@ -46,6 +46,6 @@ export const CUSTOMER_ROUTES = [
   { path: PATHS.profile, title: 'Личный кабинет' },
   { path: PATHS.editProfile, title: 'Редактирование профиля' },
   { path: PATHS.changePassword, title: 'Изменение пароля' },
-  { path: PATHS.orders, title: 'История заявок' },
+  { path: PATHS.orders, title: 'Мои заявки' },
   { path: PATHS.order, title: 'Подробности заявки' },
 ];
