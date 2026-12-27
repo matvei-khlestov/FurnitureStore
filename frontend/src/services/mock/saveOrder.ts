@@ -6,7 +6,7 @@ import type { OrderState } from './orderState';
 import type { MockState } from './seed';
 
 // Keep high-water marks even when historical records are removed.
-function next(state: MockState, key: keyof OrderState | 'number') {
+export function nextOrderId(state: MockState, key: keyof OrderState | 'number') {
   if (
     !state.orderSequences ||
     typeof state.orderSequences !== 'object' ||
@@ -16,7 +16,7 @@ function next(state: MockState, key: keyof OrderState | 'number') {
   const counters = state.orderSequences;
   const last = counters[key];
   let max = last && /^\d+$/.test(last) ? BigInt(last) : 0n;
-  if (!max || key === 'number') {
+  if (!max || key === 'number' || key === 'orderStatusHistory') {
     const ids =
       key === 'number'
         ? state.orders.map((order) => order.orderNumber.match(/^FS-\d{4}-(\d+)$/)?.[1] ?? '0')
@@ -38,9 +38,9 @@ export function saveOrder(
 ): Order {
   const date = new Date();
   const now = date.toISOString();
-  const number = next(state, 'number');
+  const number = nextOrderId(state, 'number');
   if (number.length > 6) throw new RangeError('Исчерпаны номера заявок.');
-  const orderId = next(state, 'orders');
+  const orderId = nextOrderId(state, 'orders');
   const order: Order = {
     id: orderId,
     orderNumber: 'FS-' + date.getFullYear() + '-' + number.padStart(6, '0'),
@@ -60,7 +60,7 @@ export function saveOrder(
   state.orders.push({ ...order, userId });
   function attach(list: File[], orderItemId: string | null) {
     for (const file of list) {
-      const id = next(state, 'orderAttachments');
+      const id = nextOrderId(state, 'orderAttachments');
       state.orderAttachments.push({
         id,
         orderId,
@@ -77,7 +77,7 @@ export function saveOrder(
     request.items.map((item) => [item.cartItemId, item.comment?.trim() || null]),
   );
   for (const item of items) {
-    const orderItemId = next(state, 'orderItems');
+    const orderItemId = nextOrderId(state, 'orderItems');
     const {
       productId,
       productName,
@@ -101,7 +101,7 @@ export function saveOrder(
     });
     for (const p of item.parameters) {
       state.orderItemParameters.push({
-        id: next(state, 'orderItemParameters'),
+        id: nextOrderId(state, 'orderItemParameters'),
         orderItemId,
         parameterName: p.name,
         parameterValue: p.value,
@@ -112,7 +112,7 @@ export function saveOrder(
     attach(files.itemAttachments[item.id] ?? [], orderItemId);
   }
   state.orderStatusHistory.push({
-    id: next(state, 'orderStatusHistory'),
+    id: nextOrderId(state, 'orderStatusHistory'),
     orderId,
     previousStatus: null,
     newStatus: 'PENDING',

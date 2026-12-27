@@ -4,6 +4,7 @@ import { storageService } from '../storage/storageService';
 import { SEED_VERSION, addProductDetails, createSeed, type MockState } from './seed';
 import { isMockState, isStoredState, readCart, readFavorites, readReviews } from './validateState';
 import { isMockAuth, readMockAuth } from './mockCredentials';
+import { isRow } from '../validation';
 
 const STATE_KEY = 'mock:v1';
 
@@ -62,6 +63,19 @@ export async function mockDelay() {
 }
 
 export const mockStore = {
+  watchOrders(userId: string, orderId: string | undefined, refresh: () => void) {
+    function versions(rows: unknown) {
+      if (!Array.isArray(rows)) return [];
+      return rows
+        .filter(isRow)
+        .filter((row) => row.userId === userId && (!orderId || row.id === orderId))
+        .map((row) => [row.id, row.status, row.updatedAt]);
+    }
+    return storageService.watch(STATE_KEY, isStoredState, (before, after) => {
+      if (JSON.stringify(versions(before?.orders)) !== JSON.stringify(versions(after?.orders)))
+        refresh();
+    });
+  },
   watchUser(userId: string, refresh: () => void) {
     return storageService.watch(STATE_KEY, isStoredState, (before, after) => {
       const previous = before?.users.find((user) => user.id === userId);

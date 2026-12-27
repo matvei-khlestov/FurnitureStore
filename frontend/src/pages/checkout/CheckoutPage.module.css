@@ -24,6 +24,10 @@
   color: var(--color-muted);
   max-width: var(--form-width);
 }
-.confirmation a {
+.links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-top: var(--space-3);
 }

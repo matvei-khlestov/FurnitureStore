@@ -1,14 +1,24 @@
 import { ORDER_STATUS_LABELS } from '../constants/orderStatus';
+import type { Page } from '../types/api.types';
 import type {
   Order,
+  OrderAttachment,
+  OrderDetails,
+  OrderSummary,
+  OrderStatusHistoryEntry,
   OrderStatus,
   OrderPrice,
   OrderPriceRequest,
   CreateOrderRequest,
 } from '../types/order.types';
 import { kopecks } from '../utils/money';
-import { isId, isMoney } from './cartValidation';
-import { hasDates, isRow, isText } from './validation';
+import { isId, isMoney, isQuantity } from './cartValidation';
+import { isPage, uniqueRows } from './catalogValidation';
+import { isRow, isText, type Row } from './validation';
+
+export function isOrderResourceId(value: unknown): value is string {
+  return isId(value) && value.length <= 19 && BigInt(value) <= 9223372036854775807n;
+}
 
 export function isOrderStatus(value: unknown): value is OrderStatus {
   return typeof value === 'string' && Object.hasOwn(ORDER_STATUS_LABELS, value);
@@ -18,14 +28,43 @@ export function validAmount(value: unknown): value is number {
   return isMoney(value) && value >= 0 && value < 10_000_000_000;
 }
 
-export function isOrder(value: unknown): value is Order {
+function timestamp(value: unknown) {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function orderFields(value: Row): value is Row & { totalPrice: number } {
   return (
-    isRow(value) &&
     isId(value.id) &&
     typeof value.orderNumber === 'string' &&
     !!value.orderNumber.trim() &&
     value.orderNumber.length <= 50 &&
     isOrderStatus(value.status) &&
+    typeof value.assemblyRequired === 'boolean' &&
+    (value.deliveryType === 'DELIVERY' ||
+      (value.deliveryType === 'PICKUP' && !value.assemblyRequired)) &&
+    validAmount(value.totalPrice) &&
+    timestamp(value.createdAt)
+  );
+}
+
+export function isOrderPage(value: unknown): value is Page<OrderSummary> {
+  return (
+    isPage(value) &&
+    value.content.every(
+      (row) =>
+        isOrderResourceId(row.id) &&
+        orderFields(row) &&
+        typeof row.itemCount === 'number' &&
+        Number.isSafeInteger(row.itemCount) &&
+        row.itemCount > 0,
+    )
+  );
+}
+
+export function isOrder(value: unknown): value is Order {
+  return (
+    isRow(value) &&
+    orderFields(value) &&
     typeof value.customerName === 'string' &&
     !!value.customerName.trim() &&
     typeof value.customerPhone === 'string' &&
@@ -33,23 +72,97 @@ export function isOrder(value: unknown): value is Order {
     typeof value.customerEmail === 'string' &&
     !!value.customerEmail.trim() &&
     ((value.deliveryType === 'PICKUP' &&
-      !value.assemblyRequired &&
       value.deliveryAddress === null &&
       value.deliveryPrice === 0) ||
       (value.deliveryType === 'DELIVERY' &&
         typeof value.deliveryAddress === 'string' &&
         !!value.deliveryAddress.trim())) &&
-    typeof value.assemblyRequired === 'boolean' &&
     (value.assemblyRequired || value.assemblyPrice === 0) &&
     validAmount(value.deliveryPrice) &&
     validAmount(value.assemblyPrice) &&
-    validAmount(value.totalPrice) &&
     kopecks(value.totalPrice) >= kopecks(value.deliveryPrice) + kopecks(value.assemblyPrice) &&
     isText(value.comment) &&
     isText(value.rejectionReason) &&
-    hasDates(value) &&
-    Number.isFinite(Date.parse(value.createdAt)) &&
-    Number.isFinite(Date.parse(value.updatedAt))
+    timestamp(value.updatedAt)
+  );
+}
+
+export function itemFields(row: Row) {
+  return (
+    isId(row.productId) &&
+    typeof row.productName === 'string' &&
+    typeof row.materialName === 'string' &&
+    typeof row.colorName === 'string' &&
+    isQuantity(row.quantity) &&
+    validAmount(row.unitPrice) &&
+    validAmount(row.totalPrice) &&
+    isText(row.comment)
+  );
+}
+
+export function parameterFields(row: Row) {
+  return (
+    typeof row.parameterName === 'string' &&
+    typeof row.parameterValue === 'string' &&
+    isText(row.unit) &&
+    isMoney(row.priceModifier)
+  );
+}
+
+export function attachmentFields(row: Row) {
+  return (
+    typeof row.fileName === 'string' &&
+    typeof row.fileType === 'string' &&
+    typeof row.fileUrl === 'string' &&
+    timestamp(row.uploadedAt)
+  );
+}
+
+export function historyFields(row: Row) {
+  return (
+    (row.previousStatus === null || isOrderStatus(row.previousStatus)) &&
+    isOrderStatus(row.newStatus) &&
+    isText(row.comment) &&
+    timestamp(row.changedAt)
+  );
+}
+
+function attachments(value: unknown) {
+  return uniqueRows(value) && value.every((row) => isId(row.id) && attachmentFields(row));
+}
+
+export function isOrderDetails(value: unknown): value is OrderDetails {
+  return (
+    isRow(value) &&
+    isOrder(value) &&
+    attachments(value.attachments) &&
+    uniqueRows(value.items) &&
+    value.items.length > 0 &&
+    value.items.every(
+      (item) =>
+        isId(item.id) &&
+        itemFields(item) &&
+        uniqueRows(item.parameters) &&
+        item.parameters.every((row) => isId(row.id) && parameterFields(row)) &&
+        attachments(item.attachments),
+    )
+  );
+}
+
+export function isOrderHistory(value: unknown): value is OrderStatusHistoryEntry[] {
+  return uniqueRows(value) && value.every((row) => isId(row.id) && historyFields(row));
+}
+
+export function isOrderAttachments(value: unknown, orderId: string): value is OrderAttachment[] {
+  return (
+    uniqueRows(value) &&
+    value.every(
+      (row) =>
+        isOrderResourceId(row.id) &&
+        row.orderId === orderId &&
+        (row.orderItemId === null || isId(row.orderItemId)) &&
+        attachmentFields(row),
+    )
   );
 }
 

@@ -54,9 +54,7 @@ export function ProfileInformation({ user }: { user: UserContacts }) {
       <nav className={styles.sections} aria-label="Разделы личного кабинета">
         <Link to={PATHS.orders}>
           <ClipboardList aria-hidden="true" />
-          <span>
-            Мои заявки<small>Раздел в разработке</small>
-          </span>
+          Мои заявки
           <ArrowRight aria-hidden="true" size={19} />
         </Link>
         <Link to={PATHS.favorites}>

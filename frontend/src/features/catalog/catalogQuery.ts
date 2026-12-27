@@ -3,7 +3,7 @@ import { PATHS } from '../../router/paths';
 import type { ProductQuery } from '../../types/product.types';
 import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, normalizeSearch } from './productQuery';
 
-function readNumber(value: string | null, fallback: number, max: number) {
+export function readNumber(value: string | null, fallback: number, max: number) {
   if (!value || !/^\d+$/.test(value)) return fallback;
   const number = Number(value);
   return number > 0 && number <= max ? number : fallback;
