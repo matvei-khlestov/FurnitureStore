@@ -6,8 +6,9 @@ import {
   validateRegistration,
 } from '../../features/auth/validation';
 import type { FieldError } from '../../types/api.types';
-import type { User } from '../../types/user.types';
+import type { User, UserProfile } from '../../types/user.types';
 import type { AuthService } from '../authService';
+import { profileDto, userDto } from '../authValidation';
 import { ApiError } from '../api/ApiError';
 import { mockStore } from './mockStore';
 import { hashPassword, tokenDigest } from './mockCredentials';
@@ -16,10 +17,10 @@ import type { MockState } from './seed';
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const RESET_LIFETIME = 15 * 60 * 1000;
 
-function validate(path: string, fieldErrors: FieldError[]) {
+export function validateFields(path: string, fieldErrors: FieldError[]) {
   if (fieldErrors.length)
     throw new ApiError({
-      path: '/api/auth/' + path,
+      path,
       status: 400,
       code: 'VALIDATION_ERROR',
       message: 'Проверьте введённые данные.',
@@ -27,8 +28,24 @@ function validate(path: string, fieldErrors: FieldError[]) {
     });
 }
 
-function publicUser({ id, firstName, lastName, email, phone, role, isActive }: User): User {
-  return { id, firstName, lastName, email, phone, role, isActive };
+export function checkEmailAvailable(users: User[], email: string, path: string, ownerId?: string) {
+  if (users.some((user) => user.id !== ownerId && normalizeEmail(user.email) === email)) {
+    const message = 'Пользователь с такой электронной почтой уже существует.';
+    throw new ApiError({
+      path,
+      status: 409,
+      code: 'EMAIL_ALREADY_EXISTS',
+      message,
+      fieldErrors: [{ field: 'email', message }],
+    });
+  }
+}
+
+export function advanceProfileVersion(user: UserProfile) {
+  const previous = Date.parse(user.updatedAt);
+  user.updatedAt = new Date(
+    Math.max(Date.now(), Number.isFinite(previous) ? previous + 1 : 0),
+  ).toISOString();
 }
 
 function invalidCredentials() {
@@ -74,22 +91,15 @@ export function sessionUser({ users, auth }: MockState, digest: string) {
 }
 
 export const mockAuth: AuthService = {
+  watchUser: mockStore.watchUser,
   demoNotice: 'Демонстрационный режим. Используйте вымышленные данные и тестовый пароль.',
   async register(data) {
-    validate('register', validateRegistration(data));
+    const path = '/api/auth/register';
+    validateFields(path, validateRegistration(data));
     const email = normalizeEmail(data.email);
     const credentials = await hashPassword(data.password);
     return mockStore.update(({ users, auth }) => {
-      if (users.some((user) => normalizeEmail(user.email) === email)) {
-        const message = 'Пользователь с такой электронной почтой уже существует.';
-        throw new ApiError({
-          path: '/api/auth/register',
-          status: 409,
-          code: 'EMAIL_ALREADY_EXISTS',
-          message,
-          fieldErrors: [{ field: 'email', message }],
-        });
-      }
+      checkEmailAvailable(users, email, path);
       const lastId = users.reduce(
         (max, user) => (BigInt(user.id) > max ? BigInt(user.id) : max),
         0n,
@@ -111,7 +121,7 @@ export const mockAuth: AuthService = {
   },
 
   async login(data) {
-    validate('login', validateLogin(data));
+    validateFields('/api/auth/login', validateLogin(data));
     const email = normalizeEmail(data.email);
     const credential = await mockStore.read(({ users, auth }) => {
       const user = users.find((item) => normalizeEmail(item.email) === email);
@@ -124,7 +134,11 @@ export const mockAuth: AuthService = {
     const digest = await tokenDigest(accessToken);
     return mockStore.update(({ users, auth }) => {
       const user = users.find((item) => item.id === credential.userId);
-      if (!user || !auth.credentials.some((item) => item.userId === user.id && item.hash === hash))
+      if (
+        !user ||
+        normalizeEmail(user.email) !== email ||
+        !auth.credentials.some((item) => item.userId === user.id && item.hash === hash)
+      )
         throw invalidCredentials();
       checkActive(user, '/api/auth/login');
       auth.sessions = auth.sessions.filter((session) => session.expiresAt > Date.now());
@@ -134,7 +148,7 @@ export const mockAuth: AuthService = {
         expiresAt: Date.now() + SESSION_SECONDS * 1000,
       });
       return {
-        user: publicUser(user),
+        user: userDto(user),
         accessToken,
         tokenType: 'Bearer',
         expiresIn: SESSION_SECONDS,
@@ -142,9 +156,9 @@ export const mockAuth: AuthService = {
     });
   },
 
-  async getMe(token) {
+  async getMe(token, signal) {
     const digest = await tokenDigest(token);
-    return mockStore.read((state) => sessionUser(state, digest));
+    return mockStore.read((state) => profileDto(sessionUser(state, digest)), signal);
   },
 
   async logout(token) {
@@ -155,7 +169,7 @@ export const mockAuth: AuthService = {
   },
 
   async forgotPassword(data, preview) {
-    validate('forgot-password', validateEmail(data));
+    validateFields('/api/auth/forgot-password', validateEmail(data));
     const email = normalizeEmail(data.email);
     const token = 'mock-reset-' + crypto.randomUUID();
     const digest = await tokenDigest(token);
@@ -178,7 +192,7 @@ export const mockAuth: AuthService = {
   },
 
   async resetPassword(data) {
-    validate('reset-password', validatePassword(data));
+    validateFields('/api/auth/reset-password', validatePassword(data));
     const digest = await tokenDigest(data.token);
     const credential = await hashPassword(data.password);
     return mockStore.update((state) => {
@@ -195,7 +209,7 @@ export const mockAuth: AuthService = {
       auth.credentials.push({ userId: user.id, ...credential });
       auth.resetTokens = auth.resetTokens.filter((item) => item.userId !== user.id);
       auth.sessions = auth.sessions.filter((item) => item.userId !== user.id);
-      user.updatedAt = new Date().toISOString();
+      advanceProfileVersion(user);
       return { message: 'Пароль успешно изменён.' };
     });
   },

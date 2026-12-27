@@ -3,7 +3,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { IconButton, Input } from '../../components/ui';
 
 interface PasswordInputProps {
-  name?: 'password' | 'confirmPassword';
+  name?: 'password' | 'confirmPassword' | 'currentPassword' | 'newPassword';
   label?: string;
   error?: string;
   current?: boolean;
