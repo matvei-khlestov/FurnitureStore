@@ -1,4 +1,4 @@
-import { Alert, Button, Spinner } from '../../components/ui';
+import { Alert, Button } from '../../components/ui';
 import type { CartItem } from '../../types/cart.types';
 import { formatPrice } from '../../utils/formatPrice';
 import { CartPriceBreakdown } from '../cart/CartSummary';
@@ -45,10 +45,16 @@ export function CheckoutSummary({
         </div>
       </CartPriceBreakdown>
       {warning && <Alert variant="warning">{warning}</Alert>}
+      <Button
+        type="submit"
+        disabled={!data || blocked}
+        loading={loading || submitting}
+        aria-description={loading ? 'Расчёт стоимости' : undefined}
+      >
+        Оформить заявку
+      </Button>
       {!selected.length ? (
         <Alert>Выберите хотя бы одну позицию для оформления.</Alert>
-      ) : loading ? (
-        <Spinner label="Расчёт стоимости" />
       ) : calculation.error || needsRefresh ? (
         <>
           <Alert variant="error">
@@ -61,12 +67,9 @@ export function CheckoutSummary({
           </Button>
         </>
       ) : (
-        !data && <p className={styles.warning}>Для расчёта укажите адрес доставки.</p>
+        !loading && !data && <p className={styles.warning}>Для расчёта укажите адрес доставки.</p>
       )}
       {error && <Alert variant="error">{error}</Alert>}
-      <Button type="submit" disabled={!data || blocked} loading={submitting}>
-        Оформить заявку
-      </Button>
       <p>
         Стоимость является предварительной. Окончательная стоимость и сроки изготовления
         согласовываются после рассмотрения заявки.
