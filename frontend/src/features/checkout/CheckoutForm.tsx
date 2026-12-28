@@ -9,7 +9,7 @@ import type { User } from '../../types/user.types';
 import { CheckoutAttachments, type SelectedFile } from './CheckoutAttachments';
 import { CheckoutContacts } from './CheckoutContacts';
 import { selectionKey } from '../../utils/cart';
-import { CheckoutItems } from './CheckoutItems';
+import { CheckoutItems, CheckoutSelection } from './CheckoutItems';
 import { CheckoutSummary } from './CheckoutSummary';
 import { CheckoutText } from './CheckoutText';
 import { useOrderCalculation } from './useOrderCalculation';
@@ -166,110 +166,119 @@ export function CheckoutForm({ user, token, onSuccess, onConflict }: CheckoutPro
       : pricesChanged
         ? 'Стоимость изделий обновилась. Проверьте сумму перед оформлением.'
         : '';
+  const itemErrors = { ...calculation.fieldErrors, ...errors };
   return (
     <form {...formProps} className={styles.form}>
-      <fieldset className={styles.main} disabled={loading}>
-        <CheckoutItems
-          items={items}
-          selected={selected}
-          files={files}
-          errors={{ ...calculation.fieldErrors, ...errors }}
-          changeFiles={changeFiles}
-          onSelect={(id, checked) =>
-            setChosen(
-              items
-                .filter((item) => (item.id === id ? checked : selected.includes(item)))
-                .map(selectionKey),
-            )
-          }
-          onSelectAll={(checked) => {
-            clearFeedback('cartItemIds');
-            setChosen(checked ? items.filter((item) => item.isAvailable).map(selectionKey) : []);
-          }}
-        />
-        <section className={styles.section} aria-labelledby="contact-heading">
-          <div className={styles.heading}>
-            <Badge>Шаг 2</Badge>
-            <h2 id="contact-heading">Контактные данные</h2>
-          </div>
-          <CheckoutContacts user={user} errors={errors} />
-        </section>
-        <section className={styles.section} aria-labelledby="method-heading">
-          <div className={styles.heading}>
-            <Badge>Шаг 3</Badge>
-            <h2 id="method-heading">Способ получения</h2>
-          </div>
-          <div role="radiogroup" aria-labelledby="method-heading" className={styles.options}>
-            <Radio
-              name="deliveryType"
-              label="Самовывоз"
-              value="PICKUP"
-              checked={!delivery}
-              error={errors.deliveryType || calculation.fieldErrors.deliveryType}
-              onChange={() => {
-                setDelivery(false);
-                setAssembly(false);
-              }}
-            />
-            <Radio
-              name="deliveryType"
-              label="Доставка"
-              value="DELIVERY"
-              checked={delivery}
-              onChange={() => setDelivery(true)}
-            />
-          </div>
-          {delivery && (
-            <CheckoutText
-              label="Адрес доставки"
-              name="deliveryAddress"
-              address={address}
-              onAddressChange={setAddress}
-              placeholder="Город, улица, дом, квартира"
-              error={errors.deliveryAddress || calculation.fieldErrors.deliveryAddress}
-            />
-          )}
-          <Checkbox
-            name="assemblyRequired"
-            label="Сборка мебели"
-            checked={assembly}
-            disabled={!delivery}
-            hint={!delivery ? 'Сборку можно выбрать при доставке.' : undefined}
-            error={errors.assemblyRequired || calculation.fieldErrors.assemblyRequired}
-            onChange={(event) => setAssembly(event.target.checked)}
-          />
-        </section>
-        <section className={styles.section} aria-label="Дополнительно">
-          <CheckoutText
-            label="Комментарий к заявке"
-            name="comment"
-            error={errors.comment}
-            placeholder="Пожелания ко всей заявке"
-          />
-          <CheckoutAttachments
-            name="attachments"
-            files={files.attachments ?? []}
-            onChange={(next) => changeFiles('attachments', next)}
-            label="Прикрепить файлы к заявке"
-            error={errors.attachments}
-          />
-          {orderService.demoNotice && <Alert>{orderService.demoNotice}</Alert>}
-        </section>
-      </fieldset>
-      <CheckoutSummary
+      <CheckoutSelection
+        items={items}
         selected={selected}
-        calculation={
-          refreshFailed ? { ...calculation, data: undefined, needsRefresh: true } : calculation
-        }
-        warning={warning}
-        blocked={pending || uncertain}
-        submitting={loading}
-        error={error}
-        onRetry={() => {
-          if (refreshFailed || calculation.needsRefresh) void updateCart();
-          else calculation.retry();
+        disabled={loading}
+        error={itemErrors.cartItemIds}
+        onSelectAll={(checked) => {
+          clearFeedback('cartItemIds');
+          setChosen(checked ? items.filter((item) => item.isAvailable).map(selectionKey) : []);
         }}
       />
+      <div className={styles.layout}>
+        <fieldset className={styles.main} disabled={loading}>
+          <CheckoutItems
+            items={items}
+            selected={selected}
+            files={files}
+            errors={itemErrors}
+            changeFiles={changeFiles}
+            onSelect={(id, checked) =>
+              setChosen(
+                items
+                  .filter((item) => (item.id === id ? checked : selected.includes(item)))
+                  .map(selectionKey),
+              )
+            }
+          />
+          <section className={styles.section} aria-labelledby="contact-heading">
+            <div className={styles.heading}>
+              <Badge>Шаг 2</Badge>
+              <h2 id="contact-heading">Контактные данные</h2>
+            </div>
+            <CheckoutContacts user={user} errors={errors} />
+          </section>
+          <section className={styles.section} aria-labelledby="method-heading">
+            <div className={styles.heading}>
+              <Badge>Шаг 3</Badge>
+              <h2 id="method-heading">Способ получения</h2>
+            </div>
+            <div role="radiogroup" aria-labelledby="method-heading" className={styles.options}>
+              <Radio
+                name="deliveryType"
+                label="Самовывоз"
+                value="PICKUP"
+                checked={!delivery}
+                error={errors.deliveryType || calculation.fieldErrors.deliveryType}
+                onChange={() => {
+                  setDelivery(false);
+                  setAssembly(false);
+                }}
+              />
+              <Radio
+                name="deliveryType"
+                label="Доставка"
+                value="DELIVERY"
+                checked={delivery}
+                onChange={() => setDelivery(true)}
+              />
+            </div>
+            {delivery && (
+              <CheckoutText
+                label="Адрес доставки"
+                name="deliveryAddress"
+                address={address}
+                onAddressChange={setAddress}
+                placeholder="Город, улица, дом, квартира"
+                error={errors.deliveryAddress || calculation.fieldErrors.deliveryAddress}
+              />
+            )}
+            <Checkbox
+              name="assemblyRequired"
+              label="Сборка мебели"
+              checked={assembly}
+              disabled={!delivery}
+              hint={!delivery ? 'Сборку можно выбрать при доставке.' : undefined}
+              error={errors.assemblyRequired || calculation.fieldErrors.assemblyRequired}
+              onChange={(event) => setAssembly(event.target.checked)}
+            />
+          </section>
+          <section className={styles.section} aria-label="Дополнительно">
+            <CheckoutText
+              label="Комментарий к заявке"
+              name="comment"
+              error={errors.comment}
+              placeholder="Пожелания ко всей заявке"
+            />
+            <CheckoutAttachments
+              name="attachments"
+              files={files.attachments ?? []}
+              onChange={(next) => changeFiles('attachments', next)}
+              label="Прикрепить файлы к заявке"
+              error={errors.attachments}
+            />
+            {orderService.demoNotice && <Alert>{orderService.demoNotice}</Alert>}
+          </section>
+        </fieldset>
+        <CheckoutSummary
+          selected={selected}
+          calculation={
+            refreshFailed ? { ...calculation, data: undefined, needsRefresh: true } : calculation
+          }
+          warning={warning}
+          blocked={pending || uncertain}
+          submitting={loading}
+          error={error}
+          onRetry={() => {
+            if (refreshFailed || calculation.needsRefresh) void updateCart();
+            else calculation.retry();
+          }}
+        />
+      </div>
     </form>
   );
 }

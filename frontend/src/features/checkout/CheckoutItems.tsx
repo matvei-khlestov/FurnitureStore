@@ -13,25 +13,31 @@ interface FileFields {
   changeFiles(name: string, files: SelectedFile[], key?: string): void;
 }
 
-interface ItemsProps extends FileFields {
+interface Selection {
   items: CartItem[];
   selected: CartItem[];
+}
+
+interface ItemsProps extends FileFields, Selection {
   onSelect(id: string, checked: boolean): void;
+}
+
+interface SelectionProps extends Selection {
+  error?: string;
+  disabled: boolean;
   onSelectAll(checked: boolean): void;
 }
 
-export function CheckoutItems({
+export function CheckoutSelection({
   items,
   selected,
-  onSelect,
+  error,
+  disabled,
   onSelectAll,
-  files,
-  errors,
-  changeFiles,
-}: ItemsProps) {
+}: SelectionProps) {
   const available = items.filter((item) => item.isAvailable).length;
   return (
-    <section className={styles.items} aria-labelledby="selected-heading">
+    <fieldset className={styles.items} disabled={disabled} aria-labelledby="selected-heading">
       <div className={styles.heading}>
         <Badge>Шаг 1</Badge>
         <h2 id="selected-heading">Выбранные изделия</h2>
@@ -50,7 +56,21 @@ export function CheckoutItems({
           Выбрано {selected.length} из {items.length}
         </span>
       </div>
-      {errors.cartItemIds && <Alert variant="error">{errors.cartItemIds}</Alert>}
+      {error && <Alert variant="error">{error}</Alert>}
+    </fieldset>
+  );
+}
+
+export function CheckoutItems({
+  items,
+  selected,
+  onSelect,
+  files,
+  errors,
+  changeFiles,
+}: ItemsProps) {
+  return (
+    <section className={styles.items} aria-labelledby="selected-heading">
       {items.map((item, index) => {
         const checked = selected.includes(item);
         const comment = 'itemComment_' + item.id;
