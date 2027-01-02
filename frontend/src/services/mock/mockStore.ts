@@ -5,6 +5,7 @@ import { SEED_VERSION, addProductDetails, createSeed, type MockState } from './s
 import { isMockState, isStoredState, readCart, readFavorites, readReviews } from './validateState';
 import { isMockAuth, readMockAuth } from './mockCredentials';
 import { isRow } from '../validation';
+import type { CatalogListener } from '../catalogServices';
 
 const STATE_KEY = 'mock:v1';
 
@@ -63,6 +64,16 @@ export async function mockDelay() {
 }
 
 export const mockStore = {
+  watchCatalog(refresh: CatalogListener) {
+    return storageService.watch(STATE_KEY, isStoredState, (before, after) => {
+      if (!before || !after) return;
+      const keys = ['products', 'categories', 'materials', 'colors'] as const;
+      const changed = keys.filter(
+        (key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]),
+      );
+      if (changed.length) refresh(changed);
+    });
+  },
   watchOrders(userId: string, orderId: string | undefined, refresh: () => void) {
     function versions(rows: unknown) {
       if (!Array.isArray(rows)) return [];
@@ -77,17 +88,21 @@ export const mockStore = {
     });
   },
   watchUser(userId: string, refresh: () => void) {
+    function sessions(auth: unknown) {
+      return isMockAuth(auth) ? auth.sessions.filter((s) => s.userId === userId) : [];
+    }
     return storageService.watch(STATE_KEY, isStoredState, (before, after) => {
       const previous = before?.users.find((user) => user.id === userId);
       const current = after?.users.find((user) => user.id === userId);
+      const active = sessions(after?.auth);
       if (
         !current ||
         !current.isActive ||
         previous?.updatedAt !== current.updatedAt ||
-        (isMockAuth(before?.auth) &&
-          isMockAuth(after?.auth) &&
-          before.auth.sessions.filter((s) => s.userId === userId).length >
-            after.auth.sessions.filter((s) => s.userId === userId).length)
+        previous?.role !== current.role ||
+        sessions(before?.auth).some(
+          (old) => !active.some((s) => s.digest === old.digest && s.expiresAt === old.expiresAt),
+        )
       )
         refresh();
     });

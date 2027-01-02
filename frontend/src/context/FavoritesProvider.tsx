@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCatalogChanges } from '../hooks/useCatalogChanges';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../services/api/ApiError';
 import { favoriteService } from '../services/favoriteService';
@@ -38,6 +39,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<FavoritesState>();
   const [attempt, setAttempt] = useState(0);
   const locks = useRef(new Set<string>());
+  const catalogChanged = useRef(false);
   // Never expose the previous session, even before effect cleanup runs.
   const current = state?.token === token ? state : undefined;
   if (state && !current) setState(undefined);
@@ -45,6 +47,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     locks.current.clear();
+    catalogChanged.current = false;
     if (!token) return;
     const controller = new AbortController();
     const { signal } = controller;
@@ -90,6 +93,11 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     setAttempt((value) => value + 1);
   }
 
+  useCatalogChanges(() => {
+    if (locks.current.size) catalogChanged.current = true;
+    else reload();
+  }, !!token);
+
   function isFavorite(productId: string) {
     return items.some((item) => item.product.id === productId);
   }
@@ -127,6 +135,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     } finally {
       if (!signal.aborted) {
         locks.current.delete(productId);
+        if (!locks.current.size && catalogChanged.current) setAttempt((value) => value + 1);
         setState(
           (prev) => prev && { ...prev, pending: prev.pending.filter((id) => id !== productId) },
         );

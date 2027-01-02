@@ -13,7 +13,11 @@ import type {
 import { restCatalog } from './api/restCatalog';
 import { mockCatalog } from './mock/mockCatalog';
 
+export type CatalogSection = 'products' | 'categories' | 'materials' | 'colors';
+export type CatalogListener = (changed: CatalogSection[]) => void;
+
 export interface CatalogServices {
+  watchCatalog?(refresh: CatalogListener): () => void;
   categoryService: {
     getAll(signal?: AbortSignal): Promise<Category[]>;
     getById(id: string): Promise<Category>;
@@ -35,6 +39,9 @@ export interface CatalogServices {
   };
 }
 
-export const { categoryService, materialService, colorService, productService } = USE_MOCK_API
-  ? mockCatalog
-  : restCatalog;
+export const { watchCatalog, categoryService, materialService, colorService, productService } =
+  USE_MOCK_API ? mockCatalog : restCatalog;
+
+export function isStoredCatalogImage(url: string) {
+  return USE_MOCK_API && url.startsWith('idb:');
+}

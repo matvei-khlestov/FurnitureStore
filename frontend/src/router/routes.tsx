@@ -1,17 +1,14 @@
-import { ProductDetailsPage } from '../pages/product-details/ProductDetailsPage';
 import type { RouteObject } from 'react-router-dom';
-import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
 import { Spinner } from '../components/ui';
-import { FavoritesPage } from '../pages/favorites/FavoritesPage';
 import { HomePage } from '../pages/home/HomePage';
 import { CatalogError, CatalogLoading, CatalogPage } from '../pages/catalog/CatalogPage';
 import { categoryService } from '../services/catalogServices';
 import { loadCatalogOptions } from '../features/catalog/loadCatalogOptions';
 import { NotFoundPage } from '../pages/not-found/NotFoundPage';
-import { ADMIN_LINKS, CUSTOMER_ROUTES, PATHS } from './paths';
+import { CUSTOMER_ROUTES, PATHS } from './paths';
 import { AdminRoute, GuestRoute, ProtectedRoute } from './RouteGuards';
 import { LoginPage } from '../pages/auth/LoginPage';
 import { RegisterPage } from '../pages/auth/RegisterPage';
@@ -39,7 +36,14 @@ export const routes: RouteObject[] = [
         HydrateFallback: CatalogLoading,
         ErrorBoundary: CatalogError,
       },
-      { path: PATHS.product, Component: ProductDetailsPage },
+      {
+        path: PATHS.product,
+        lazy: async () => ({
+          Component: (await import('../pages/product-details/ProductDetailsPage'))
+            .ProductDetailsPage,
+        }),
+        HydrateFallback: () => <Spinner label="Загрузка изделия" />,
+      },
       {
         Component: ProtectedRoute,
         children: CUSTOMER_ROUTES.map(({ path, title }) => {
@@ -73,7 +77,14 @@ export const routes: RouteObject[] = [
               lazy: async () => ({ Component: (await import('../pages/cart/CartPage')).CartPage }),
               HydrateFallback: () => <Spinner label="Загрузка корзины" />,
             };
-          if (path === PATHS.favorites) return { path, Component: FavoritesPage };
+          if (path === PATHS.favorites)
+            return {
+              path,
+              lazy: async () => ({
+                Component: (await import('../pages/favorites/FavoritesPage')).FavoritesPage,
+              }),
+              HydrateFallback: () => <Spinner label="Загрузка избранного" />,
+            };
           return placeholder(path, title);
         }),
       },
@@ -101,11 +112,36 @@ export const routes: RouteObject[] = [
         Component: AdminRoute,
         children: [
           {
-            Component: AdminLayout,
+            lazy: async () => ({ Component: (await import('../layouts/AdminLayout')).AdminLayout }),
+            HydrateFallback: () => <Spinner label="Загрузка панели администратора" />,
             children: [
-              ...ADMIN_LINKS.map(({ path, title }) => placeholder(path, title)),
-              placeholder(PATHS.adminNewProduct, 'Добавление изделия'),
-              placeholder(PATHS.adminEditProduct, 'Редактирование изделия'),
+              {
+                path: PATHS.admin,
+                lazy: async () => ({
+                  Component: (await import('../pages/admin/AdminPage')).AdminPage,
+                }),
+              },
+              {
+                path: PATHS.adminProducts,
+                lazy: async () => ({
+                  Component: (await import('../pages/admin/ProductsPage')).ProductsPage,
+                }),
+              },
+              ...[PATHS.adminCategories, PATHS.adminMaterials, PATHS.adminColors].map((path) => ({
+                path,
+                lazy: async () => ({
+                  Component: (await import('../pages/admin/DirectoryPage')).DirectoryPage,
+                }),
+              })),
+              ...[PATHS.adminNewProduct, PATHS.adminEditProduct].map((path) => ({
+                path,
+                lazy: async () => ({
+                  Component: (await import('../pages/admin/ProductEditorPage')).ProductEditorPage,
+                }),
+              })),
+              placeholder(PATHS.adminOrders, 'Заявки'),
+              placeholder(PATHS.adminUsers, 'Покупатели'),
+              placeholder(PATHS.adminStatistics, 'Статистика'),
               placeholder(PATHS.adminOrder, 'Просмотр заявки'),
             ],
           },

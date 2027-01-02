@@ -134,13 +134,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!token) return;
       try {
         const user = await authService.getMe(token, signal);
-        if (!signal?.aborted) applyProfile(user);
+        if (signal?.aborted) return;
+        if (user.id !== userId || user.role !== role) return expireSession(token);
+        applyProfile(user);
       } catch (error) {
         if (!signal?.aborted && isInvalidSession(error)) expireSession(token);
         throw error;
       }
     },
-    [token, applyProfile, expireSession],
+    [token, userId, role, applyProfile, expireSession],
   );
 
   useEffect(() => {

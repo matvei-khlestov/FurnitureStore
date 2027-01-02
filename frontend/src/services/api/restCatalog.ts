@@ -1,6 +1,6 @@
 import type { Product, ProductPrice } from '../../types/product.types';
 import type { CatalogServices } from '../catalogServices';
-import { DEFAULT_PAGE_SIZE, normalizeSearch } from '../../features/catalog/productQuery';
+import { productQuery } from '../../features/catalog/productQuery';
 import {
   isCategory,
   isCategoryList,
@@ -41,16 +41,8 @@ export const restCatalog: CatalogServices = {
     },
   },
   productService: {
-    getAll(
-      { categoryId, materialId, colorId, search, page = 0, size = DEFAULT_PAGE_SIZE } = {},
-      signal,
-    ) {
-      const query = new URLSearchParams({ page: String(page), size: String(size) });
-      if (categoryId) query.set('categoryId', categoryId);
-      if (materialId) query.set('materialId', materialId);
-      if (colorId) query.set('colorId', colorId);
-      const term = normalizeSearch(search);
-      if (term) query.set('search', term);
+    getAll(filters, signal) {
+      const query = productQuery(filters);
       return httpRequest('/products', { query, signal, validate: isProductPage });
     },
     getById: (id, signal) =>

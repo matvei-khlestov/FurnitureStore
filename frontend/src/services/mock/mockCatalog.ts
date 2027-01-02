@@ -88,9 +88,10 @@ export function productSummary(
   };
 }
 
-function getProducts(
+export function getProducts(
   state: MockState,
   { categoryId, materialId, colorId, search, page = 0, size = DEFAULT_PAGE_SIZE }: ProductQuery,
+  admin = false,
 ) {
   if (
     !Number.isSafeInteger(page) ||
@@ -100,26 +101,20 @@ function getProducts(
     size > MAX_PAGE_SIZE
   ) {
     throw new ApiError({
-      path: '/api/products',
+      path: admin ? '/api/admin/products' : '/api/products',
       code: 'VALIDATION_ERROR',
       status: 400,
       message: 'Некорректные параметры страницы.',
     });
   }
-  const categories = new Set(
-    state.categories.filter((entry) => entry.isActive).map((entry) => entry.id),
-  );
-  const materialActive = state.materials.some((entry) => entry.id === materialId && entry.isActive);
-  const colorActive = state.colors.some((entry) => entry.id === colorId && entry.isActive);
   const term = normalizeSearch(search).toLocaleLowerCase('ru');
   const matches = state.products.filter(
     (item) =>
-      item.isActive &&
-      categories.has(item.categoryId) &&
       (!categoryId || item.categoryId === categoryId) &&
-      (!materialId ||
-        (materialActive && item.materials.some((link) => link.materialId === materialId))) &&
-      (!colorId || (colorActive && item.colors.some((link) => link.colorId === colorId))) &&
+      (admin
+        ? (!materialId || item.materials.some((link) => link.materialId === materialId)) &&
+          (!colorId || item.colors.some((link) => link.colorId === colorId))
+        : availableProduct(state, item, materialId, colorId)) &&
       (!term || normalizeSearch(item.name).toLocaleLowerCase('ru').includes(term)),
   );
   const content = matches
@@ -134,29 +129,62 @@ function getProducts(
   };
 }
 
-export function requireActiveProduct({ products, categories }: MockState, id: string) {
-  const product = products.find((entry) => entry.isActive && entry.id === id);
-  const category = categories.find((entry) => entry.isActive && entry.id === product?.categoryId);
-  if (!product || !category) throw notFound('products/' + id);
-  return { product, category };
+export function availableProduct(
+  state: MockState,
+  item: MockState['products'][number],
+  materialId?: string,
+  colorId?: string,
+) {
+  return (
+    item.isActive &&
+    state.categories.some((c) => c.isActive && c.id === item.categoryId) &&
+    item.materials.some(
+      (link) =>
+        (!materialId || link.materialId === materialId) &&
+        state.materials.some((m) => m.id === link.materialId && m.isActive),
+    ) &&
+    item.colors.some(
+      (link) =>
+        (!colorId || link.colorId === colorId) &&
+        state.colors.some((c) => c.id === link.colorId && c.isActive),
+    ) &&
+    item.parameters.every((parameter) => !parameter.isRequired || parameter.values.length > 0)
+  );
+}
+
+export function requireActiveProduct(state: MockState, id: string) {
+  const product = state.products.find((entry) => entry.id === id);
+  if (!product || !availableProduct(state, product)) throw notFound('products/' + id);
+  return product;
 }
 
 export function getActiveProduct(state: MockState, id: string): Product {
+  const product = requireActiveProduct(state, id);
+  return productDetails(state, product);
+}
+
+export function productDetails(
+  state: MockState,
+  product: MockState['products'][number],
+  admin = false,
+): Product {
   const { materials, colors, reviews } = state;
-  const { product, category } = requireActiveProduct(state, id);
+  const { id } = product;
+  const category = state.categories.find((item) => item.id === product.categoryId);
+  if (!category) throw notFound('categories/' + product.categoryId);
   return {
     ...product,
     categoryName: category.name,
     ...getRating(reviews, id),
     images: product.images.toSorted((a, b) => a.displayOrder - b.displayOrder),
     materials: product.materials.flatMap(({ materialId, priceModifier }) => {
-      const item = materials.find((entry) => entry.isActive && entry.id === materialId);
+      const item = materials.find((entry) => (admin || entry.isActive) && entry.id === materialId);
       return item
         ? [{ id: item.id, name: item.name, description: item.description, priceModifier }]
         : [];
     }),
     colors: product.colors.flatMap(({ colorId, priceModifier }) => {
-      const item = colors.find((entry) => entry.isActive && entry.id === colorId);
+      const item = colors.find((entry) => (admin || entry.isActive) && entry.id === colorId);
       return item ? [{ id: item.id, name: item.name, hexCode: item.hexCode, priceModifier }] : [];
     }),
   };
@@ -167,6 +195,7 @@ function readProduct(id: string, signal?: AbortSignal) {
 }
 
 export const mockCatalog: CatalogServices = {
+  watchCatalog: mockStore.watchCatalog,
   categoryService: {
     getAll: (signal) =>
       readCatalog(

@@ -4,6 +4,7 @@ import { ApiError, httpError } from './ApiError';
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   expectedStatus?: number;
+  allowNoContent?: boolean;
   headers?: HeadersInit;
   token?: string;
   body?: object;
@@ -19,8 +20,12 @@ export function httpRequest(
 ): Promise<{ blob: Blob; headers: Headers }>;
 export function httpRequest<T>(
   path: string,
-  options: RequestOptions & { validate: Validator<T> },
+  options: RequestOptions & { validate: Validator<T>; allowNoContent?: false },
 ): Promise<T>;
+export function httpRequest<T>(
+  path: string,
+  options: RequestOptions & { validate: Validator<T>; allowNoContent: boolean },
+): Promise<T | undefined>;
 export function httpRequest(path: string, options?: RequestOptions): Promise<unknown>;
 export async function httpRequest(
   path: string,
@@ -44,6 +49,7 @@ export async function httpRequest(
   let response: Response;
   let text: string;
   try {
+    signal?.throwIfAborted();
     response = await fetch(url, { method, headers, body: payload, signal });
     if (response.ok && options.responseType === 'blob') {
       if (response.status !== options.expectedStatus && options.expectedStatus !== undefined)
@@ -92,6 +98,7 @@ export async function httpRequest(
     }
   }
   if (!ok) throw httpError(status, path, data);
+  if (options.allowNoContent && status === 204 && data === undefined) return;
   if (
     (options.expectedStatus !== undefined && status !== options.expectedStatus) ||
     (options.validate && !options.validate(data))

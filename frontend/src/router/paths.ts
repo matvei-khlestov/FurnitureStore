@@ -28,17 +28,6 @@ export const PATHS = {
   adminStatistics: '/admin/statistics',
 } as const;
 
-export const ADMIN_LINKS = [
-  { path: PATHS.admin, title: 'Панель администратора' },
-  { path: PATHS.adminProducts, title: 'Изделия' },
-  { path: PATHS.adminCategories, title: 'Категории' },
-  { path: PATHS.adminMaterials, title: 'Материалы' },
-  { path: PATHS.adminColors, title: 'Цвета' },
-  { path: PATHS.adminOrders, title: 'Заявки' },
-  { path: PATHS.adminUsers, title: 'Покупатели' },
-  { path: PATHS.adminStatistics, title: 'Статистика' },
-];
-
 export const CUSTOMER_ROUTES = [
   { path: PATHS.favorites, title: 'Избранное' },
   { path: PATHS.cart, title: 'Корзина' },

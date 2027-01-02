@@ -30,8 +30,12 @@ export function ProductConfigurator({
   onChange,
 }: ConfiguratorProps) {
   const { materials, colors, parameters } = product;
-  const [choices, setChoices] = useState<Record<string, string>>(() =>
+  const [selected, setChoices] = useState<Record<string, string>>(() =>
     parameterChoices(product, initial?.parameterValueIds),
+  );
+  const choices = useMemo(
+    () => parameterChoices(product, Object.values(selected)),
+    [product, selected],
   );
   const [quantity, setQuantity] = useState(String(initial?.quantity ?? 1));
   const complete =

@@ -22,8 +22,7 @@
 .brand,
 .catalog,
 .account,
-.account a,
-.admin a {
+.account a {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -34,8 +33,7 @@
   flex-wrap: wrap;
   padding-block: var(--space-4);
 }
-.bar a,
-.admin a {
+.bar a {
   text-decoration: none;
   color: var(--color-ink);
 }
@@ -132,8 +130,7 @@
   right: var(--space-1);
   --control-height: 2.5rem;
 }
-.account a:is(:hover, [aria-current]),
-.admin a:is(:hover, [aria-current]) {
+.account a:is(:hover, [aria-current]) {
   color: var(--color-accent);
   background: var(--color-soft);
 }
@@ -175,23 +172,6 @@
   font-size: var(--text-xs);
   text-align: center;
 }
-.admin {
-  display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  min-height: 100svh;
-  gap: var(--space-8);
-}
-.admin nav {
-  padding-block: var(--space-8);
-}
-.admin a {
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-}
-.admin a:first-child {
-  margin-bottom: var(--space-5);
-  color: var(--color-accent);
-}
 @media (max-width: 55rem) {
   .search {
     order: 1;
@@ -208,17 +188,6 @@
   }
   .catalog {
     margin-left: 0;
-  }
-  .admin {
-    display: block;
-  }
-  .admin nav {
-    display: flex;
-    flex-wrap: wrap;
-    font-size: var(--text-sm);
-  }
-  .admin a:first-child {
-    margin-bottom: 0;
   }
 }
 @media (max-width: 34rem) {
