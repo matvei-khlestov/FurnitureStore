@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { productService } from '../../services/catalogServices';
+import { useCatalogChanges } from '../../hooks/useCatalogChanges';
 import type { Page } from '../../types/api.types';
 import type { ProductQuery, ProductSummary } from '../../types/product.types';
 
@@ -11,6 +12,7 @@ interface Result {
 export function useProducts(query: ProductQuery) {
   const [result, setResult] = useState<Result>();
   const [attempt, setAttempt] = useState(0);
+  useCatalogChanges(() => setAttempt((value) => value + 1));
 
   useEffect(() => {
     const controller = new AbortController();

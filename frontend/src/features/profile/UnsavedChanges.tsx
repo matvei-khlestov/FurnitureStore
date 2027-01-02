@@ -4,7 +4,13 @@ import { Button, Modal } from '../../components/ui';
 import { useAuth } from '../../hooks/useAuth';
 import styles from './ProfileForm.module.css';
 
-export function UnsavedChanges({ dirty }: { dirty: boolean }) {
+export function UnsavedChanges({
+  dirty,
+  message = 'Изменения профиля будут потеряны.',
+}: {
+  dirty: boolean;
+  message?: string;
+}) {
   const { logoutGuardRef } = useAuth();
   const [pendingLogout, setPendingLogout] = useState<() => void>();
   const [leaving, setLeaving] = useState(false);
@@ -41,7 +47,7 @@ export function UnsavedChanges({ dirty }: { dirty: boolean }) {
 
   return (
     <Modal title="Выйти без сохранения?" open onClose={stay}>
-      <p>Изменения профиля будут потеряны.</p>
+      <p>{message}</p>
       <div className={styles.actions}>
         <Button onClick={stay}>Остаться</Button>
         <Button variant="secondary" onClick={leave}>

@@ -1,5 +1,7 @@
-import { Suspense, useState } from 'react';
+import { ProductSketch } from '../../components/common/ProductSketch';
+import { Suspense } from 'react';
 import { ArrowRight, ArrowUpRight, ImageOff } from 'lucide-react';
+import { useCatalogChanges } from '../../hooks/useCatalogChanges';
 import { Await, generatePath, Link, useLoaderData, useRevalidator } from 'react-router-dom';
 import { EmptyState } from '../../components/common/EmptyState';
 import { Alert, Button, Spinner } from '../../components/ui';
@@ -9,21 +11,11 @@ import styles from './HomePage.module.css';
 
 function CategoryCard({ category }: { category: Category }) {
   const { id, name, imageUrl } = category;
-  const [unavailable, setUnavailable] = useState(false);
+  const fallback = <ImageOff size={32} strokeWidth={1.5} aria-label="Нет изображения" />;
   return (
     <Link className={styles.category} to={generatePath(PATHS.category, { categoryId: id })}>
       <div className={styles.preview}>
-        {imageUrl && !unavailable ? (
-          <img
-            src={imageUrl}
-            alt=""
-            width="380"
-            height="240"
-            onError={() => setUnavailable(true)}
-          />
-        ) : (
-          <ImageOff size={32} strokeWidth={1.5} aria-label="Нет изображения" />
-        )}
+        {imageUrl ? <ProductSketch alt="" url={imageUrl} fallback={fallback} /> : fallback}
       </div>
       <span>
         {name}
@@ -55,6 +47,9 @@ function CategoryGrid({ items }: { items: Category[] }) {
 export function CategoriesSection() {
   const { categories } = useLoaderData<{ categories: Promise<Category[]> }>();
   const { revalidate, state } = useRevalidator();
+  useCatalogChanges((changed) => {
+    if (changed.includes('categories')) void revalidate();
+  });
   return (
     <section aria-labelledby="categories-title">
       <div className={styles.heading}>

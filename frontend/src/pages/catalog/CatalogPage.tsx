@@ -9,6 +9,7 @@ import { CatalogPagination } from '../../features/catalog/CatalogPagination';
 import { catalogUrl, readCatalogQuery } from '../../features/catalog/catalogQuery';
 import type { CatalogOptions, loadCatalogOptions } from '../../features/catalog/loadCatalogOptions';
 import { useProducts } from '../../features/catalog/useProducts';
+import { useCatalogChanges } from '../../hooks/useCatalogChanges';
 import { PATHS } from '../../router/paths';
 import type { Category, ProductQuery } from '../../types/product.types';
 import { formatCount } from '../../utils/formatCount';
@@ -34,6 +35,10 @@ function CatalogBreadcrumbs({ category }: { category?: string }) {
 
 export function CatalogPage() {
   const options = useLoaderData<typeof loadCatalogOptions>();
+  const { revalidate } = useRevalidator();
+  useCatalogChanges((changed) => {
+    if (changed.some((key) => key !== 'products')) void revalidate();
+  });
   const { pathname, search } = useLocation();
   const query = useMemo(() => readCatalogQuery(pathname, search), [pathname, search]);
   const category = options.categories.find(({ id }) => id === query.categoryId);

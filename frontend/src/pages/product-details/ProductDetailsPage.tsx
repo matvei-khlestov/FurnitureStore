@@ -11,6 +11,7 @@ import { ProductGallery } from '../../features/product/ProductGallery';
 import { ProductConfigurator } from '../../features/product/ProductConfigurator';
 import { ProductReviews } from '../../features/reviews/ProductReviews';
 import { useRequest } from '../../hooks/useRequest';
+import { useCatalogChanges } from '../../hooks/useCatalogChanges';
 import { PATHS } from '../../router/paths';
 import { ApiError } from '../../services/api/ApiError';
 import { productService } from '../../services/catalogServices';
@@ -94,14 +95,15 @@ function ProductOverview({ product, search }: { product: Product; search: string
   const initial = readSelection(useLocation().state);
   const [selection, setSelection] = useState(() => {
     const params = new URLSearchParams(search);
-    return initial ?? { materialId: params.get('materialId'), colorId: params.get('colorId') };
+    return (
+      initial ?? {
+        materialId: selectedOption(product.materials, params.get('materialId'))?.id ?? '',
+        colorId: selectedOption(product.colors, params.get('colorId'))?.id ?? '',
+      }
+    );
   });
-  const color = initial
-    ? product.colors.find((option) => option.id === selection.colorId)
-    : selectedOption(product.colors, selection.colorId);
-  const material = initial
-    ? product.materials.find((option) => option.id === selection.materialId)
-    : selectedOption(product.materials, selection.materialId);
+  const color = product.colors.find((option) => option.id === selection.colorId);
+  const material = product.materials.find((option) => option.id === selection.materialId);
   return (
     <div className={styles.layout}>
       <div className={styles.visual}>
@@ -127,7 +129,7 @@ function ProductOverview({ product, search }: { product: Product; search: string
           <strong>{formatPrice(product.basePrice)}</strong>
           {product.description && <p>{product.description.split(/(?<=[.!?])\s/)[0]}</p>}
         </div>
-        {initial && (!material || !color) && (
+        {(!material || !color) && (
           <Alert variant="warning">
             Сохранённая отделка недоступна. Выберите доступные материал и цвет.
           </Alert>
@@ -154,6 +156,7 @@ function ProductOverview({ product, search }: { product: Product; search: string
 function ProductDetails({ id }: { id: string }) {
   const request = useCallback((signal: AbortSignal) => productService.getById(id, signal), [id]);
   const { data: product, loading, error, retry, refresh } = useRequest(request);
+  useCatalogChanges(refresh);
   const { hash, search } = useLocation();
   const activeId = product?.id;
   useEffect(() => {

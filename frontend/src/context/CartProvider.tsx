@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { defaultConfiguration } from '../features/product/configuration';
+import { useCatalogChanges } from '../hooks/useCatalogChanges';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../services/api/ApiError';
 import { cartService } from '../services/cartService';
@@ -39,6 +40,7 @@ interface Session {
   cart: Cart;
   locks: Set<string>;
   queues: Map<string, Promise<CartResult>>;
+  catalogChanged?: boolean;
 }
 
 function invalidSession(error: unknown) {
@@ -113,6 +115,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
   }, [token, attempt, expireSession]);
 
+  // Refresh in place so edits and attachments on an open checkout survive catalog changes.
+  useCatalogChanges(() => {
+    const active = session.current;
+    if (!active || active.token !== token) return;
+    if (active.locks.size) active.catalogChanged = true;
+    else if (active.cart.items.length) void refresh();
+  }, !!token);
+
   function reload() {
     if (!current || session.current?.locks.size) return;
     setView(undefined);
@@ -140,7 +150,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return Promise.resolve(CANCELLED);
     active.locks.add(key);
     const keys = [...active.locks];
-    setView((prev) => prev && { ...prev, pending: keys, notice: null });
+    setView(
+      (prev) => prev && { ...prev, pending: keys, notice: key === 'refresh' ? prev.notice : null },
+    );
     const task = async (): Promise<CartResult> => {
       try {
         if (active.signal.aborted) return CANCELLED;
@@ -162,6 +174,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!active.signal.aborted) {
           const remaining = [...active.locks];
           setView((prev) => prev && { ...prev, pending: remaining });
+          if (!remaining.length && active.catalogChanged) {
+            active.catalogChanged = false;
+            if (active.cart.items.length) void refresh();
+          }
         }
       }
     };
@@ -277,7 +293,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return confirm(active, updated.items, false, changed);
   }
 
-  function checkout(selected: CartItem[], create: (signal: AbortSignal) => Promise<void>) {
+  function refresh() {
+    return session.current?.queues.get('refresh') ?? run('refresh', 'refresh', synchronize);
+  }
+
+  async function checkout(selected: CartItem[], create: (signal: AbortSignal) => Promise<void>) {
+    // A catalog refresh can start while the form is validating attachments.
+    const currentSession = session.current;
+    while (currentSession?.queues.has('refresh')) {
+      await currentSession.queues.get('refresh');
+      if (currentSession.signal.aborted) return CANCELLED;
+    }
     return run('checkout', 'checkout', async (active, token) => {
       const purchased = new Set(selected.map((item) => item.id));
       // A different tab may have changed a row before the latest calculation was issued.
@@ -329,7 +355,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         changeQuantity: update,
         remove,
         clear,
-        refresh: () => run('refresh', 'refresh', synchronize),
+        refresh,
         checkout,
         reload,
         dismissNotice: () => setView((prev) => prev && { ...prev, notice: null }),

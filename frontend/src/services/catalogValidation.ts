@@ -26,6 +26,20 @@ function isEntry(item: Row) {
   return typeof item.name === 'string' && typeof item.isActive === 'boolean';
 }
 
+export function isParameterValues(
+  value: unknown,
+): value is Product['parameters'][number]['values'] {
+  return (
+    uniqueRows(value) &&
+    value.filter((option) => option.isDefault).length <= 1 &&
+    value.every(
+      (option) =>
+        typeof option.value === 'string' &&
+        typeof option.isDefault === 'boolean' &&
+        Number.isFinite(option.priceModifier),
+    )
+  );
+}
 export function isProductParameters(value: unknown): value is Product['parameters'] {
   return (
     uniqueRows(value) &&
@@ -34,14 +48,7 @@ export function isProductParameters(value: unknown): value is Product['parameter
         typeof param.name === 'string' &&
         isText(param.unit) &&
         typeof param.isRequired === 'boolean' &&
-        uniqueRows(param.values) &&
-        param.values.filter((option) => option.isDefault).length <= 1 &&
-        param.values.every(
-          (option) =>
-            typeof option.value === 'string' &&
-            typeof option.isDefault === 'boolean' &&
-            Number.isFinite(option.priceModifier),
-        ),
+        isParameterValues(param.values),
     )
   );
 }
@@ -64,7 +71,7 @@ export function isMaterialList(value: unknown): value is Material[] {
   return uniqueRows(value) && value.every((item) => isEntry(item) && isText(item.description));
 }
 
-function isHexColor(value: unknown) {
+export function isHexColor(value: unknown) {
   return typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
 }
 
@@ -101,12 +108,15 @@ export function isPage(value: unknown): value is Page<Row> {
   );
 }
 export function isProductSummary(item: unknown): item is ProductSummary {
+  return isAdminSummary(item) && item.isActive;
+}
+
+export function isAdminSummary(item: unknown): item is ProductSummary {
   return (
     isRow(item) &&
     typeof item.id === 'string' &&
     /^\d+$/.test(item.id) &&
     isEntry(item) &&
-    item.isActive === true &&
     typeof item.categoryId === 'string' &&
     /^\d+$/.test(item.categoryId) &&
     typeof item.basePrice === 'number' &&

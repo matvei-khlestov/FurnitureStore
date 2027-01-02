@@ -2,17 +2,10 @@ import type { FavoriteItem } from '../../types/favorite.types';
 import { ApiError } from '../api/ApiError';
 import type { FavoriteService } from '../favoriteService';
 import { sessionUser } from './mockAuth';
-import { productSummary } from './mockCatalog';
+import { productSummary, availableProduct } from './mockCatalog';
 import { tokenDigest } from './mockCredentials';
 import { mockStore } from './mockStore';
 import type { MockState, StoredFavorite, StoredProduct } from './seed';
-
-function availableProduct({ products, categories }: MockState, id: string) {
-  const product = products.find((item) => item.id === id && item.isActive);
-  return product && categories.some((item) => item.id === product.categoryId && item.isActive)
-    ? product
-    : undefined;
-}
 
 function favoriteItem(
   state: MockState,
@@ -66,13 +59,15 @@ export const mockFavorites: FavoriteService = {
     request('GET', token, signal, (state, userId) =>
       state.favorites.flatMap((item) => {
         if (item.userId !== userId) return [];
-        const product = availableProduct(state, item.productId);
+        const product = state.products.find(
+          (p) => p.id === item.productId && availableProduct(state, p),
+        );
         return product ? [favoriteItem(state, item, product)] : [];
       }),
     ),
   add: ({ productId }, token, signal) =>
     request('POST', token, signal, (state, userId, path) => {
-      const product = availableProduct(state, productId);
+      const product = state.products.find((p) => p.id === productId && availableProduct(state, p));
       if (!product) {
         if (!state.products.some((item) => item.id === productId))
           throw new ApiError({

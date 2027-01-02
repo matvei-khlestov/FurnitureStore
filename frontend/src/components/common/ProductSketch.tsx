@@ -1,6 +1,9 @@
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useRequest } from '../../hooks/useRequest';
+import { isStoredCatalogImage } from '../../services/catalogServices';
 import { cachedSketch, loadSketch, type ProductFinish } from '../../services/productSketch';
+
+const StoredImage = lazy(async () => ({ default: (await import('./StoredImage')).StoredImage }));
 
 interface SketchProps extends ProductFinish {
   url: string;
@@ -34,6 +37,12 @@ export function ProductSketch({ url, alt, color, material, loading, fallback }: 
     () => (sketch && !defer ? sketch({ color, material }) : url),
     [sketch, url, color, material, defer],
   );
+  if (isStoredCatalogImage(url))
+    return (
+      <Suspense fallback={null}>
+        <StoredImage key={url} source={url} alt={alt} fallback={fallback} />
+      </Suspense>
+    );
   if (error || failed === url) return fallback;
   if (defer) return <span ref={observe} aria-hidden="true" />;
   if (pending) return null;
